@@ -21,7 +21,7 @@ export type TooltipPlacement = 'top' | 'right' | 'bottom' | 'left';
   hostDirectives: [NgpTooltip],
   host: {
     class:
-      'pointer-events-none absolute z-30 max-w-64 rounded-sm bg-text px-2 py-1.5 text-micro font-medium text-bg shadow-pop',
+      'pointer-events-none absolute z-30 max-w-64 origin-(--ngp-tooltip-transform-origin) data-enter:animate-overlay-in data-exit:animate-overlay-out rounded-sm bg-text px-2 py-1.5 text-micro font-medium text-bg shadow-pop',
   },
   template: `{{ text() }}`,
 })

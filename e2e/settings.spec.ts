@@ -37,6 +37,8 @@ for (const theme of ['light', 'dark'] as const) {
     await fiscalYear.click();
     await page.getByRole('option', { name: 'Julio' }).click();
     await expect(fiscalYear).toHaveText(/Julio/);
+    // La lista se cierra con una animación de salida; se espera a que termine.
+    await expect(page.getByRole('listbox')).toHaveCount(0);
     // Con el ratón encima, la lista reabierta marcaría la opción bajo el puntero, como el nativo.
     await page.mouse.move(0, 0);
     // Teclado, como el <select> nativo: escribir la inicial elige la opción con la lista cerrada.
