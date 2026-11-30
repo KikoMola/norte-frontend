@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, input, model } from '@angular/core'
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { NgpButton } from 'ng-primitives/button';
+
 import { Icon, IconName } from '../icon/icon';
+import { Tooltip } from '../tooltip/tooltip';
 
 export interface NavItem {
   /** Clave de traducción. */
@@ -21,41 +24,20 @@ export interface NavGroup {
 
 /**
  * Barra lateral del lienzo (paso 0.27): 240 px, contraíble a 64 px solo con iconos (Ctrl B).
- * Contraída, las etiquetas siguen disponibles para lectores de pantalla y aparecen como tooltip.
+ * Contraída, las etiquetas siguen disponibles para lectores de pantalla y aparecen como app-tooltip (primitivo
+ * `ngpTooltipTrigger`) al pasar el ratón o enfocar con el teclado. El botón de contraer es un `ngpButton`.
  */
 @Component({
   selector: 'app-sidebar',
-  imports: [Icon, RouterLink, RouterLinkActive, TranslatePipe],
+  imports: [Icon, NgpButton, RouterLink, RouterLinkActive, Tooltip, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown)': 'onKeydown($event)',
   },
-  styles: `
-    .is-collapsed .nav-item:hover::after,
-    .is-collapsed .nav-item:focus-visible::after {
-      content: attr(data-label);
-      position: absolute;
-      left: calc(100% + 10px);
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 30;
-      background: var(--text);
-      color: var(--bg);
-      font-size: 12px;
-      line-height: 16px;
-      font-weight: 500;
-      padding: 6px 8px;
-      border-radius: 4px;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-  `,
   template: `
     <nav
       class="flex h-full min-h-dvh flex-col gap-1 bg-surface transition-[width] duration-150 max-[900px]:min-h-0 max-[900px]:w-full"
-      [class]="
-        collapsed() ? 'is-collapsed w-16 items-center px-2.5 pb-4 pt-3' : 'w-60 px-3 pb-4 pt-3'
-      "
+      [class]="collapsed() ? 'w-16 items-center px-2.5 pb-4 pt-3' : 'w-60 px-3 pb-4 pt-3'"
       [attr.aria-label]="label()"
     >
       <a
@@ -90,13 +72,15 @@ export interface NavGroup {
           }
           @for (item of group.items; track item.route) {
             <a
-              class="nav-item relative flex min-h-9 w-full items-center gap-2.5 rounded-r px-2.5 text-body text-text-2 no-underline hover:bg-surface-2 hover:text-text"
+              class="relative flex min-h-9 w-full items-center gap-2.5 rounded-r px-2.5 text-body text-text-2 no-underline hover:bg-surface-2 hover:text-text"
               [class]="collapsed() ? 'min-h-10 w-11 justify-center px-0' : ''"
               [routerLink]="item.route"
               routerLinkActive="bg-accent-soft font-medium !text-accent-text"
               [routerLinkActiveOptions]="{ exact: !!item.exact }"
               ariaCurrentWhenActive="page"
-              [attr.data-label]="item.label | translate"
+              [appTooltip]="item.label | translate"
+              appTooltipPlacement="right"
+              [appTooltipDisabled]="!collapsed()"
             >
               <app-icon [name]="item.icon" />
               <span class="truncate" [class.sr-only]="collapsed()">{{
@@ -112,11 +96,14 @@ export interface NavGroup {
         [class.items-center]="collapsed()"
       >
         <button
+          ngpButton
           type="button"
-          class="nav-item relative flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-r border-0 bg-transparent px-2.5 text-left text-body text-text-2 hover:bg-surface-2 hover:text-text"
+          class="relative flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-r border-0 bg-transparent px-2.5 text-left text-body text-text-2 data-hover:bg-surface-2 data-hover:text-text data-press:bg-surface-3"
           [class]="collapsed() ? 'min-h-10 w-11 justify-center px-0' : ''"
           [attr.aria-expanded]="!collapsed()"
-          [attr.data-label]="collapsed() ? expandLabel() : collapseLabel()"
+          [appTooltip]="expandLabel()"
+          appTooltipPlacement="right"
+          [appTooltipDisabled]="!collapsed()"
           (click)="toggle()"
         >
           <app-icon [name]="collapsed() ? 'lucidePanelLeftOpen' : 'lucidePanelLeftClose'" />

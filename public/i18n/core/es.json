@@ -63,8 +63,10 @@
       "sortedDescending": "orden descendente"
     },
     "toast": {
-      "region": "Avisos",
       "close": "Cerrar aviso"
+    },
+    "search": {
+      "clear": "Borrar la búsqueda"
     },
     "field": {
       "required": "obligatorio"

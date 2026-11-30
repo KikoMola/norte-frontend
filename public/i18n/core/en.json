@@ -63,8 +63,10 @@
       "sortedDescending": "sorted descending"
     },
     "toast": {
-      "region": "Notifications",
       "close": "Dismiss notification"
+    },
+    "search": {
+      "clear": "Clear search"
     },
     "field": {
       "required": "required"

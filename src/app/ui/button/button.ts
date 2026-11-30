@@ -1,28 +1,41 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
   booleanAttribute,
   computed,
+  inject,
   input,
 } from '@angular/core';
+import { NgpButton, injectButtonState } from 'ng-primitives/button';
 
 import { Icon } from '../icon/icon';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'md' | 'sm';
 
+/**
+ * Los estados vienen de los atributos que pone ngpButton (`data-hover`, `data-press`, `data-disabled`,
+ * `data-pending`), no de las pseudoclases: así un botón deshabilitado o pendiente no reacciona al ratón y el
+ * hover no se queda pegado en pantallas táctiles.
+ */
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-on-accent hover:bg-accent-hover',
-  secondary: 'border-border-strong bg-surface text-text hover:bg-surface-2',
-  ghost: 'bg-transparent text-text hover:bg-surface-2',
-  danger: 'bg-err text-surface hover:opacity-90',
+  primary: 'bg-accent text-on-accent data-hover:bg-accent-hover data-press:bg-accent-hover',
+  secondary:
+    'border-border-strong bg-surface text-text data-hover:bg-surface-2 data-press:bg-surface-3',
+  ghost: 'bg-transparent text-text data-hover:bg-surface-2 data-press:bg-surface-3',
+  danger: 'bg-err text-surface data-hover:opacity-90 data-press:opacity-80',
 };
 
 /**
  * Botón del lienzo (paso 0.27): 40 px (32 px en `sm`), radio 4 px, peso 500.
- * Se aplica a un <button> o <a> nativo para conservar su semántica y su comportamiento con teclado:
+ * Se apoya en el primitivo `ngpButton` de Angular Primitives, que gestiona `disabled`, el estado pendiente (no
+ * envía el formulario ni acepta clics y lo anuncia al lector de pantalla) y los estados de interacción. Se aplica a
+ * un <button> o <a> nativo para conservar su semántica:
  *
- *   <button appButton variant="primary" type="submit">Guardar</button>
+ *   <button appButton variant="primary" type="submit" [loading]="saving()">Guardar</button>
  *   <button appButton variant="ghost" iconOnly aria-label="Cerrar"><app-icon name="lucideX" /></button>
  */
 @Component({
@@ -31,13 +44,13 @@ const VARIANTS: Record<ButtonVariant, string> = {
   selector: 'button[appButton], a[appButton]',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [{ directive: NgpButton, inputs: ['disabled', 'ngpButtonPending: loading'] }],
   host: {
     '[class]': 'classes()',
-    '[attr.aria-busy]': 'loading() ? "true" : null',
-    '[attr.aria-disabled]': 'loading() ? "true" : null',
+    '[attr.aria-busy]': 'pending() ? "true" : null',
   },
   template: `
-    @if (loading()) {
+    @if (pending()) {
       <app-icon name="lucideLoaderCircle" class="animate-spin" />
     }
     <ng-content />
@@ -47,7 +60,23 @@ export class Button {
   readonly variant = input<ButtonVariant>('secondary');
   readonly size = input<ButtonSize>('md');
   readonly iconOnly = input(false, { transform: booleanAttribute });
-  readonly loading = input(false, { transform: booleanAttribute });
+
+  private readonly state = injectButtonState();
+  protected readonly pending = computed(() => this.state().pending());
+
+  constructor() {
+    // ngpButton anuncia su nombre al entrar y salir de «pendiente» con nodos que apuntan a su id durante 7 s. Si el
+    // botón desaparece antes (guardar y navegar), esos nodos se quedarían sin nombre accesible: se retiran con él.
+    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const document = inject(DOCUMENT);
+    inject(DestroyRef).onDestroy(() => {
+      if (element.id) {
+        document
+          .querySelectorAll(`[data-ngp-button-announcer] [aria-labelledby="${element.id}"]`)
+          .forEach((node) => node.remove());
+      }
+    });
+  }
 
   protected readonly classes = computed(() => {
     const size = this.size() === 'sm' ? 'h-8 text-small' : 'h-10 text-body';
@@ -61,11 +90,11 @@ export class Button {
     return [
       'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-r border border-transparent',
       'font-medium leading-none no-underline cursor-pointer select-none',
-      'disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-2 disabled:text-text-3',
+      VARIANTS[this.variant()],
+      'data-disabled:cursor-not-allowed data-disabled:border-border data-disabled:bg-surface-2 data-disabled:text-text-3',
+      'data-disabled:opacity-100 data-pending:cursor-progress',
       size,
       padding,
-      VARIANTS[this.variant()],
-      this.loading() ? 'pointer-events-none' : '',
     ].join(' ');
   });
 }

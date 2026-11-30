@@ -1,12 +1,20 @@
-import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   Injectable,
-  computed,
+  Injector,
+  Provider,
   inject,
   signal,
 } from '@angular/core';
+import {
+  NgpToast,
+  NgpToastManager,
+  NgpToastRef,
+  injectToastContext,
+  provideToastConfig,
+} from 'ng-primitives/toast';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Button } from '../button/button';
@@ -30,21 +38,39 @@ const ICON: Record<ToastTone, IconName> = {
   info: 'lucideInfo',
 };
 
-/** Avisos efímeros (paso 0.27). El texto llega traducido; el estado se anuncia siempre con texto, no solo color. */
+/** Configuración del gestor de avisos de Angular Primitives: abajo a la derecha, hasta cuatro a la vez. */
+export function provideToasts(): Provider[] {
+  return provideToastConfig({
+    placement: 'bottom-end',
+    gap: 8,
+    offsetBottom: 16,
+    offsetRight: 16,
+    offsetLeft: 16,
+    maxToasts: 4,
+    swipeDirections: ['right', 'bottom'],
+  });
+}
+
+/**
+ * Avisos efímeros (paso 0.27). El texto llega traducido; el estado se anuncia siempre con texto, no solo color.
+ *
+ * Quien los pinta es el `NgpToastManager` de Angular Primitives: los apila, pausa el tiempo mientras el ratón o el
+ * foco están encima, permite cerrarlos deslizando y los hace alcanzables con F6. `items` es la lista de avisos
+ * vivos; un aviso sale de ella cuando el gestor lo retira (por tiempo, al cerrarlo o al deslizarlo).
+ */
 @Injectable({ providedIn: 'root' })
 export class Toasts {
+  private readonly manager = inject(NgpToastManager);
   private nextId = 0;
-  private readonly timers = new Map<number, ReturnType<typeof setTimeout>>();
+  private host: Injector | null = null;
+  private readonly refs = new Map<number, NgpToastRef<Toast>>();
   readonly items = signal<Toast[]>([]);
 
   show(tone: ToastTone, message: string, traceId?: string): number {
-    const id = this.nextId++;
-    this.items.update((items) => [...items.slice(-3), { id, tone, message, traceId }]);
-    this.timers.set(
-      id,
-      setTimeout(() => this.dismiss(id), DURATION_MS[tone]),
-    );
-    return id;
+    const toast: Toast = { id: this.nextId++, tone, message, traceId };
+    this.items.update((items) => [...items, toast]);
+    this.render(toast);
+    return toast.id;
   }
 
   success(message: string): number {
@@ -56,87 +82,114 @@ export class Toasts {
   }
 
   dismiss(id: number): void {
-    clearTimeout(this.timers.get(id));
-    this.timers.delete(id);
+    const ref = this.refs.get(id);
+    this.forget(id);
+    void ref?.dismiss();
+  }
+
+  /** app-toaster presta su inyector para pintar los avisos; los que llegaron antes se pintan ahora. */
+  attach(injector: Injector): void {
+    this.host = injector;
+    this.items().forEach((toast) => this.render(toast));
+  }
+
+  detach(): void {
+    this.host = null;
+    this.refs.clear();
+  }
+
+  /** El aviso ha salido de pantalla. */
+  forget(id: number): void {
+    this.refs.delete(id);
     this.items.update((items) => items.filter((toast) => toast.id !== id));
+  }
+
+  private render(toast: Toast): void {
+    if (!this.host || this.refs.has(toast.id)) {
+      return;
+    }
+    this.refs.set(
+      toast.id,
+      this.manager.show<Toast>(ToastView, {
+        context: toast,
+        placement: 'bottom-end',
+        duration: DURATION_MS[toast.tone],
+        injector: this.host,
+      }),
+    );
   }
 }
 
 /**
- * Región de avisos, una por aplicación (en el shell). Superficie oscura sobre claro y al revés, como en el lienzo.
- * Los errores van en una región assertive; el resto, polite.
+ * Un aviso (`ngpToast`): superficie oscura sobre claro y al revés, como en el lienzo. Los errores llevan
+ * `role="alert"` para anunciarse en cuanto aparecen; el resto entra en la región «status» del gestor.
+ * Las variables `--ngp-toast-*` las calcula el primitivo: con ellas se apilan hacia arriba y siguen al dedo.
+ */
+@Component({
+  imports: [Button, Icon, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [NgpToast],
+  host: {
+    class:
+      'absolute bottom-0 right-0 flex w-[min(400px,calc(100vw-32px))] items-start gap-3 rounded-lg bg-text py-3 pl-4 pr-3 text-body text-bg shadow-pop ' +
+      'z-(--ngp-toast-z-index) translate-x-(--ngp-toast-swipe-amount-x) ' +
+      'translate-y-[calc(var(--ngp-toast-swipe-amount-y)_-_var(--ngp-toast-offset))] ' +
+      'transition-[translate,opacity] duration-200 starting:translate-y-4 starting:opacity-0 ' +
+      'data-[visible=false]:pointer-events-none data-[visible=false]:opacity-0 data-swiping:transition-none',
+    '[attr.role]': 'toast.tone === "error" ? "alert" : null',
+  },
+  template: `
+    <app-icon
+      [name]="icon"
+      class="mt-0.5"
+      [class.text-ok-bg]="toast.tone === 'success'"
+      [class.text-err-bg]="toast.tone === 'error'"
+    />
+    <span class="flex flex-1 flex-col gap-0.5">
+      <span>{{ toast.message }}</span>
+      @if (toast.traceId) {
+        <span class="num text-micro opacity-80">{{
+          'ui.trace' | translate: { traceId: toast.traceId }
+        }}</span>
+      }
+    </span>
+    <button
+      appButton
+      variant="ghost"
+      size="sm"
+      iconOnly
+      class="!text-bg data-hover:!bg-transparent data-hover:opacity-80"
+      [attr.aria-label]="'ui.toast.close' | translate"
+      (click)="toasts.dismiss(toast.id)"
+    >
+      <app-icon name="lucideX" />
+    </button>
+  `,
+})
+export class ToastView {
+  protected readonly toasts = inject(Toasts);
+  protected readonly toast = injectToastContext<Toast>();
+  protected readonly icon = ICON[this.toast.tone];
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.toasts.forget(this.toast.id));
+  }
+}
+
+/**
+ * Punto de anclaje de los avisos, uno por aplicación (en el shell): presta su inyector al gestor para que los
+ * avisos se pinten con las traducciones y el tema de la aplicación. No pinta nada por sí mismo: el gestor crea la
+ * región «Avisos» en el body.
  */
 @Component({
   selector: 'app-toaster',
-  imports: [Button, Icon, NgTemplateOutlet, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    class:
-      'pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-2 sm:inset-x-auto sm:right-6',
-  },
-  template: `
-    <section class="contents" [attr.aria-label]="'ui.toast.region' | translate">
-      <div class="flex flex-col items-end gap-2" role="status" aria-live="polite">
-        @for (toast of politeToasts(); track toast.id) {
-          <ng-container
-            [ngTemplateOutlet]="item"
-            [ngTemplateOutletContext]="{ $implicit: toast }"
-          />
-        }
-      </div>
-      <div class="flex flex-col items-end gap-2" role="alert" aria-live="assertive">
-        @for (toast of errorToasts(); track toast.id) {
-          <ng-container
-            [ngTemplateOutlet]="item"
-            [ngTemplateOutletContext]="{ $implicit: toast }"
-          />
-        }
-      </div>
-    </section>
-
-    <ng-template #item let-toast>
-      <div
-        class="pointer-events-auto flex w-full max-w-[400px] items-start gap-3 rounded-lg bg-text py-3 pl-4 pr-3 text-body text-bg shadow-pop"
-      >
-        <app-icon
-          [name]="iconFor(toast)"
-          class="mt-0.5"
-          [class.text-ok-bg]="toast.tone === 'success'"
-          [class.text-err-bg]="toast.tone === 'error'"
-        />
-        <span class="flex flex-1 flex-col gap-0.5">
-          <span>{{ toast.message }}</span>
-          @if (toast.traceId) {
-            <span class="num text-micro opacity-80">{{
-              'ui.trace' | translate: { traceId: toast.traceId }
-            }}</span>
-          }
-        </span>
-        <button
-          appButton
-          variant="ghost"
-          size="sm"
-          iconOnly
-          class="!text-bg hover:!bg-transparent hover:opacity-80"
-          [attr.aria-label]="'ui.toast.close' | translate"
-          (click)="toasts.dismiss(toast.id)"
-        >
-          <app-icon name="lucideX" />
-        </button>
-      </div>
-    </ng-template>
-  `,
+  template: '',
 })
 export class Toaster {
-  protected readonly toasts = inject(Toasts);
-  protected readonly politeToasts = computed(() =>
-    this.toasts.items().filter((t) => t.tone !== 'error'),
-  );
-  protected readonly errorToasts = computed(() =>
-    this.toasts.items().filter((t) => t.tone === 'error'),
-  );
-
-  protected iconFor(toast: Toast): IconName {
-    return ICON[toast.tone];
+  constructor() {
+    const toasts = inject(Toasts);
+    toasts.attach(inject(Injector));
+    inject(DestroyRef).onDestroy(() => toasts.detach());
   }
 }
