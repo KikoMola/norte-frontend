@@ -8,7 +8,9 @@
     "newCompany": "New company",
     "settings": "Settings",
     "taxes": "Taxes",
-    "paymentMethods": "Payment methods"
+    "paymentMethods": "Payment methods",
+    "products": "Products",
+    "newProduct": "New product"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -18,9 +20,11 @@
       "home": "Home",
       "companies": "Companies",
       "groups": {
-        "crm": "CRM"
+        "crm": "CRM",
+        "sales": "Sales"
       },
-      "settings": "Settings"
+      "settings": "Settings",
+      "products": "Products"
     },
     "collapse": "Collapse menu",
     "expand": "Expand menu"
@@ -123,7 +127,12 @@
     "concurrency": {
       "conflict": "Someone changed this data at the same time. Reload to see the latest version."
     },
-    "internal": "Unexpected server error. If it happens again, report it with the trace."
+    "internal": "Unexpected server error. If it happens again, report it with the trace.",
+    "product": {
+      "reference": {
+        "duplicate": "There is already a product with that reference."
+      }
+    }
   },
   "validation": {
     "required": "This field is required.",
@@ -197,6 +206,14 @@
       "percentage": {
         "invalid": "It must be above 0 and up to 100, with at most 2 decimals."
       }
+    },
+    "product": {
+      "tax_type": {
+        "invalid": "Choose one of the VAT rates."
+      }
+    },
+    "currency": {
+      "unsupported": "The amount must be in euros."
     }
   }
 }

@@ -8,7 +8,9 @@
     "newCompany": "Nueva empresa",
     "settings": "Ajustes",
     "taxes": "Impuestos",
-    "paymentMethods": "Formas de pago"
+    "paymentMethods": "Formas de pago",
+    "products": "Productos",
+    "newProduct": "Nuevo producto"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -18,9 +20,11 @@
       "home": "Inicio",
       "companies": "Empresas",
       "groups": {
-        "crm": "CRM"
+        "crm": "CRM",
+        "sales": "Ventas"
       },
-      "settings": "Ajustes"
+      "settings": "Ajustes",
+      "products": "Productos"
     },
     "collapse": "Contraer menú",
     "expand": "Expandir menú"
@@ -123,7 +127,12 @@
     "concurrency": {
       "conflict": "Alguien ha cambiado estos datos a la vez que tú. Recarga para ver la última versión."
     },
-    "internal": "Error inesperado del servidor. Si se repite, avisa con la traza."
+    "internal": "Error inesperado del servidor. Si se repite, avisa con la traza.",
+    "product": {
+      "reference": {
+        "duplicate": "Ya hay un producto con esa referencia."
+      }
+    }
   },
   "validation": {
     "required": "Este campo es obligatorio.",
@@ -197,6 +206,14 @@
       "percentage": {
         "invalid": "Tiene que ser mayor que 0 y hasta 100, con 2 decimales como mucho."
       }
+    },
+    "product": {
+      "tax_type": {
+        "invalid": "Elige uno de los tipos de IVA."
+      }
+    },
+    "currency": {
+      "unsupported": "El importe va en euros."
     }
   }
 }

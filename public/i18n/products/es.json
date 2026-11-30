@@ -1,0 +1,68 @@
+{
+  "products": {
+    "kinds": {
+      "product": "Producto",
+      "service": "Servicio"
+    },
+    "units": {
+      "unit": "Unidad",
+      "hour": "Hora",
+      "day": "Día",
+      "month": "Mes",
+      "kg": "Kilo",
+      "km": "Kilómetro",
+      "m": "Metro",
+      "m2": "Metro cuadrado",
+      "l": "Litro"
+    },
+    "list": {
+      "title": "Productos y servicios",
+      "breadcrumb": "Ventas",
+      "new": "Nuevo producto",
+      "caption": "Productos y servicios del catálogo",
+      "search": "Buscar por nombre o referencia",
+      "searchLabel": "Buscar productos",
+      "statusLabel": "Mostrar",
+      "status": {
+        "active": "Activos",
+        "archived": "Archivados",
+        "all": "Todos"
+      },
+      "archived": "Archivado",
+      "pageCount": "{{count}} en esta página",
+      "emptyTitle": "Aún no hay productos",
+      "emptyBody": "Da de alta lo que vendes para poder ponerlo en las facturas.",
+      "noResultsTitle": "Ningún producto coincide con «{{q}}»",
+      "noResultsBody": "Prueba con otra parte del nombre o con la referencia.",
+      "columns": {
+        "reference": "Referencia",
+        "name": "Nombre",
+        "unit": "Unidad",
+        "unitPrice": "Precio",
+        "vat": "IVA"
+      }
+    },
+    "form": {
+      "newTitle": "Nuevo producto",
+      "editTitle": "Editar {{name}}",
+      "kind": "Tipo",
+      "reference": "Referencia",
+      "referenceHelp": "Código interno, único. Se guarda en mayúsculas.",
+      "name": "Nombre",
+      "description": "Descripción",
+      "descriptionHelp": "Aparece en la línea de la factura, bajo el nombre.",
+      "pricing": "Precio e impuestos",
+      "unitPrice": "Precio unitario",
+      "unitPriceHelp": "En euros, sin IVA.",
+      "unit": "Unidad",
+      "vat": "IVA",
+      "vatPlaceholder": "Elige el tipo de IVA",
+      "archived": "Archivado: no se propone al facturar",
+      "save": "Guardar producto",
+      "cancel": "Cancelar",
+      "saved": "Producto «{{name}}» guardado.",
+      "stale": "Otra persona ha cambiado este producto mientras lo editabas. Recarga para ver la versión actual.",
+      "reload": "Recargar"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "products": {
+    "kinds": {
+      "product": "Product",
+      "service": "Service"
+    },
+    "units": {
+      "unit": "Unit",
+      "hour": "Hour",
+      "day": "Day",
+      "month": "Month",
+      "kg": "Kilogram",
+      "km": "Kilometre",
+      "m": "Metre",
+      "m2": "Square metre",
+      "l": "Litre"
+    },
+    "list": {
+      "title": "Products and services",
+      "breadcrumb": "Sales",
+      "new": "New product",
+      "caption": "Catalog products and services",
+      "search": "Search by name or reference",
+      "searchLabel": "Search products",
+      "statusLabel": "Show",
+      "status": {
+        "active": "Active",
+        "archived": "Archived",
+        "all": "All"
+      },
+      "archived": "Archived",
+      "pageCount": "{{count}} on this page",
+      "emptyTitle": "No products yet",
+      "emptyBody": "Add what you sell so you can put it on invoices.",
+      "noResultsTitle": "No product matches “{{q}}”",
+      "noResultsBody": "Try another part of the name or the reference.",
+      "columns": {
+        "reference": "Reference",
+        "name": "Name",
+        "unit": "Unit",
+        "unitPrice": "Price",
+        "vat": "VAT"
+      }
+    },
+    "form": {
+      "newTitle": "New product",
+      "editTitle": "Edit {{name}}",
+      "kind": "Kind",
+      "reference": "Reference",
+      "referenceHelp": "Internal, unique code. Stored in capitals.",
+      "name": "Name",
+      "description": "Description",
+      "descriptionHelp": "Shown on the invoice line, under the name.",
+      "pricing": "Price and taxes",
+      "unitPrice": "Unit price",
+      "unitPriceHelp": "In euros, without VAT.",
+      "unit": "Unit",
+      "vat": "VAT",
+      "vatPlaceholder": "Choose the VAT rate",
+      "archived": "Archived: not suggested when invoicing",
+      "save": "Save product",
+      "cancel": "Cancel",
+      "saved": "Product “{{name}}” saved.",
+      "stale": "Someone else changed this product while you were editing it. Reload to see the current version.",
+      "reload": "Reload"
+    }
+  }
+}
