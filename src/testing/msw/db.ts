@@ -1,4 +1,4 @@
-import type { AuditEvent, Company, CompanySettings, Me } from '../../app/api';
+import type { AuditEvent, Company, CompanySettings, Contact, Me } from '../../app/api';
 import { getGetMeResponseMock } from '../../app/api/mocks';
 
 /**
@@ -8,19 +8,65 @@ import { getGetMeResponseMock } from '../../app/api/mocks';
 export interface MockDb {
   me: Me | null;
   companies: Company[];
+  /** Versión de cada empresa para If-Match, y su historial del más reciente al más antiguo (paso 1.10). */
+  companyVersions: Record<string, number>;
+  companyHistory: Record<string, AuditEvent[]>;
+  contacts: Contact[];
+  contactVersions: Record<string, number>;
   /** Ajustes de la empresa (paso 1.9) con su versión para If-Match y su historial, del más reciente al más antiguo. */
   settings: CompanySettings;
   settingsVersion: number;
   settingsHistory: AuditEvent[];
 }
 
+/** Identificadores fijos: los tests y el E2E navegan a /empresas/<id>. */
+export const ACME_ID = '0b6f1c3e-9a43-4d0e-8f1e-7f6a2b1c9d10';
+
 const seedCompanies = (): Company[] => [
-  company('Acme Ibérica S.L.', 'B12345674', '2026-11-24T09:30:00Z'),
+  {
+    ...company('Acme Ibérica S.L.', 'B12345674', '2026-11-24T09:30:00Z'),
+    id: ACME_ID,
+    tradeName: 'Acme',
+    email: 'facturas@acme.test',
+    phone: '961 00 00 00',
+    address: {
+      line1: 'Calle Mayor 1',
+      postalCode: '46001',
+      city: 'Valencia',
+      province: 'Valencia',
+      country: 'ES',
+    },
+    creditLimit: { amount: '10000.00', currency: 'EUR' },
+  },
   company('Globex Levante S.A.', 'A58818501', '2026-11-23T16:05:00Z'),
   company('Talleres Ebro S.L.', 'B50000009', '2026-11-20T11:12:00Z'),
   company('Construcciones Duero S.A.', 'A47000005', '2026-11-18T08:45:00Z'),
   company('Distribuciones Turia S.L.', 'B46000006', '2026-11-12T17:20:00Z'),
 ];
+
+const seedContacts = (): Contact[] => [
+  contact(ACME_ID, 'Lucía', 'Serrano', 'Responsable de administración', 'billing'),
+  contact(ACME_ID, 'Pablo', 'Arnau', 'Director de planta', 'decision_maker'),
+];
+
+const seedCompanyHistory = (): Record<string, AuditEvent[]> => ({
+  [ACME_ID]: [
+    {
+      id: '3',
+      occurredAt: '2026-11-24T10:21:00Z',
+      action: 'updated',
+      actor: { id: 'user-ana', name: 'Ana García' },
+      changes: [{ field: 'address.city', from: 'Paterna', to: 'Valencia' }],
+    },
+    {
+      id: '1',
+      occurredAt: '2026-11-24T09:30:00Z',
+      action: 'created',
+      actor: { id: 'user-ana', name: 'Ana García' },
+      changes: [],
+    },
+  ],
+});
 
 const seedSettings = (): CompanySettings => ({
   legalName: 'Acme Ibérica S.L.',
@@ -54,6 +100,10 @@ const seedSettingsHistory = (): AuditEvent[] => [
 export const db: MockDb = {
   me: getGetMeResponseMock(),
   companies: seedCompanies(),
+  companyVersions: {},
+  companyHistory: seedCompanyHistory(),
+  contacts: seedContacts(),
+  contactVersions: {},
   settings: seedSettings(),
   settingsVersion: 1,
   settingsHistory: seedSettingsHistory(),
@@ -63,6 +113,10 @@ export const db: MockDb = {
 export function resetDb(overrides: Partial<MockDb> = {}): void {
   db.me = getGetMeResponseMock();
   db.companies = seedCompanies();
+  db.companyVersions = {};
+  db.companyHistory = seedCompanyHistory();
+  db.contacts = seedContacts();
+  db.contactVersions = {};
   db.settings = seedSettings();
   db.settingsVersion = 1;
   db.settingsHistory = seedSettingsHistory();
@@ -70,5 +124,35 @@ export function resetDb(overrides: Partial<MockDb> = {}): void {
 }
 
 export function company(name: string, taxId: string, createdAt: string): Company {
-  return { id: crypto.randomUUID(), name, taxId, createdAt, updatedAt: createdAt };
+  return {
+    id: crypto.randomUUID(),
+    name,
+    taxId,
+    address: { country: 'ES' },
+    isCustomer: true,
+    isSupplier: false,
+    createdAt,
+    updatedAt: createdAt,
+  };
+}
+
+export function contact(
+  companyId: string,
+  firstName: string,
+  lastName: string | null,
+  jobTitle: string | null,
+  role: Contact['role'],
+): Contact {
+  const now = '2026-11-24T09:30:00Z';
+  return {
+    id: crypto.randomUUID(),
+    companyId,
+    firstName,
+    lastName,
+    jobTitle,
+    email: `${firstName.toLowerCase()}@acme.test`,
+    role,
+    createdAt: now,
+    updatedAt: now,
+  };
 }

@@ -29,6 +29,7 @@ import {
   lucideTrash2,
   lucideTriangleAlert,
   lucideUpload,
+  lucideUsers,
   lucideX,
 } from '@ng-icons/lucide';
 
@@ -62,6 +63,7 @@ const ICONS = {
   lucideTrash2,
   lucideTriangleAlert,
   lucideUpload,
+  lucideUsers,
   lucideX,
 };
 

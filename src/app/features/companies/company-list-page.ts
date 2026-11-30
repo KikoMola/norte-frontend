@@ -98,7 +98,7 @@ const SEARCH_DEBOUNCE_MS = 300;
         </div>
 
         <ng-template appCell="name" let-company>
-          <span class="font-medium text-text">{{ company.name }}</span>
+          <a class="font-medium text-text" [routerLink]="company.id">{{ company.name }}</a>
         </ng-template>
 
         @if (!query() && session.can('company:edit')) {
@@ -160,6 +160,7 @@ export class CompanyListPage {
         value: (c) => c.taxId,
         numeric: false,
       },
+      { id: 'city', header: 'companies.list.columns.city', value: (c) => c.address.city },
       {
         id: 'createdAt',
         header: 'companies.list.columns.createdAt',

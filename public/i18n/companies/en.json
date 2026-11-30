@@ -7,7 +7,12 @@
       "search": "Search by name or tax ID",
       "searchLabel": "Search companies",
       "caption": "Companies in your organization",
-      "columns": { "name": "Company", "taxId": "Tax ID", "createdAt": "Created" },
+      "columns": {
+        "name": "Company",
+        "taxId": "Tax ID",
+        "createdAt": "Created",
+        "city": "City"
+      },
       "pageCount": "{{count}} companies on this page",
       "emptyTitle": "No companies yet",
       "emptyBody": "Add the first one to start working with it.",
@@ -27,6 +32,137 @@
       "saving": "Saving…",
       "cancel": "Cancel",
       "created": "Company “{{name}}” created."
+    },
+    "detail": {
+      "breadcrumb": "Companies",
+      "loadError": "The company could not be loaded.",
+      "notFound": "This company does not exist or you no longer have access to it.",
+      "back": "Back to companies",
+      "edit": "Edit",
+      "customer": "Customer",
+      "supplier": "Supplier",
+      "since": "Customer since {{date}}",
+      "tabs": {
+        "label": "Company sections",
+        "summary": "Summary",
+        "contacts": "Contacts",
+        "history": "History"
+      },
+      "fiscal": {
+        "title": "Tax and commercial details",
+        "legalName": "Legal name",
+        "tradeName": "Trade name",
+        "taxId": "Tax ID",
+        "address": "Registered address",
+        "email": "Billing email",
+        "phone": "Phone",
+        "website": "Website",
+        "creditLimit": "Credit limit",
+        "noCreditLimit": "No limit",
+        "empty": "Not provided"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "seeAll": "See all {{count}} contacts",
+        "empty": "No contacts yet."
+      },
+      "history": {
+        "title": "History",
+        "seeAll": "See all",
+        "subject": "the company"
+      }
+    },
+    "form": {
+      "newTitle": "New company",
+      "editTitle": "Edit {{name}}",
+      "fiscal": "Tax details",
+      "tradeName": "Trade name",
+      "tradeNameHelp": "If different from the legal name.",
+      "kind": "Relationship",
+      "isCustomer": "Customer",
+      "isSupplier": "Supplier",
+      "kindHelp": "A company can be a customer, a supplier or both.",
+      "address": "Registered address",
+      "line1": "Address",
+      "line2": "Address (continued)",
+      "postalCode": "Postal code",
+      "city": "City",
+      "province": "Province",
+      "country": "Country",
+      "contact": "Contact and credit",
+      "email": "Billing email",
+      "phone": "Phone",
+      "website": "Website",
+      "creditLimit": "Credit limit (€)",
+      "creditLimitHelp": "Leave it empty for no limit.",
+      "saveChanges": "Save changes",
+      "updated": "Company “{{name}}” updated.",
+      "stale": "Someone else changed this company while you were editing it. Reload to see the current version.",
+      "reload": "Reload",
+      "duplicates": {
+        "title": "This company may already exist",
+        "tax_id": "same tax ID",
+        "similar_name": "similar name"
+      }
+    },
+    "contacts": {
+      "add": "Add contact",
+      "caption": "Contacts of {{name}}",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "role": "Role",
+        "actions": "Actions"
+      },
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}",
+      "confirmDelete": "Delete {{name}}?",
+      "confirm": "Delete",
+      "cancel": "Cancel",
+      "deleted": "Contact deleted.",
+      "newTitle": "New contact",
+      "editTitle": "Edit contact",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "jobTitle": "Job title",
+      "email": "Email",
+      "phone": "Phone",
+      "role": "Role",
+      "roleHelp": "Invoices are sent to the billing contact.",
+      "noRole": "No role",
+      "save": "Save contact",
+      "saving": "Saving…",
+      "saved": "Contact “{{name}}” saved.",
+      "stale": "Someone else changed this contact while you were editing it. Reload to see the current version.",
+      "roles": {
+        "billing": "Billing",
+        "decision_maker": "Decision maker",
+        "purchasing": "Purchasing",
+        "technical": "Technical",
+        "other": "Other"
+      }
+    },
+    "fields": {
+      "name": "the legal name",
+      "taxId": "the tax ID",
+      "tradeName": "the trade name",
+      "email": "the billing email",
+      "phone": "the phone",
+      "website": "the website",
+      "address.line1": "the address",
+      "address.line2": "the address (continued)",
+      "address.postalCode": "the postal code",
+      "address.city": "the city",
+      "address.province": "the province",
+      "address.country": "the country",
+      "creditLimit": "the credit limit",
+      "isCustomer": "whether it is a customer",
+      "isSupplier": "whether it is a supplier"
+    },
+    "values": {
+      "true": "yes",
+      "false": "no"
     }
   }
 }

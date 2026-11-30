@@ -2,7 +2,10 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 
+import { Badge } from './badge/badge';
+import { Breadcrumbs } from './breadcrumbs/breadcrumbs';
 import { Button } from './button/button';
+import { Description, DescriptionList } from './description-list/description-list';
 import { Field } from './field/field';
 import { History } from './history/history';
 import { ICON_NAMES, Icon } from './icon/icon';
@@ -11,6 +14,7 @@ import { PageHeader } from './page-header/page-header';
 import { Panel } from './panel/panel';
 import { Search } from './search/search';
 import { Select } from './select/select';
+import { Tabs } from './tabs/tabs';
 import { Textarea } from './textarea/textarea';
 import { Tooltip } from './tooltip/tooltip';
 
@@ -23,7 +27,11 @@ const meta: Meta = {
   decorators: [
     moduleMetadata({
       imports: [
+        Badge,
+        Breadcrumbs,
         Button,
+        Description,
+        DescriptionList,
         Field,
         History,
         Icon,
@@ -33,6 +41,7 @@ const meta: Meta = {
         ReactiveFormsModule,
         Search,
         Select,
+        Tabs,
         Textarea,
         Tooltip,
       ],
@@ -147,6 +156,35 @@ export const Tooltips: Story = {
   }),
 };
 
+/** Migas, pestañas y lista de datos de la ficha de empresa (paso 1.10). Las flechas mueven entre pestañas. */
+export const FichaNavegacion: Story = {
+  name: 'Migas, pestañas y lista de datos',
+  render: () => ({
+    props: {
+      crumbs: [{ label: 'Empresas', link: '/empresas' }, { label: 'Cerámicas del Turia S.L.' }],
+      tabs: [
+        { value: 'resumen', label: 'Resumen' },
+        { value: 'contactos', label: 'Contactos', count: 4 },
+        { value: 'historial', label: 'Historial' },
+      ],
+      active: 'resumen',
+    },
+    template: `
+      <div class="flex max-w-[720px] flex-col gap-4">
+        <app-breadcrumbs label="Migas de pan" [items]="crumbs" />
+        <app-tabs label="Secciones de la empresa" [tabs]="tabs" [value]="active" (valueChange)="active = $event">
+          <app-panel heading="Datos fiscales">
+            <dl appDescriptionList>
+              <div appDescription term="Razón social">Cerámicas del Turia S.L.</div>
+              <div appDescription term="NIF" numeric>B46218734</div>
+              <div appDescription term="Teléfono" empty emptyText="Sin datos"></div>
+            </dl>
+          </app-panel>
+        </app-tabs>
+      </div>`,
+  }),
+};
+
 export const PanelYCabecera: Story = {
   name: 'Panel y cabecera de página',
   render: () => ({
@@ -202,6 +240,20 @@ export const Historial: Story = {
         <app-panel heading="Cargando"><app-history status="loading" /></app-panel>
         <app-panel heading="Sin cambios"><app-history /></app-panel>
         <app-panel heading="Error"><app-history status="error" /></app-panel>
+      </div>`,
+  }),
+};
+
+/** Etiquetas de estado y categoría (pasos 1.10 y 1.18). */
+export const Etiquetas: Story = {
+  render: () => ({
+    template: `
+      <div class="flex flex-wrap items-center gap-3">
+        <app-badge tone="ok">Pagada</app-badge>
+        <app-badge tone="warn">Pendiente</app-badge>
+        <app-badge tone="err">Vencida</app-badge>
+        <app-badge tone="info" [dot]="false">Facturación</app-badge>
+        <app-badge [dot]="false">Decisor</app-badge>
       </div>`,
   }),
 };
