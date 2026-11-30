@@ -86,7 +86,7 @@ const normalize = (text: string) =>
     <div
       *ngpSelectPortal
       ngpSelectDropdown
-      class="absolute z-40 flex max-h-[min(320px,var(--ngp-select-available-height,320px))] w-(--ngp-select-width) min-w-48 flex-col overflow-y-auto rounded-r border border-border bg-surface p-1 text-body text-text shadow-pop outline-none"
+      class="absolute z-40 flex origin-(--ngp-select-transform-origin) data-enter:animate-overlay-in data-exit:animate-overlay-out max-h-[min(320px,var(--ngp-select-available-height,320px))] w-(--ngp-select-width) min-w-48 flex-col overflow-y-auto rounded-r border border-border bg-surface p-1 text-body text-text shadow-pop outline-none"
     >
       @for (option of options(); track $index) {
         <div
@@ -179,8 +179,11 @@ export class Select<T = unknown> implements ControlValueAccessor {
     this.typed = repeated + normalize(event.key);
     const query = new Set(this.typed).size === 1 ? this.typed[0] : this.typed;
 
+    // Mientras la lista hace su animación de salida sigue «abierta» para el primitivo, pero para quien teclea ya
+    // está cerrada: la letra tiene que elegir la opción, no marcarla en una lista que se va.
+    const open = state.open() && !state.overlay()?.isClosing();
     const options = this.options();
-    const current = state.open()
+    const current = open
       ? state.activeDescendantManager.index()
       : options.findIndex((option) => option === this.selected());
     const start = query.length > 1 ? Math.max(current, 0) : current + 1;
@@ -188,7 +191,7 @@ export class Select<T = unknown> implements ControlValueAccessor {
       const index = (start + step) % options.length;
       const option = options[index];
       if (!option.disabled && normalize(option.label).startsWith(query)) {
-        if (state.open()) {
+        if (open) {
           state.activeDescendantManager.activateByIndex(index, { origin: 'keyboard' });
         } else {
           state.setValue(option.value);

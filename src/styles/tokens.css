@@ -106,6 +106,29 @@
 }
 
 @theme {
+  /*
+   * Capas flotantes (lista de app-select, tooltip, y más adelante menú y popover). Angular Primitives pone
+   * `data-enter` al mostrarlas y `data-exit` al ocultarlas, y espera a que acabe la animación de salida antes de
+   * quitarlas del DOM. Aparecen con fundido y escalado desde el disparador (cada primitivo da su
+   * `--ngp-*-transform-origin`). Con «reducir movimiento», la regla global de styles.css las deja en ~0 ms.
+   */
+  --animate-overlay-in: overlay-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-overlay-out: overlay-out 100ms ease-in forwards;
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
+  @keyframes overlay-out {
+    to {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+
   /* Radios: 3 px badges y casillas, 4 px controles, 6 px paneles y diálogos. */
   --radius-*: initial;
   --radius-sm: 3px;
