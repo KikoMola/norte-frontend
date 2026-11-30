@@ -32,7 +32,7 @@ import { History, type HistoryEvent, type HistoryStatus } from '../../ui/history
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
 import { Panel } from '../../ui/panel/panel';
-import { Select } from '../../ui/select/select';
+import { Select, type SelectOption } from '../../ui/select/select';
 import { Toasts } from '../../ui/toast/toast';
 
 const LOGO_MAX_BYTES = 512 * 1024;
@@ -243,11 +243,7 @@ type Language = (typeof LANGUAGES)[number];
                 [error]="errorFor('address.country')"
                 required
               >
-                <select appSelect formControlName="country" autocomplete="country">
-                  @for (country of countries(); track country.code) {
-                    <option [value]="country.code">{{ country.name }}</option>
-                  }
-                </select>
+                <app-select formControlName="country" [options]="countryOptions()" />
               </app-field>
             </div>
           </app-panel>
@@ -303,22 +299,14 @@ type Language = (typeof LANGUAGES)[number];
                 [error]="errorFor('fiscalYearStartMonth')"
                 required
               >
-                <select appSelect formControlName="fiscalYearStartMonth">
-                  @for (month of months(); track month.value) {
-                    <option [ngValue]="month.value">{{ month.name }}</option>
-                  }
-                </select>
+                <app-select formControlName="fiscalYearStartMonth" [options]="monthOptions()" />
               </app-field>
               <app-field
                 [label]="'settings.company.region.timeZone' | translate"
                 [error]="errorFor('timeZone')"
                 required
               >
-                <select appSelect formControlName="timeZone">
-                  @for (zone of timeZones(); track zone) {
-                    <option [value]="zone">{{ zone }}</option>
-                  }
-                </select>
+                <app-select formControlName="timeZone" [options]="timeZoneOptions()" />
               </app-field>
               <app-field
                 [label]="'settings.company.region.language' | translate"
@@ -326,13 +314,7 @@ type Language = (typeof LANGUAGES)[number];
                 [error]="errorFor('language')"
                 required
               >
-                <select appSelect formControlName="language">
-                  @for (language of languages; track language) {
-                    <option [value]="language">
-                      {{ 'settings.languages.' + language | translate }}
-                    </option>
-                  }
-                </select>
+                <app-select formControlName="language" [options]="languageOptions()" />
               </app-field>
             </div>
           </app-panel>
@@ -519,6 +501,23 @@ export class CompanySettingsPage {
     const zones = Intl.supportedValuesOf('timeZone');
     const current = this.settings()?.timeZone;
     return current && !zones.includes(current) ? [current, ...zones] : zones;
+  });
+
+  protected readonly countryOptions = computed<SelectOption<string>[]>(() =>
+    this.countries().map(({ code, name }) => ({ value: code, label: name })),
+  );
+  protected readonly monthOptions = computed<SelectOption<number>[]>(() =>
+    this.months().map(({ value, name }) => ({ value, label: name })),
+  );
+  protected readonly timeZoneOptions = computed<SelectOption<string>[]>(() =>
+    this.timeZones().map((zone) => ({ value: zone, label: zone })),
+  );
+  protected readonly languageOptions = computed<SelectOption<string>[]>(() => {
+    this.language();
+    return this.languages.map((language) => ({
+      value: language,
+      label: this.translate.instant(`settings.languages.${language}`) as string,
+    }));
   });
 
   constructor() {

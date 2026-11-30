@@ -8,7 +8,7 @@ import { Icon } from '../icon/icon';
  * Campo de formulario (paso 0.27): etiqueta 13/18 peso 500, control, ayuda y error.
  *
  * Es un `ngpFormField` de Angular Primitives: la etiqueta (`ngpLabel`), la ayuda (`ngpDescription`) y el error
- * (`ngpError`) se registran en él, y el control proyectado (input[appInput], select[appSelect]…) recibe solo su
+ * (`ngpError`) se registran en él, y el control proyectado (input[appInput], app-select…) recibe solo su
  * `id`, `aria-labelledby`, `aria-describedby` y `aria-invalid`. El campo lee el estado del control de Angular Forms,
  * así que `aria-invalid` aparece cuando el control es inválido y está tocado, que es cuando se pasa `error`.
  *

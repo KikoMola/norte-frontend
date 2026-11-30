@@ -17,7 +17,7 @@ async function render() {
   return fixture;
 }
 
-function field(element: HTMLElement, name: string): HTMLInputElement | HTMLSelectElement {
+function field(element: HTMLElement, name: string): HTMLElement {
   return element.querySelector(`[formcontrolname="${name}"]`)!;
 }
 
@@ -39,11 +39,9 @@ describe('CompanySettingsPage', () => {
     expect((field(element, 'legalName') as HTMLInputElement).value).toBe('Acme Ibérica S.L.');
     expect((field(element, 'taxId') as HTMLInputElement).value).toBe('B12345674');
     expect((field(element, 'city') as HTMLInputElement).value).toBe('Valencia');
-    expect((field(element, 'country') as HTMLSelectElement).value).toBe('ES');
-    expect((field(element, 'timeZone') as HTMLSelectElement).value).toBe('Europe/Madrid');
-    expect(
-      (field(element, 'fiscalYearStartMonth') as HTMLSelectElement).selectedOptions[0].textContent,
-    ).toContain('Enero');
+    expect(field(element, 'country').textContent).toContain('España');
+    expect(field(element, 'timeZone').textContent).toContain('Europe/Madrid');
+    expect(field(element, 'fiscalYearStartMonth').textContent).toContain('Enero');
   });
 
   it('is read only without settings:edit', async () => {
@@ -51,7 +49,7 @@ describe('CompanySettingsPage', () => {
     const element = (await render()).nativeElement as HTMLElement;
 
     expect(element.querySelector('[role="note"]')?.textContent).toContain('Solo puedes consultar');
-    expect(field(element, 'legalName').disabled).toBe(true);
+    expect((field(element, 'legalName') as HTMLInputElement).disabled).toBe(true);
     expect(button(element, 'Guardar cambios')).toBeUndefined();
     expect(button(element, 'Subir logo')).toBeUndefined();
   });
