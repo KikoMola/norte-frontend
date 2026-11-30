@@ -6,7 +6,9 @@
     "home": "Home",
     "companies": "Companies",
     "newCompany": "New company",
-    "settings": "Settings"
+    "settings": "Settings",
+    "taxes": "Taxes",
+    "paymentMethods": "Payment methods"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -158,6 +160,43 @@
     "logo": {
       "unsupported_type": "The logo must be a PNG, JPEG or WebP image.",
       "too_large": "The logo cannot exceed 512 KB."
+    },
+    "tax_type": {
+      "name": {
+        "duplicate": "There is already a tax with that name."
+      },
+      "kind": {
+        "immutable": "The kind cannot be changed."
+      }
+    },
+    "tax_rate": {
+      "valid_from": {
+        "duplicate": "Another period starts on that day."
+      },
+      "surcharge": {
+        "not_vat": "Only VAT rates carry an equivalence surcharge."
+      }
+    },
+    "rate": {
+      "invalid": "It must be a percentage between 0 and 100 with up to 4 decimals."
+    },
+    "payment_method": {
+      "name": {
+        "duplicate": "There is already a payment method with that name."
+      },
+      "installments": {
+        "total": "Due date percentages must add up to 100."
+      },
+      "not_found": "That payment method does not exist."
+    },
+    "installment": {
+      "days": {
+        "invalid": "It must be between 0 and 365 days.",
+        "order": "Each due date must come after the previous one."
+      },
+      "percentage": {
+        "invalid": "It must be above 0 and up to 100, with at most 2 decimals."
+      }
     }
   }
 }

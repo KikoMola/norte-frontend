@@ -16,13 +16,14 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { debounceTime, distinctUntilChanged, map, merge, of, switchMap } from 'rxjs';
+import { catchError, debounceTime, distinctUntilChanged, map, merge, of, switchMap } from 'rxjs';
 
 import {
   type Company,
   type CompanyDuplicateList,
   type CompanyUpdate,
   CompaniesService,
+  PaymentMethodsService,
 } from '../../api';
 import {
   applyServerErrors,
@@ -350,6 +351,13 @@ type Duplicate = CompanyDuplicateList['items'][number];
                 maxlength="20"
               />
             </app-field>
+            <app-field
+              [label]="'companies.form.paymentMethod' | translate"
+              [hint]="'companies.form.paymentMethodHelp' | translate"
+              [error]="errorFor('paymentMethodId')"
+            >
+              <app-select formControlName="paymentMethodId" [options]="paymentMethodOptions()" />
+            </app-field>
           </div>
         </app-panel>
 
@@ -411,6 +419,8 @@ export class CompanyFormPage {
     phone: ['', Validators.maxLength(30)],
     website: ['', Validators.maxLength(200)],
     creditLimit: ['', Validators.pattern(AMOUNT)],
+    /** Vacío: la forma de pago por defecto del tenant. */
+    paymentMethodId: [''],
   });
 
   protected readonly saving = signal(false);
@@ -422,7 +432,8 @@ export class CompanyFormPage {
   private idempotencyKey = crypto.randomUUID();
 
   private readonly formEvents = toSignal(this.form.events);
-  private readonly language = toSignal(this.translate.onLangChange);
+  /** Emite cuando llegan las traducciones de empresas (se cargan con la ruta) y en cada cambio de idioma. */
+  private readonly language = toSignal(this.translate.stream('companies.form.paymentMethod'));
 
   protected readonly countries = computed(() => {
     const language = this.i18n.current();
@@ -434,6 +445,35 @@ export class CompanyFormPage {
   protected readonly countryOptions = computed<SelectOption<string>[]>(() =>
     this.countries().map(({ code, name }) => ({ value: code, label: name })),
   );
+
+  /** Formas de pago del tenant (paso 1.12). Si no se pueden leer, solo queda «la por defecto». */
+  private readonly paymentMethods = toSignal(
+    inject(PaymentMethodsService)
+      .listPaymentMethods()
+      .pipe(
+        map((list) => list.items),
+        catchError(() => of([])),
+      ),
+    { initialValue: [] },
+  );
+
+  /** La opción vacía es «la por defecto», con su nombre para que se sepa cuál es. */
+  protected readonly paymentMethodOptions = computed<SelectOption<string>[]>(() => {
+    this.language();
+    const methods = this.paymentMethods();
+    const byDefault = methods.find((method) => method.isDefault);
+    return [
+      {
+        value: '',
+        label: byDefault
+          ? this.translate.instant('companies.form.paymentMethodDefaultNamed', {
+              name: byDefault.name,
+            })
+          : this.translate.instant('companies.form.paymentMethodDefault'),
+      },
+      ...methods.map((method) => ({ value: method.id, label: method.name })),
+    ];
+  });
 
   /** Posibles duplicados del nombre o el NIF que se escriben, con retardo para no pedir a cada tecla. */
   protected readonly duplicates = toSignal(
@@ -523,6 +563,7 @@ export class CompanyFormPage {
                 ? company.creditLimit.amount.replace('.', ',')
                 : company.creditLimit.amount
               : '',
+            paymentMethodId: company.paymentMethodId ?? '',
           });
         },
         error: () => this.loadFailed.set(true),
@@ -597,6 +638,7 @@ export class CompanyFormPage {
       phone: optional(value.phone),
       website: optional(value.website),
       creditLimit: limit ? { amount: limit, currency: 'EUR' } : null,
+      paymentMethodId: value.paymentMethodId || null,
     };
   }
 

@@ -5,6 +5,7 @@ import { moduleMetadata } from '@storybook/angular';
 import { Badge } from './badge/badge';
 import { Breadcrumbs } from './breadcrumbs/breadcrumbs';
 import { Button } from './button/button';
+import { Checkbox } from './checkbox/checkbox';
 import { Description, DescriptionList } from './description-list/description-list';
 import { Field } from './field/field';
 import { History } from './history/history';
@@ -30,6 +31,7 @@ const meta: Meta = {
         Badge,
         Breadcrumbs,
         Button,
+        Checkbox,
         Description,
         DescriptionList,
         Field,
@@ -129,6 +131,11 @@ export const Campos: Story = {
         <app-field label="País" required>
           <app-select [options]="[{ value: 'ES', label: 'España' }]" value="ES" disabled />
         </app-field>
+        <div class="col-span-2 flex flex-wrap gap-5">
+          <app-checkbox [checked]="true">Cliente</app-checkbox>
+          <app-checkbox>Proveedor</app-checkbox>
+          <app-checkbox disabled>Bloqueada</app-checkbox>
+        </div>
         <app-field label="Observaciones" hint="Texto largo (app-textarea).">
           <textarea appTextarea rows="3">Entregar por la mañana.</textarea>
         </app-field>

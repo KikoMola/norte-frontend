@@ -14,3 +14,18 @@ export function formatMoney(money: Money, language: string): string {
 export function countryName(code: string, language: string): string {
   return new Intl.DisplayNames([language], { type: 'region' }).of(code) ?? code;
 }
+
+/** Porcentaje del contrato («5.2») en el formato del idioma: «5,2 %». Solo para pintarlo. */
+export function formatPercent(value: string, language: string): string {
+  return new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 4 }).format(
+    Number(value) / 100,
+  );
+}
+
+/** Fecha del contrato («2012-09-01», sin hora) en el formato del idioma: «1 sept 2012». */
+export function formatDate(date: string, language: string): string {
+  const [year, month, day] = date.split('-').map(Number);
+  return new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(year, month - 1, day)),
+  );
+}

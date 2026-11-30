@@ -9,8 +9,12 @@ interface SettingsSection {
   route: string;
 }
 
-/** Solo las secciones que existen; series, impuestos y el resto se añaden con sus pasos. */
-const SECTIONS: SettingsSection[] = [{ label: 'settings.sections.company', route: 'empresa' }];
+/** Solo las secciones que existen; las series de facturación y el resto se añaden con sus pasos. */
+const SECTIONS: SettingsSection[] = [
+  { label: 'settings.sections.company', route: 'empresa' },
+  { label: 'settings.sections.taxes', route: 'impuestos' },
+  { label: 'settings.sections.paymentMethods', route: 'formas-de-pago' },
+];
 
 /**
  * Ajustes como en el lienzo: submenú de secciones a la izquierda y la sección elegida a la derecha. En pantallas

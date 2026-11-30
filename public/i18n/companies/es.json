@@ -103,7 +103,11 @@
         "title": "Puede que esta empresa ya exista",
         "tax_id": "mismo NIF",
         "similar_name": "nombre parecido"
-      }
+      },
+      "paymentMethod": "Forma de pago",
+      "paymentMethodHelp": "La que se propone en sus facturas.",
+      "paymentMethodDefault": "La por defecto",
+      "paymentMethodDefaultNamed": "La por defecto ({{name}})"
     },
     "contacts": {
       "add": "Añadir contacto",

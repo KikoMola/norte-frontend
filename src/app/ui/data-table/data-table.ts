@@ -177,7 +177,7 @@ const features = tableFeatures({});
                             [ngTemplateOutletContext]="{ $implicit: row.original }"
                           />
                         } @else {
-                          {{ cell.getValue() }}
+                          {{ column.value(row.original) }}
                         }
                       </td>
                     }

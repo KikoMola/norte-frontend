@@ -3,7 +3,9 @@
     "title": "Ajustes",
     "sections": {
       "label": "Secciones de ajustes",
-      "company": "Empresa"
+      "company": "Empresa",
+      "taxes": "Impuestos",
+      "paymentMethods": "Formas de pago"
     },
     "company": {
       "loadError": "No se han podido cargar los ajustes de la empresa.",
@@ -84,6 +86,80 @@
     "languages": {
       "es": "Español",
       "en": "Inglés"
+    },
+    "taxes": {
+      "title": "Impuestos",
+      "help": "Tipos de IVA y retenciones con los que facturas. Cuando cambie la ley, añade un tramo con la fecha en que entra en vigor: las facturas toman el porcentaje vigente en su fecha.",
+      "new": "Nuevo tipo",
+      "newTitle": "Nuevo tipo impositivo",
+      "editTitle": "Editar {{name}}",
+      "empty": "No hay tipos de esta clase.",
+      "default": "Por defecto",
+      "kinds": {
+        "vat": "IVA",
+        "withholding": "Retenciones de IRPF"
+      },
+      "columns": {
+        "name": "Nombre",
+        "rate": "Porcentaje",
+        "surcharge": "Recargo de equivalencia",
+        "since": "Vigente desde"
+      },
+      "kind": "Clase",
+      "kindHelp": "El IVA lleva recargo de equivalencia; la retención se resta del total a cobrar.",
+      "kindFixed": "La clase no se puede cambiar.",
+      "name": "Nombre",
+      "isDefault": "Proponerlo por defecto en los productos y facturas nuevos",
+      "rates": "Tramos de vigencia",
+      "ratesHelp": "Cada tramo rige desde su fecha hasta que empieza el siguiente.",
+      "rateN": "Tramo {{n}}",
+      "validFrom": "Desde",
+      "rate": "Porcentaje",
+      "surcharge": "Recargo de equivalencia",
+      "addRate": "Añadir tramo",
+      "removeRate": "Quitar el tramo {{n}}",
+      "save": "Guardar tipo",
+      "cancel": "Cancelar",
+      "saved": "Tipo «{{name}}» guardado.",
+      "stale": "Otra persona ha cambiado este tipo mientras lo editabas. Recarga para ver la versión actual."
+    },
+    "paymentMethods": {
+      "title": "Formas de pago",
+      "help": "Cómo te pagan y en qué vencimientos. La que esté por defecto se propone a las empresas y facturas nuevas.",
+      "new": "Nueva forma de pago",
+      "newTitle": "Nueva forma de pago",
+      "editTitle": "Editar {{name}}",
+      "empty": "No hay formas de pago.",
+      "default": "Por defecto",
+      "cash": "Al contado",
+      "inDays": "A {{days}} días",
+      "columns": {
+        "name": "Nombre",
+        "means": "Medio",
+        "installments": "Vencimientos"
+      },
+      "means": {
+        "transfer": "Transferencia",
+        "direct_debit": "Recibo domiciliado",
+        "card": "Tarjeta",
+        "cash": "Efectivo",
+        "other": "Otro"
+      },
+      "name": "Nombre",
+      "meansLabel": "Medio de pago",
+      "isDefault": "Proponerla por defecto a las empresas y facturas nuevas",
+      "installments": "Vencimientos",
+      "installmentsHelp": "Días desde la fecha de la factura y parte del total de cada vencimiento. Los porcentajes suman 100.",
+      "installmentN": "Vencimiento {{n}}",
+      "days": "Días",
+      "percentage": "Porcentaje",
+      "addInstallment": "Añadir vencimiento",
+      "removeInstallment": "Quitar el vencimiento {{n}}",
+      "total": "Suman {{total}} %",
+      "save": "Guardar forma de pago",
+      "cancel": "Cancelar",
+      "saved": "Forma de pago «{{name}}» guardada.",
+      "stale": "Otra persona ha cambiado esta forma de pago mientras la editabas. Recarga para ver la versión actual."
     }
   }
 }

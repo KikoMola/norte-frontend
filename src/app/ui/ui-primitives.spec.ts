@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 
 import { provideTestTranslations } from '../../testing/i18n';
 import { Breadcrumbs } from './breadcrumbs/breadcrumbs';
+import { Checkbox } from './checkbox/checkbox';
 import { Description, DescriptionList } from './description-list/description-list';
 import { Field } from './field/field';
 import { Select } from './select/select';
@@ -61,6 +62,34 @@ describe('Select', () => {
     fixture.componentInstance.country.disable();
     await fixture.whenStable();
     expect(select.hasAttribute('data-disabled')).toBe(true);
+  });
+});
+
+describe('Checkbox', () => {
+  @Component({
+    imports: [Checkbox, ReactiveFormsModule],
+    template: `<app-checkbox [formControl]="byDefault">Por defecto</app-checkbox>`,
+  })
+  class Host {
+    readonly byDefault = new FormControl(false);
+  }
+
+  it('is a named checkbox that toggles with Space and follows the form', async () => {
+    const fixture = await render(Host);
+    const box = (fixture.nativeElement as HTMLElement).querySelector('app-checkbox') as HTMLElement;
+    expect(box.getAttribute('role')).toBe('checkbox');
+    expect(box.getAttribute('aria-checked')).toBe('false');
+    expect(box.textContent).toContain('Por defecto');
+
+    box.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    await fixture.whenStable();
+    expect(fixture.componentInstance.byDefault.value).toBe(true);
+    expect(box.getAttribute('aria-checked')).toBe('true');
+
+    fixture.componentInstance.byDefault.setValue(false);
+    await fixture.whenStable();
+    expect(box.getAttribute('aria-checked')).toBe('false');
+    expect(fixture.componentInstance.byDefault.dirty).toBe(true);
   });
 });
 
