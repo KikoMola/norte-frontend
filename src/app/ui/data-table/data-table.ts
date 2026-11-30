@@ -17,7 +17,7 @@ import { type RowData, injectTable, tableFeatures } from '@tanstack/angular-tabl
 import { NgpButton } from 'ng-primitives/button';
 
 import { Button } from '../button/button';
-import { Icon } from '../icon/icon';
+import { Icon, type IconName } from '../icon/icon';
 
 export interface DataTableColumn<T extends RowData> {
   id: string;
@@ -235,7 +235,7 @@ export class DataTable<T extends RowData> {
   readonly summary = input('');
   readonly emptyTitle = input('');
   readonly emptyBody = input('');
-  readonly emptyIcon = input<'lucideBuilding2' | 'lucideSearch' | 'lucideUsers'>('lucideBuilding2');
+  readonly emptyIcon = input<IconName>('lucideBuilding2');
   readonly traceId = input<string>();
 
   readonly previous = output();

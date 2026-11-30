@@ -46,6 +46,17 @@ const NAV: ShellNavGroup[] = [
     ],
   },
   {
+    title: 'shell.nav.groups.sales',
+    items: [
+      {
+        label: 'shell.nav.products',
+        icon: 'lucidePackage',
+        route: '/productos',
+        permission: 'product:read',
+      },
+    ],
+  },
+  {
     items: [
       {
         label: 'shell.nav.settings',
@@ -59,7 +70,7 @@ const NAV: ShellNavGroup[] = [
 
 /**
  * Shell de la aplicación (paso 0.28): barra lateral fija y contraíble, barra superior fija y contenido desplazable.
- * La navegación solo muestra lo que existe: Inicio, Empresas y Ajustes. Los grupos (CRM, Ventas, Operaciones, Finanzas) se
+ * La navegación solo muestra lo que existe: Inicio, Empresas, Productos y Ajustes. Los grupos (CRM, Ventas, Operaciones, Finanzas) se
  * irán llenando con cada hito; el cambio de organización, el periodo, las notificaciones y la paleta de comandos
  * no se pintan hasta que funcionen.
  */

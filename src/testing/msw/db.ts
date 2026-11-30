@@ -5,9 +5,11 @@ import type {
   Contact,
   Me,
   PaymentMethod,
+  Product,
   TaxType,
 } from '../../app/api';
 import { getGetMeResponseMock } from '../../app/api/mocks';
+import { seedProducts } from './products-mock';
 import { seedPaymentMethods, seedTaxTypes } from './settings-seed';
 
 /**
@@ -31,6 +33,9 @@ export interface MockDb {
   taxTypeVersions: Record<string, number>;
   paymentMethods: PaymentMethod[];
   paymentMethodVersions: Record<string, number>;
+  /** Catálogo (paso 1.11) con la versión de cada producto para If-Match. */
+  products: Product[];
+  productVersions: Record<string, number>;
 }
 
 /** Identificadores fijos: los tests y el E2E navegan a /empresas/<id>. */
@@ -125,6 +130,8 @@ export const db: MockDb = {
   taxTypeVersions: {},
   paymentMethods: seedPaymentMethods(),
   paymentMethodVersions: {},
+  products: seedProducts(),
+  productVersions: {},
 };
 
 /** Vuelve al estado inicial (entre tests). */
@@ -142,6 +149,8 @@ export function resetDb(overrides: Partial<MockDb> = {}): void {
   db.taxTypeVersions = {};
   db.paymentMethods = seedPaymentMethods();
   db.paymentMethodVersions = {};
+  db.products = seedProducts();
+  db.productVersions = {};
   Object.assign(db, overrides);
 }
 

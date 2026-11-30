@@ -17,6 +17,12 @@ export const routes: Routes = [
       import('./features/companies/companies.routes').then((m) => m.COMPANIES_ROUTES),
   },
   {
+    path: 'productos',
+    canMatch: [requirePermission('product:read')],
+    loadChildren: () =>
+      import('./features/products/products.routes').then((m) => m.PRODUCTS_ROUTES),
+  },
+  {
     path: 'ajustes',
     canMatch: [requirePermission('settings:read')],
     loadChildren: () =>
