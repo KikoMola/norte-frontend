@@ -1,4 +1,4 @@
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 
@@ -11,8 +11,13 @@ import { PageHeader } from './page-header/page-header';
 import { Panel } from './panel/panel';
 import { Search } from './search/search';
 import { Select } from './select/select';
+import { Textarea } from './textarea/textarea';
+import { Tooltip } from './tooltip/tooltip';
 
-/** Componentes básicos del hito 0 (paso 0.27). Cada story se revisa en claro y oscuro y con el panel de accesibilidad. */
+/**
+ * Componentes de ui/ (pasos 0.27 y 1.x), construidos sobre los primitivos headless de Angular Primitives. Cada story se
+ * revisa en claro y oscuro y con el panel de accesibilidad.
+ */
 const meta: Meta = {
   title: 'Componentes',
   decorators: [
@@ -28,6 +33,8 @@ const meta: Meta = {
         ReactiveFormsModule,
         Search,
         Select,
+        Textarea,
+        Tooltip,
       ],
     }),
   ],
@@ -74,8 +81,16 @@ export const Botones: Story = {
   }),
 };
 
+/** Un NIF inválido y ya tocado, como llega a app-field en las pantallas: de ahí salen el error y aria-invalid. */
+function invalidTaxId(): FormControl<string | null> {
+  const control = new FormControl('B12345670', () => ({ taxId: true }));
+  control.markAsTouched();
+  return control;
+}
+
 export const Campos: Story = {
   render: () => ({
+    props: { invalidTaxId: invalidTaxId() },
     template: `
       <div class="grid max-w-[720px] grid-cols-2 gap-x-5 gap-y-4">
         <app-field label="Razón social" hint="Tal como figura en el registro mercantil." required>
@@ -85,7 +100,7 @@ export const Campos: Story = {
           <input appInput placeholder="B12345678" />
         </app-field>
         <app-field label="NIF" error="El NIF no es válido. Revisa la letra de control.">
-          <input appInput value="B12345670" />
+          <input appInput [formControl]="invalidTaxId" />
         </app-field>
         <app-field label="Código de cliente" hint="Se asigna automáticamente.">
           <input appInput value="CLI-00418" disabled />
@@ -99,10 +114,29 @@ export const Campos: Story = {
         <app-field label="País" required>
           <select appSelect disabled><option>España</option></select>
         </app-field>
+        <app-field label="Observaciones" hint="Texto largo (app-textarea).">
+          <textarea appTextarea rows="3">Entregar por la mañana.</textarea>
+        </app-field>
         <div class="flex flex-col gap-1.5">
           <span class="text-small font-medium">Buscador</span>
-          <app-search label="Buscar empresas" placeholder="Buscar por nombre o NIF" />
+          <app-search label="Buscar empresas" placeholder="Buscar por nombre o NIF" value="Turia" />
         </div>
+      </div>`,
+  }),
+};
+
+/** Tooltip (app-tooltip): aparece al pasar el ratón o al enfocar con el teclado y se cierra con Escape. */
+export const Tooltips: Story = {
+  render: () => ({
+    template: `
+      <div class="flex flex-wrap items-center gap-3 p-10">
+        <button appButton iconOnly aria-label="Editar" appTooltip="Editar"><app-icon name="lucidePencil" /></button>
+        <button appButton iconOnly aria-label="Subir logo" appTooltip="Subir logo" appTooltipPlacement="bottom">
+          <app-icon name="lucideUpload" />
+        </button>
+        <button appButton appTooltip="Se envía al correo de facturación del cliente" appTooltipPlacement="right">
+          Enviar por correo
+        </button>
       </div>`,
   }),
 };

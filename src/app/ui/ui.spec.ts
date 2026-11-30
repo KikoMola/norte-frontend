@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { provideRouter } from '@angular/router';
 
 import { provideTestTranslations } from '../../testing/i18n';
@@ -14,6 +14,7 @@ import {
 import { Field } from './field/field';
 import { History, HistoryEvent, HistoryStatus } from './history/history';
 import { Input } from './input/input';
+import { Search } from './search/search';
 import { Sidebar } from './sidebar/sidebar';
 import { Toaster, Toasts } from './toast/toast';
 
@@ -44,6 +45,10 @@ describe('Button', () => {
     fixture.componentInstance.loading.set(true);
     await fixture.whenStable();
     expect(button.getAttribute('aria-busy')).toBe('true');
+    // ngpButton: pendiente sigue enfocable, pero no acepta clics ni envía el formulario.
+    expect(button.hasAttribute('data-pending')).toBe(true);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.disabled).toBe(false);
   });
 });
 
@@ -57,7 +62,7 @@ describe('Field and Input', () => {
     `,
   })
   class Host {
-    control = new FormControl('');
+    control = new FormControl('', Validators.required);
     readonly error = signal<string | null>(null);
   }
 
@@ -67,11 +72,15 @@ describe('Field and Input', () => {
     const input = element.querySelector('input')!;
     const label = element.querySelector('label')!;
     expect(label.getAttribute('for')).toBe(input.id);
+    expect(input.getAttribute('aria-labelledby')).toBe(label.id);
     expect(input.getAttribute('aria-required')).toBe('true');
+    expect(input.getAttribute('aria-invalid')).toBeNull();
     expect(
       element.querySelector(`#${input.getAttribute('aria-describedby')}`)?.textContent,
     ).toContain('Ayuda');
 
+    // Como en las pantallas: el error se pasa cuando el control es inválido y está tocado.
+    fixture.componentInstance.control.markAsTouched();
     fixture.componentInstance.error.set('El NIF no es válido.');
     await fixture.whenStable();
     expect(input.getAttribute('aria-invalid')).toBe('true');
@@ -173,11 +182,14 @@ describe('DataTable', () => {
 });
 
 describe('Toasts', () => {
+  // El gestor de Angular Primitives pinta los avisos en una región propia dentro del body.
+  const region = () => document.querySelector('[data-ngp-toast-container="bottom-end"]')!;
+
   it('announces errors assertively with their trace', async () => {
     const fixture = await render(Toaster);
     TestBed.inject(Toasts).error('Algo ha fallado', 'abc123');
     await fixture.whenStable();
-    const alert = (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')!;
+    const alert = region().querySelector('[role="alert"]')!;
     expect(alert.textContent).toContain('Algo ha fallado');
     expect(alert.textContent).toContain('abc123');
   });
@@ -187,8 +199,28 @@ describe('Toasts', () => {
     const toasts = TestBed.inject(Toasts);
     toasts.success('Guardado');
     await fixture.whenStable();
-    ((fixture.nativeElement as HTMLElement).querySelector('button') as HTMLButtonElement).click();
+    expect(region().textContent).toContain('Guardado');
+    (region().querySelector('button[aria-label="Cerrar aviso"]') as HTMLButtonElement).click();
     expect(toasts.items()).toEqual([]);
+  });
+});
+
+describe('Search', () => {
+  @Component({
+    imports: [Search],
+    template: `<app-search [(value)]="query" label="Buscar empresas" />`,
+  })
+  class Host {
+    readonly query = signal('acme');
+  }
+
+  it('clears the text with Escape', async () => {
+    const fixture = await render(Host);
+    const input = (fixture.nativeElement as HTMLElement).querySelector('input')!;
+    await fixture.whenStable();
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await fixture.whenStable();
+    expect(fixture.componentInstance.query()).toBe('');
   });
 });
 
@@ -218,7 +250,7 @@ describe('Sidebar', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'b', ctrlKey: true }));
     await fixture.whenStable();
     expect(fixture.componentInstance.collapsed()).toBe(true);
-    const label = (fixture.nativeElement as HTMLElement).querySelector('a.nav-item span')!;
+    const label = (fixture.nativeElement as HTMLElement).querySelector('a span.truncate')!;
     expect(label.classList).toContain('sr-only');
     expect(label.textContent).toContain('Inicio');
   });

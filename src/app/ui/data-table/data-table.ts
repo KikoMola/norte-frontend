@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { type RowData, injectTable, tableFeatures } from '@tanstack/angular-table';
+import { NgpButton } from 'ng-primitives/button';
 
 import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
@@ -60,7 +61,7 @@ const features = tableFeatures({});
  */
 @Component({
   selector: 'app-data-table',
-  imports: [Button, Icon, NgTemplateOutlet, TranslatePipe],
+  imports: [Button, Icon, NgpButton, NgTemplateOutlet, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -134,8 +135,9 @@ const features = tableFeatures({});
                       >
                         @if (column.sortable) {
                           <button
+                            ngpButton
                             type="button"
-                            class="inline-flex cursor-pointer items-center gap-1 rounded-sm font-[inherit] text-[length:inherit] [color:inherit]"
+                            class="inline-flex cursor-pointer items-center gap-1 rounded-sm font-[inherit] text-[length:inherit] [color:inherit] data-hover:text-text"
                             [class.flex-row-reverse]="column.numeric"
                             (click)="toggleSort(column.id)"
                           >

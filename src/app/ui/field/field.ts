@@ -1,19 +1,16 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  booleanAttribute,
-  computed,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
+import { NgpDescription, NgpError, NgpFormField, NgpLabel } from 'ng-primitives/form-field';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Icon } from '../icon/icon';
 
-let nextId = 0;
-
 /**
  * Campo de formulario (paso 0.27): etiqueta 13/18 peso 500, control, ayuda y error.
- * El control que se proyecta (input[appInput]) toma de aquí su id, aria-describedby y aria-invalid.
+ *
+ * Es un `ngpFormField` de Angular Primitives: la etiqueta (`ngpLabel`), la ayuda (`ngpDescription`) y el error
+ * (`ngpError`) se registran en él, y el control proyectado (input[appInput], select[appSelect]…) recibe solo su
+ * `id`, `aria-labelledby`, `aria-describedby` y `aria-invalid`. El campo lee el estado del control de Angular Forms,
+ * así que `aria-invalid` aparece cuando el control es inválido y está tocado, que es cuando se pasa `error`.
  *
  *   <app-field label="NIF" hint="Se guarda en mayúsculas" [error]="taxIdError()" required>
  *     <input appInput formControlName="taxId" />
@@ -21,11 +18,14 @@ let nextId = 0;
  */
 @Component({
   selector: 'app-field',
-  imports: [Icon, TranslatePipe],
+  imports: [Icon, NgpDescription, NgpError, NgpLabel, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  hostDirectives: [NgpFormField],
   host: { class: 'flex min-w-0 flex-col gap-1.5' },
   template: `
-    <label class="text-small font-medium text-text" [for]="controlId">
+    <!-- ngpLabel pone el atributo for con el id del control registrado en el campo. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -->
+    <label ngpLabel class="text-small font-medium text-text data-disabled:text-text-3">
       {{ label() }}
       @if (required()) {
         <span class="ml-0.5 text-err" aria-hidden="true">*</span>
@@ -34,29 +34,19 @@ let nextId = 0;
     </label>
     <ng-content />
     @if (error(); as error) {
-      <span class="flex items-start gap-1.5 text-micro text-err" [id]="errorId">
+      <span ngpError class="flex items-start gap-1.5 text-micro text-err">
         <app-icon name="lucideCircleAlert" [size]="14" class="mt-px" />
         {{ error }}
       </span>
     } @else if (hint()) {
-      <span class="text-micro text-text-2" [id]="hintId">{{ hint() }}</span>
+      <span ngpDescription class="text-micro text-text-2">{{ hint() }}</span>
     }
   `,
 })
 export class Field {
   readonly label = input.required<string>();
   readonly hint = input<string>();
-  /** Mensaje de error ya traducido. Con error, el control se marca como inválido. */
+  /** Mensaje de error ya traducido; se muestra cuando el control es inválido y está tocado. */
   readonly error = input<string | null>();
   readonly required = input(false, { transform: booleanAttribute });
-
-  private readonly id = `field-${nextId++}`;
-  readonly controlId = `${this.id}-control`;
-  readonly hintId = `${this.id}-hint`;
-  readonly errorId = `${this.id}-error`;
-
-  readonly invalid = computed(() => !!this.error());
-  readonly describedBy = computed(() =>
-    this.error() ? this.errorId : this.hint() ? this.hintId : null,
-  );
 }
