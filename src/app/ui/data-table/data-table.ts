@@ -190,7 +190,7 @@ const features = tableFeatures({});
       }
     }
 
-    @if (status() === 'ready' && (rows().length > 0 || hasPrevious())) {
+    @if (paginated() && status() === 'ready' && (rows().length > 0 || hasPrevious())) {
       <footer class="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
         <span class="text-small text-text-2" aria-live="polite">{{ summary() }}</span>
         <div class="flex items-center gap-2">
@@ -229,11 +229,13 @@ export class DataTable<T extends RowData> {
   readonly sort = model<DataTableSort | null>(null);
   readonly hasPrevious = input(false, { transform: booleanAttribute });
   readonly hasNext = input(false, { transform: booleanAttribute });
+  /** Sin paginador: para listas que llegan enteras, como los contactos de una empresa. */
+  readonly paginated = input(true, { transform: booleanAttribute });
   /** Texto del pie («5 empresas en esta página»), ya traducido. */
   readonly summary = input('');
   readonly emptyTitle = input('');
   readonly emptyBody = input('');
-  readonly emptyIcon = input<'lucideBuilding2' | 'lucideSearch'>('lucideBuilding2');
+  readonly emptyIcon = input<'lucideBuilding2' | 'lucideSearch' | 'lucideUsers'>('lucideBuilding2');
   readonly traceId = input<string>();
 
   readonly previous = output();

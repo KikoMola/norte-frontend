@@ -85,7 +85,8 @@
       "to": "a",
       "and": "y",
       "blank": "(vacío)"
-    }
+    },
+    "breadcrumb": "Migas de pan"
   },
   "errors": {
     "generic": "Algo ha salido mal. Vuelve a intentarlo.",

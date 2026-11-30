@@ -8,7 +8,7 @@ import { provideTestApp, settle } from '../../../testing/providers';
 import { Session } from '../../core/auth/session';
 import { Toasts } from '../../ui/toast/toast';
 import { CompanyListPage } from './company-list-page';
-import { CompanyNewPage } from './company-new-page';
+import { CompanyFormPage } from './company-form-page';
 
 async function render<T>(component: new () => T) {
   TestBed.configureTestingModule({
@@ -107,9 +107,9 @@ describe('CompanyListPage', () => {
   });
 });
 
-describe('CompanyNewPage', () => {
-  it('creates the company and goes back to the list', async () => {
-    const fixture = await render(CompanyNewPage);
+describe('CompanyFormPage', () => {
+  it('creates the company and opens its record', async () => {
+    const fixture = await render(CompanyFormPage);
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const element = fixture.nativeElement as HTMLElement;
     type(element, 'input[formControlName="name"]', 'Nueva Empresa S.L.');
@@ -120,12 +120,13 @@ describe('CompanyNewPage', () => {
     expect(
       db.companies.some((c) => c.name === 'Nueva Empresa S.L.' && c.taxId === 'Q2826000H'),
     ).toBe(true);
-    expect(navigate).toHaveBeenCalledWith(['/empresas']);
+    const created = db.companies.find((c) => c.taxId === 'Q2826000H')!;
+    expect(navigate).toHaveBeenCalledWith(['/empresas', created.id]);
     expect(TestBed.inject(Toasts).items()[0].message).toContain('Nueva Empresa S.L.');
   });
 
   it('shows required errors without calling the server', async () => {
-    const fixture = await render(CompanyNewPage);
+    const fixture = await render(CompanyFormPage);
     const element = fixture.nativeElement as HTMLElement;
     element.querySelector('form')!.dispatchEvent(new Event('submit'));
     await settle(fixture);
@@ -134,7 +135,7 @@ describe('CompanyNewPage', () => {
   });
 
   it('paints the 422 errors of the server next to each field', async () => {
-    const fixture = await render(CompanyNewPage);
+    const fixture = await render(CompanyFormPage);
     const element = fixture.nativeElement as HTMLElement;
     type(element, 'input[formControlName="name"]', 'Acme');
     type(element, 'input[formControlName="taxId"]', 'B12345670');
@@ -147,7 +148,7 @@ describe('CompanyNewPage', () => {
   });
 
   it('shows a duplicated tax id (409) on the tax id field', async () => {
-    const fixture = await render(CompanyNewPage);
+    const fixture = await render(CompanyFormPage);
     const element = fixture.nativeElement as HTMLElement;
     type(element, 'input[formControlName="name"]', 'Otra Acme');
     type(element, 'input[formControlName="taxId"]', 'B12345674');

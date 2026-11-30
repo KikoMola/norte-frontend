@@ -52,10 +52,59 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(
         page.getByRole('status').getByText('Empresa «Bodegas Valdejalón S.C.» dada de alta.'),
       ).toBeVisible();
-      await expect(page.getByRole('heading', { level: 1, name: 'Empresas' })).toBeVisible();
+
+      // Ficha (paso 1.10): migas, pestañas con su URL y resumen.
+      await expect(
+        page.getByRole('heading', { level: 1, name: 'Bodegas Valdejalón S.C.' }),
+      ).toBeVisible();
+      await expect(
+        page
+          .getByRole('navigation', { name: 'Migas de pan' })
+          .getByRole('link', { name: 'Empresas' }),
+      ).toBeVisible();
+      await expect(page.getByRole('tab', { name: 'Resumen' })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      await expect(page.getByRole('tabpanel').getByText('F50218874')).toBeVisible();
+      await expectNoA11yViolations(page);
+
+      // Pestañas con teclado: la flecha activa Contactos y cambia la URL.
+      await page.getByRole('tab', { name: 'Resumen' }).focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(page).toHaveURL(/\/contactos$/);
+      await expect(page.getByRole('tab', { name: /^Contactos/ })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+
+      // Alta de contacto con su función en app-select.
+      await page.getByRole('link', { name: 'Añadir contacto' }).click();
+      await page.getByRole('textbox', { name: /^Nombre/ }).fill('Lucía');
+      await page.getByRole('textbox', { name: /^Apellidos/ }).fill('Marín');
+      await page.getByRole('combobox', { name: /^Función/ }).click();
+      // Contraste y roles con la lista abierta, ya terminada su animación de entrada.
+      await page
+        .getByRole('listbox')
+        .evaluate((list) => Promise.all(list.getAnimations().map((a) => a.finished)));
+      await page.getByRole('option', { name: 'Facturación' }).hover();
+      await expectNoA11yViolations(page);
+      await page.getByRole('option', { name: 'Facturación' }).click();
+      await expect(page.getByRole('combobox', { name: /^Función/ })).toHaveText(/Facturación/);
+      await expect(page.getByRole('listbox')).toHaveCount(0);
+      await expectNoA11yViolations(page);
+      await page.getByRole('button', { name: 'Guardar contacto' }).click();
+      await expect(page.getByRole('status').getByText('Contacto «Lucía» guardado.')).toBeVisible();
+      await expect(page.getByRole('tabpanel').getByText('Lucía Marín')).toBeVisible();
+      await expect(page.getByRole('tab', { name: /^Contactos/ })).toContainText('1');
+      await expectNoA11yViolations(page);
+
+      await page
+        .getByRole('navigation', { name: 'Migas de pan' })
+        .getByRole('link', { name: 'Empresas' })
+        .click();
       await expect(page.getByRole('cell', { name: 'Bodegas Valdejalón S.C.' })).toBeVisible();
       await expect(page.getByRole('cell', { name: 'F50218874' })).toBeVisible();
-      await expectNoA11yViolations(page);
     });
   });
 }
@@ -65,10 +114,11 @@ test('se usa solo con teclado', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Nueva empresa' })).toBeVisible();
   await page.getByRole('textbox', { name: /^Razón social/ }).focus();
   await page.keyboard.type('Ferretería Moncayo');
+  await page.keyboard.press('Tab'); // nombre comercial
   await page.keyboard.press('Tab');
   await page.keyboard.type('25471109N');
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('cell', { name: 'Ferretería Moncayo' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Ferretería Moncayo' })).toBeVisible();
 });
 
 test('busca empresas y muestra el estado vacío', async ({ page }) => {

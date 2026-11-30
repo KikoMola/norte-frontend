@@ -7,7 +7,12 @@
       "search": "Buscar por nombre o NIF",
       "searchLabel": "Buscar empresas",
       "caption": "Empresas de la organización",
-      "columns": { "name": "Empresa", "taxId": "NIF", "createdAt": "Alta" },
+      "columns": {
+        "name": "Empresa",
+        "taxId": "NIF",
+        "createdAt": "Alta",
+        "city": "Población"
+      },
       "pageCount": "{{count}} empresas en esta página",
       "emptyTitle": "Aún no hay empresas",
       "emptyBody": "Da de alta la primera para empezar a trabajar con ella.",
@@ -27,6 +32,137 @@
       "saving": "Guardando…",
       "cancel": "Cancelar",
       "created": "Empresa «{{name}}» dada de alta."
+    },
+    "detail": {
+      "breadcrumb": "Empresas",
+      "loadError": "No se ha podido cargar la empresa.",
+      "notFound": "Esta empresa no existe o ya no tienes acceso a ella.",
+      "back": "Volver a empresas",
+      "edit": "Editar",
+      "customer": "Cliente",
+      "supplier": "Proveedor",
+      "since": "Cliente desde {{date}}",
+      "tabs": {
+        "label": "Secciones de la empresa",
+        "summary": "Resumen",
+        "contacts": "Contactos",
+        "history": "Historial"
+      },
+      "fiscal": {
+        "title": "Datos fiscales y comerciales",
+        "legalName": "Razón social",
+        "tradeName": "Nombre comercial",
+        "taxId": "NIF",
+        "address": "Dirección fiscal",
+        "email": "Correo de facturación",
+        "phone": "Teléfono",
+        "website": "Web",
+        "creditLimit": "Límite de crédito",
+        "noCreditLimit": "Sin límite",
+        "empty": "Sin indicar"
+      },
+      "contacts": {
+        "title": "Contactos",
+        "seeAll": "Ver los {{count}} contactos",
+        "empty": "Todavía no hay contactos."
+      },
+      "history": {
+        "title": "Historial",
+        "seeAll": "Ver todo",
+        "subject": "la empresa"
+      }
+    },
+    "form": {
+      "newTitle": "Nueva empresa",
+      "editTitle": "Editar {{name}}",
+      "fiscal": "Datos fiscales",
+      "tradeName": "Nombre comercial",
+      "tradeNameHelp": "Si es distinto de la razón social.",
+      "kind": "Relación",
+      "isCustomer": "Cliente",
+      "isSupplier": "Proveedor",
+      "kindHelp": "Una empresa puede ser cliente, proveedor o las dos cosas.",
+      "address": "Dirección fiscal",
+      "line1": "Dirección",
+      "line2": "Dirección (continuación)",
+      "postalCode": "Código postal",
+      "city": "Población",
+      "province": "Provincia",
+      "country": "País",
+      "contact": "Contacto y crédito",
+      "email": "Correo de facturación",
+      "phone": "Teléfono",
+      "website": "Web",
+      "creditLimit": "Límite de crédito (€)",
+      "creditLimitHelp": "Déjalo vacío si no tiene límite.",
+      "saveChanges": "Guardar cambios",
+      "updated": "Empresa «{{name}}» actualizada.",
+      "stale": "Otra persona ha cambiado esta empresa mientras la editabas. Recarga para ver la versión actual.",
+      "reload": "Recargar",
+      "duplicates": {
+        "title": "Puede que esta empresa ya exista",
+        "tax_id": "mismo NIF",
+        "similar_name": "nombre parecido"
+      }
+    },
+    "contacts": {
+      "add": "Añadir contacto",
+      "caption": "Contactos de {{name}}",
+      "columns": {
+        "name": "Nombre",
+        "email": "Correo",
+        "phone": "Teléfono",
+        "role": "Función",
+        "actions": "Acciones"
+      },
+      "edit": "Editar a {{name}}",
+      "delete": "Borrar a {{name}}",
+      "confirmDelete": "¿Borrar a {{name}}?",
+      "confirm": "Borrar",
+      "cancel": "Cancelar",
+      "deleted": "Contacto borrado.",
+      "newTitle": "Nuevo contacto",
+      "editTitle": "Editar contacto",
+      "firstName": "Nombre",
+      "lastName": "Apellidos",
+      "jobTitle": "Cargo",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "role": "Función",
+      "roleHelp": "Las facturas se envían al contacto de facturación.",
+      "noRole": "Sin función",
+      "save": "Guardar contacto",
+      "saving": "Guardando…",
+      "saved": "Contacto «{{name}}» guardado.",
+      "stale": "Otra persona ha cambiado este contacto mientras lo editabas. Recarga para ver la versión actual.",
+      "roles": {
+        "billing": "Facturación",
+        "decision_maker": "Decisor",
+        "purchasing": "Compras",
+        "technical": "Técnico",
+        "other": "Otra"
+      }
+    },
+    "fields": {
+      "name": "la razón social",
+      "taxId": "el NIF",
+      "tradeName": "el nombre comercial",
+      "email": "el correo de facturación",
+      "phone": "el teléfono",
+      "website": "la web",
+      "address.line1": "la dirección",
+      "address.line2": "la dirección (continuación)",
+      "address.postalCode": "el código postal",
+      "address.city": "la población",
+      "address.province": "la provincia",
+      "address.country": "el país",
+      "creditLimit": "el límite de crédito",
+      "isCustomer": "si es cliente",
+      "isSupplier": "si es proveedor"
+    },
+    "values": {
+      "true": "sí",
+      "false": "no"
     }
   }
 }

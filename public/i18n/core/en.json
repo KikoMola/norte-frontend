@@ -85,7 +85,8 @@
       "to": "to",
       "and": "and",
       "blank": "(empty)"
-    }
+    },
+    "breadcrumb": "Breadcrumb"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
