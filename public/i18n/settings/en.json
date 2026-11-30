@@ -3,7 +3,9 @@
     "title": "Settings",
     "sections": {
       "label": "Settings sections",
-      "company": "Company"
+      "company": "Company",
+      "taxes": "Taxes",
+      "paymentMethods": "Payment methods"
     },
     "company": {
       "loadError": "The company settings could not be loaded.",
@@ -84,6 +86,80 @@
     "languages": {
       "es": "Spanish",
       "en": "English"
+    },
+    "taxes": {
+      "title": "Taxes",
+      "help": "VAT rates and withholdings you invoice with. When the law changes, add a period starting on the day it takes effect: invoices use the rate in force on their date.",
+      "new": "New tax",
+      "newTitle": "New tax type",
+      "editTitle": "Edit {{name}}",
+      "empty": "There are no taxes of this kind.",
+      "default": "Default",
+      "kinds": {
+        "vat": "VAT",
+        "withholding": "Income tax withholdings"
+      },
+      "columns": {
+        "name": "Name",
+        "rate": "Rate",
+        "surcharge": "Equivalence surcharge",
+        "since": "In force since"
+      },
+      "kind": "Kind",
+      "kindHelp": "VAT carries an equivalence surcharge; a withholding is subtracted from the amount due.",
+      "kindFixed": "The kind cannot be changed.",
+      "name": "Name",
+      "isDefault": "Suggest it by default for new products and invoices",
+      "rates": "Periods",
+      "ratesHelp": "Each period applies from its date until the next one starts.",
+      "rateN": "Period {{n}}",
+      "validFrom": "From",
+      "rate": "Rate",
+      "surcharge": "Equivalence surcharge",
+      "addRate": "Add period",
+      "removeRate": "Remove period {{n}}",
+      "save": "Save tax",
+      "cancel": "Cancel",
+      "saved": "Tax “{{name}}” saved.",
+      "stale": "Someone else changed this tax while you were editing it. Reload to see the current version."
+    },
+    "paymentMethods": {
+      "title": "Payment methods",
+      "help": "How you get paid and when. The default one is suggested for new companies and invoices.",
+      "new": "New payment method",
+      "newTitle": "New payment method",
+      "editTitle": "Edit {{name}}",
+      "empty": "There are no payment methods.",
+      "default": "Default",
+      "cash": "Immediate",
+      "inDays": "In {{days}} days",
+      "columns": {
+        "name": "Name",
+        "means": "Means",
+        "installments": "Due dates"
+      },
+      "means": {
+        "transfer": "Bank transfer",
+        "direct_debit": "Direct debit",
+        "card": "Card",
+        "cash": "Cash",
+        "other": "Other"
+      },
+      "name": "Name",
+      "meansLabel": "Means of payment",
+      "isDefault": "Suggest it by default for new companies and invoices",
+      "installments": "Due dates",
+      "installmentsHelp": "Days after the invoice date and share of the total for each due date. Percentages add up to 100.",
+      "installmentN": "Due date {{n}}",
+      "days": "Days",
+      "percentage": "Percentage",
+      "addInstallment": "Add due date",
+      "removeInstallment": "Remove due date {{n}}",
+      "total": "They add up to {{total}} %",
+      "save": "Save payment method",
+      "cancel": "Cancel",
+      "saved": "Payment method “{{name}}” saved.",
+      "stale": "Someone else changed this payment method while you were editing it. Reload to see the current version."
     }
   }
 }

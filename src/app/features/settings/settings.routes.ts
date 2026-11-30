@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 
+import { requirePermission } from '../../core/auth/guards';
 import { provideFeatureTranslations } from '../../core/i18n/i18n';
 
-/** Ajustes del tenant (paso 1.9). Sus textos se cargan con la ruta: public/i18n/settings/. */
+/** Ajustes del tenant (pasos 1.9 y 1.12). Sus textos se cargan con la ruta: public/i18n/settings/. */
 export const SETTINGS_ROUTES: Routes = [
   {
     path: '',
@@ -14,6 +15,40 @@ export const SETTINGS_ROUTES: Routes = [
         path: 'empresa',
         title: 'titles.settings',
         loadComponent: () => import('./company-settings-page').then((m) => m.CompanySettingsPage),
+      },
+      {
+        path: 'impuestos',
+        title: 'titles.taxes',
+        loadComponent: () => import('./tax-types-page').then((m) => m.TaxTypesPage),
+      },
+      {
+        path: 'impuestos/nuevo',
+        canMatch: [requirePermission('settings:edit')],
+        title: 'titles.taxes',
+        loadComponent: () => import('./tax-type-form-page').then((m) => m.TaxTypeFormPage),
+      },
+      {
+        path: 'impuestos/:taxTypeId',
+        title: 'titles.taxes',
+        loadComponent: () => import('./tax-type-form-page').then((m) => m.TaxTypeFormPage),
+      },
+      {
+        path: 'formas-de-pago',
+        title: 'titles.paymentMethods',
+        loadComponent: () => import('./payment-methods-page').then((m) => m.PaymentMethodsPage),
+      },
+      {
+        path: 'formas-de-pago/nueva',
+        canMatch: [requirePermission('settings:edit')],
+        title: 'titles.paymentMethods',
+        loadComponent: () =>
+          import('./payment-method-form-page').then((m) => m.PaymentMethodFormPage),
+      },
+      {
+        path: 'formas-de-pago/:paymentMethodId',
+        title: 'titles.paymentMethods',
+        loadComponent: () =>
+          import('./payment-method-form-page').then((m) => m.PaymentMethodFormPage),
       },
     ],
   },

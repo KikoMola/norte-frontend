@@ -4,5 +4,7 @@
  */
 export * from './generated/endpoints/companies/companies.service';
 export * from './generated/endpoints/session/session.service';
+export * from './generated/endpoints/payment-methods/payment-methods.service';
 export * from './generated/endpoints/settings/settings.service';
+export * from './generated/endpoints/taxes/taxes.service';
 export * from './generated/model';

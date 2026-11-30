@@ -103,7 +103,11 @@
         "title": "This company may already exist",
         "tax_id": "same tax ID",
         "similar_name": "similar name"
-      }
+      },
+      "paymentMethod": "Payment method",
+      "paymentMethodHelp": "Suggested on its invoices.",
+      "paymentMethodDefault": "The default one",
+      "paymentMethodDefaultNamed": "The default one ({{name}})"
     },
     "contacts": {
       "add": "Add contact",

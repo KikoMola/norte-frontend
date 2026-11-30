@@ -6,7 +6,9 @@
     "home": "Inicio",
     "companies": "Empresas",
     "newCompany": "Nueva empresa",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "taxes": "Impuestos",
+    "paymentMethods": "Formas de pago"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -158,6 +160,43 @@
     "logo": {
       "unsupported_type": "El logo tiene que ser una imagen PNG, JPEG o WebP.",
       "too_large": "El logo no puede pasar de 512 KB."
+    },
+    "tax_type": {
+      "name": {
+        "duplicate": "Ya hay un tipo impositivo con ese nombre."
+      },
+      "kind": {
+        "immutable": "La clase no se puede cambiar."
+      }
+    },
+    "tax_rate": {
+      "valid_from": {
+        "duplicate": "Ya hay un tramo que empieza ese día."
+      },
+      "surcharge": {
+        "not_vat": "Solo los tipos de IVA llevan recargo de equivalencia."
+      }
+    },
+    "rate": {
+      "invalid": "Tiene que ser un porcentaje entre 0 y 100 con hasta 4 decimales."
+    },
+    "payment_method": {
+      "name": {
+        "duplicate": "Ya hay una forma de pago con ese nombre."
+      },
+      "installments": {
+        "total": "Los porcentajes de los vencimientos tienen que sumar 100."
+      },
+      "not_found": "No existe esa forma de pago."
+    },
+    "installment": {
+      "days": {
+        "invalid": "Tienen que ser entre 0 y 365 días.",
+        "order": "Cada vencimiento tiene que ser posterior al anterior."
+      },
+      "percentage": {
+        "invalid": "Tiene que ser mayor que 0 y hasta 100, con 2 decimales como mucho."
+      }
     }
   }
 }

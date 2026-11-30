@@ -1,5 +1,14 @@
-import type { AuditEvent, Company, CompanySettings, Contact, Me } from '../../app/api';
+import type {
+  AuditEvent,
+  Company,
+  CompanySettings,
+  Contact,
+  Me,
+  PaymentMethod,
+  TaxType,
+} from '../../app/api';
 import { getGetMeResponseMock } from '../../app/api/mocks';
+import { seedPaymentMethods, seedTaxTypes } from './settings-seed';
 
 /**
  * Base de datos en memoria para MSW: modo mock en desarrollo, Vitest, Storybook y E2E.
@@ -17,6 +26,11 @@ export interface MockDb {
   settings: CompanySettings;
   settingsVersion: number;
   settingsHistory: AuditEvent[];
+  /** Tipos impositivos y formas de pago (paso 1.12), con la versión de cada uno para If-Match. */
+  taxTypes: TaxType[];
+  taxTypeVersions: Record<string, number>;
+  paymentMethods: PaymentMethod[];
+  paymentMethodVersions: Record<string, number>;
 }
 
 /** Identificadores fijos: los tests y el E2E navegan a /empresas/<id>. */
@@ -107,6 +121,10 @@ export const db: MockDb = {
   settings: seedSettings(),
   settingsVersion: 1,
   settingsHistory: seedSettingsHistory(),
+  taxTypes: seedTaxTypes(),
+  taxTypeVersions: {},
+  paymentMethods: seedPaymentMethods(),
+  paymentMethodVersions: {},
 };
 
 /** Vuelve al estado inicial (entre tests). */
@@ -120,6 +138,10 @@ export function resetDb(overrides: Partial<MockDb> = {}): void {
   db.settings = seedSettings();
   db.settingsVersion = 1;
   db.settingsHistory = seedSettingsHistory();
+  db.taxTypes = seedTaxTypes();
+  db.taxTypeVersions = {};
+  db.paymentMethods = seedPaymentMethods();
+  db.paymentMethodVersions = {};
   Object.assign(db, overrides);
 }
 

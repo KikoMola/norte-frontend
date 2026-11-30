@@ -136,7 +136,8 @@ export class CompanyDetailPage {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly translate = inject(TranslateService);
-  private readonly language = toSignal(this.translate.onLangChange);
+  /** Emite cuando llegan las traducciones de empresas (se cargan con la ruta) y en cada cambio de idioma. */
+  private readonly language = toSignal(this.translate.stream('companies.detail.tabs.summary'));
 
   /** Cambia con cada navegación: la pestaña activa sale de la ruta hija (vacía, contactos o historial). */
   private readonly url = toSignal(

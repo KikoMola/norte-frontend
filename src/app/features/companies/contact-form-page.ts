@@ -158,7 +158,8 @@ export class ContactFormPage {
   private idempotencyKey = crypto.randomUUID();
 
   private readonly formEvents = toSignal(this.form.events);
-  private readonly language = toSignal(this.translate.onLangChange);
+  /** Emite cuando llegan las traducciones de empresas (se cargan con la ruta) y en cada cambio de idioma. */
+  private readonly language = toSignal(this.translate.stream('companies.form.paymentMethod'));
 
   /** «Sin función» es la opción vacía: el contacto se guarda sin rol. */
   protected readonly roleOptions = computed<SelectOption<ContactRole | ''>[]>(() => {
