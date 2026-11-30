@@ -33,9 +33,21 @@ for (const theme of ['light', 'dark'] as const) {
     await expectNoA11yViolations(page);
 
     await page.getByRole('textbox', { name: /^Razón social/ }).fill('Acme Ibérica Holding S.L.');
-    await page.getByRole('combobox', { name: /^Inicio del ejercicio fiscal/ }).selectOption({
-      label: 'Julio',
-    });
+    const fiscalYear = page.getByRole('combobox', { name: /^Inicio del ejercicio fiscal/ });
+    await fiscalYear.click();
+    await page.getByRole('option', { name: 'Julio' }).click();
+    await expect(fiscalYear).toHaveText(/Julio/);
+    // Con el ratón encima, la lista reabierta marcaría la opción bajo el puntero, como el nativo.
+    await page.mouse.move(0, 0);
+    // Teclado, como el <select> nativo: escribir la inicial elige la opción con la lista cerrada.
+    await fiscalYear.press('m');
+    await expect(fiscalYear).toHaveText(/Marzo/);
+    await fiscalYear.press('Enter');
+    // Al abrir, la opción activa es la elegida.
+    await expect(page.getByRole('option', { name: 'Marzo' })).toHaveAttribute('data-active');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(fiscalYear).toHaveText(/Abril/);
     await page.getByRole('button', { name: 'Guardar cambios' }).click();
 
     await expect(page.getByText('Ajustes guardados.')).toBeVisible();

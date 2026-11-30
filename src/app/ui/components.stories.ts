@@ -90,7 +90,13 @@ function invalidTaxId(): FormControl<string | null> {
 
 export const Campos: Story = {
   render: () => ({
-    props: { invalidTaxId: invalidTaxId() },
+    props: {
+      invalidTaxId: invalidTaxId(),
+      languages: [
+        { value: 'es', label: 'Español' },
+        { value: 'en', label: 'Inglés' },
+      ],
+    },
     template: `
       <div class="grid max-w-[720px] grid-cols-2 gap-x-5 gap-y-4">
         <app-field label="Razón social" hint="Tal como figura en el registro mercantil." required>
@@ -108,11 +114,11 @@ export const Campos: Story = {
         <app-field label="Límite de crédito">
           <input appInput numeric value="3.000,00" />
         </app-field>
-        <app-field label="Idioma de los documentos" hint="Desplegable nativo (app-select).">
-          <select appSelect><option>Español</option><option>Inglés</option></select>
+        <app-field label="Idioma de los documentos" hint="Lista propia sobre ngpSelect (app-select).">
+          <app-select [options]="languages" value="es" />
         </app-field>
         <app-field label="País" required>
-          <select appSelect disabled><option>España</option></select>
+          <app-select [options]="[{ value: 'ES', label: 'España' }]" value="ES" disabled />
         </app-field>
         <app-field label="Observaciones" hint="Texto largo (app-textarea).">
           <textarea appTextarea rows="3">Entregar por la mañana.</textarea>
