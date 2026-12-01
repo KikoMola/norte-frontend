@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { requirePermission } from './core/auth/guards';
+import { requireModule, requirePermission } from './core/auth/guards';
 
 /** Rutas en español (son parte de la interfaz); cada feature se carga de forma diferida con sus traducciones. */
 export const routes: Routes = [
@@ -21,6 +21,12 @@ export const routes: Routes = [
     canMatch: [requirePermission('product:read')],
     loadChildren: () =>
       import('./features/products/products.routes').then((m) => m.PRODUCTS_ROUTES),
+  },
+  {
+    path: 'facturas',
+    canMatch: [requireModule('invoicing'), requirePermission('invoice:read')],
+    loadChildren: () =>
+      import('./features/invoices/invoices.routes').then((m) => m.INVOICES_ROUTES),
   },
   {
     path: 'ajustes',

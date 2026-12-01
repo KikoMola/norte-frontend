@@ -3,6 +3,7 @@
  * Los mocks MSW se exportan aparte en ./mocks para que nunca entren en el bundle de producción.
  */
 export * from './generated/endpoints/companies/companies.service';
+export * from './generated/endpoints/invoices/invoices.service';
 export * from './generated/endpoints/session/session.service';
 export * from './generated/endpoints/payment-methods/payment-methods.service';
 export * from './generated/endpoints/products/products.service';

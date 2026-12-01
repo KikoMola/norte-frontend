@@ -15,6 +15,7 @@ import type {
 } from '../../app/api';
 import { isValidTaxId, normalizeTaxId } from '../../app/core/validation/tax-id';
 import { db } from './db';
+import { invoiceHandlers } from './invoices-mock';
 import { productHandlers } from './products-mock';
 import { settingsHandlers } from './settings-handlers';
 
@@ -54,6 +55,7 @@ function decodeCursor(cursor: string, sort: string): number | null {
 export const handlers = [
   ...settingsHandlers,
   ...productHandlers,
+  ...invoiceHandlers,
   http.get(`${API}/me`, () =>
     db.me
       ? HttpResponse.json(db.me)

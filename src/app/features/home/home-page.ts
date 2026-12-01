@@ -1,35 +1,134 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
 
+import { InvoicesService } from '../../api';
 import { Session } from '../../core/auth/session';
+import { I18n } from '../../core/i18n/i18n';
+import { formatMoney } from '../../core/i18n/format';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
+import { Chart, type ChartBar } from '../../ui/chart/chart';
+import { type Figure, Figures } from '../../ui/figures/figures';
 import { Icon } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
 import { Panel } from '../../ui/panel/panel';
 
-/** Inicio del hito 0. Las cifras del mes y la gráfica de facturación llegan en el paso 1.21. */
+/**
+ * Inicio (paso 1.21). Con facturación: lo facturado este mes, lo pendiente de cobro y lo vencido, y la facturación de
+ * los últimos seis meses. Sin ella, la bienvenida con el acceso a empresas.
+ */
 @Component({
   selector: 'app-home-page',
-  imports: [Button, Icon, PageHeader, Panel, RouterLink, TranslatePipe],
+  imports: [Alert, Button, Chart, Figures, Icon, PageHeader, Panel, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <app-page-header [heading]="'home.welcome' | translate: { name: firstName() }" />
-    <app-panel>
-      <div class="flex flex-col items-start gap-4">
-        <p class="text-text-2">{{ 'home.intro' | translate }}</p>
-        <a appButton variant="primary" routerLink="/empresas">
-          <app-icon name="lucideBuilding2" />{{ 'home.goToCompanies' | translate }}
+    <app-page-header [heading]="'home.welcome' | translate: { name: firstName() }">
+      @if (invoicing() && session.can('invoice:edit')) {
+        <a appButton variant="primary" routerLink="/facturas/nueva">
+          <app-icon name="lucidePlus" />{{ 'home.newInvoice' | translate }}
         </a>
+      }
+    </app-page-header>
+
+    @if (invoicing()) {
+      <div class="flex flex-col gap-6">
+        @if (summary.error()) {
+          <app-alert tone="err">{{ 'home.loadError' | translate }}</app-alert>
+        } @else if (figures().length) {
+          <section [attr.aria-label]="'home.figuresLabel' | translate">
+            <app-figures [figures]="figures()" />
+          </section>
+          <app-panel [heading]="'home.chartTitle' | translate">
+            <app-chart
+              [bars]="bars()"
+              [label]="'home.chartTitle' | translate"
+              [format]="axisMoney()"
+            />
+          </app-panel>
+        } @else {
+          <p class="sr-only" role="status">{{ 'home.loading' | translate }}</p>
+        }
       </div>
-    </app-panel>
+    } @else {
+      <app-panel>
+        <div class="flex flex-col items-start gap-4">
+          <p class="text-text-2">{{ 'home.intro' | translate }}</p>
+          <a appButton variant="primary" routerLink="/empresas">
+            <app-icon name="lucideBuilding2" />{{ 'home.goToCompanies' | translate }}
+          </a>
+        </div>
+      </app-panel>
+    }
   `,
 })
 export class HomePage {
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
+  private readonly api = inject(InvoicesService);
+  private readonly translate = inject(TranslateService);
+  private readonly i18n = inject(I18n);
+  private readonly language = toSignal(this.translate.stream('home.title'));
+
   protected readonly firstName = computed(() => {
     const user = this.session.user();
     return user?.name?.split(' ')[0] || user?.username || '';
+  });
+  protected readonly invoicing = computed(
+    () => this.session.hasModule('invoicing') && this.session.can('invoice:read'),
+  );
+
+  protected readonly summary = rxResource({
+    params: () => this.invoicing(),
+    stream: ({ params }) => (params ? this.api.getInvoiceSummary() : of(null)),
+  });
+
+  protected readonly figures = computed<Figure[]>(() => {
+    this.language();
+    const summary = this.summary.value();
+    if (!summary) {
+      return [];
+    }
+    const language = this.i18n.current();
+    const month = new Intl.DateTimeFormat(language, { month: 'long' }).format(
+      new Date(`${summary.month}-01T12:00:00`),
+    );
+    return [
+      {
+        label: this.translate.instant('home.invoiced', { month }),
+        value: formatMoney(summary.invoicedThisMonth, language),
+        detail: this.translate.instant('home.invoiceCount', { count: summary.invoicesThisMonth }),
+      },
+      {
+        label: this.translate.instant('home.outstanding'),
+        value: formatMoney(summary.outstanding, language),
+      },
+      {
+        label: this.translate.instant('home.overdue'),
+        value: formatMoney(summary.overdue, language),
+        detail: this.translate.instant('home.overdueCount', { count: summary.overdueCount }),
+        tone: summary.overdueCount > 0 ? 'err' : 'neutral',
+      },
+    ];
+  });
+
+  protected readonly bars = computed<ChartBar[]>(() => {
+    const language = this.i18n.current();
+    const format = new Intl.DateTimeFormat(language, { month: 'short' });
+    return (this.summary.value()?.monthly ?? []).map((point) => ({
+      label: format.format(new Date(`${point.month}-01T12:00:00`)),
+      value: Number(point.invoiced.amount),
+    }));
+  });
+
+  protected readonly axisMoney = computed(() => {
+    const format = new Intl.NumberFormat(this.i18n.current(), {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0,
+    });
+    return (value: number) => format.format(value);
   });
 }

@@ -3,7 +3,9 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { type BusinessModule, type Me, SessionService } from '../../api';
+import { type BusinessModule, type Me } from '../../api';
+// Directo, no por el barril: un valor importado de ../../api arrastraría todos los servicios generados al bundle inicial.
+import { SessionService } from '../../api/generated/endpoints/session/session.service';
 import { handles } from '../http/http-context';
 import { type Permission } from './permissions';
 
