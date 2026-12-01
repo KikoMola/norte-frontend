@@ -18,4 +18,6 @@ export type Permission =
   | 'invoice:collect'
   | 'user:read'
   | 'opportunity:read'
-  | 'opportunity:edit';
+  | 'opportunity:edit'
+  | 'activity:read'
+  | 'activity:edit';

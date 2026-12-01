@@ -15,6 +15,7 @@ import { type Figure, Figures } from '../../ui/figures/figures';
 import { Icon } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
 import { Panel } from '../../ui/panel/panel';
+import { TodayTasks } from './today-tasks';
 
 /**
  * Inicio (paso 1.21). Con facturación: lo facturado este mes, lo pendiente de cobro y lo vencido, y la facturación de
@@ -22,7 +23,18 @@ import { Panel } from '../../ui/panel/panel';
  */
 @Component({
   selector: 'app-home-page',
-  imports: [Alert, Button, Chart, Figures, Icon, PageHeader, Panel, RouterLink, TranslatePipe],
+  imports: [
+    Alert,
+    Button,
+    Chart,
+    Figures,
+    Icon,
+    PageHeader,
+    Panel,
+    RouterLink,
+    TodayTasks,
+    TranslatePipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
@@ -33,6 +45,10 @@ import { Panel } from '../../ui/panel/panel';
         </a>
       }
     </app-page-header>
+
+    @if (crm() && session.can('activity:read')) {
+      <app-today-tasks />
+    }
 
     @if (invoicing()) {
       <div class="flex flex-col gap-6">
@@ -80,6 +96,8 @@ export class HomePage {
     const user = this.session.user();
     return user?.name?.split(' ')[0] || user?.username || '';
   });
+  /** CRM contratado: bloques comerciales del inicio (pasos 2.7 y 2.9). */
+  protected readonly crm = computed(() => this.session.hasModule('crm'));
   protected readonly invoicing = computed(
     () => this.session.hasModule('invoicing') && this.session.can('invoice:read'),
   );

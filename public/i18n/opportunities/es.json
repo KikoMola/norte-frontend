@@ -80,7 +80,10 @@
       "historySubject": "la oportunidad",
       "reopened": "Oportunidad reabierta.",
       "notFound": "No existe la oportunidad o no tienes acceso.",
-      "back": "Volver a oportunidades"
+      "back": "Volver a oportunidades",
+      "activities": "Actividades",
+      "activitiesEmpty": "Aún no hay actividades.",
+      "logActivity": "Registrar actividad"
     },
     "win": {
       "title": "Dar por ganada «{{title}}»",

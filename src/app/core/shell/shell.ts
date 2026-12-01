@@ -51,6 +51,13 @@ const NAV: ShellNavGroup[] = [
         permission: 'opportunity:read',
         module: 'crm',
       },
+      {
+        label: 'shell.nav.activities',
+        icon: 'lucideCalendar',
+        route: '/actividades',
+        permission: 'activity:read',
+        module: 'crm',
+      },
     ],
   },
   {

@@ -103,6 +103,11 @@ const NOT_INITIALS = new Set([
             </div>
           </div>
           <div class="flex flex-wrap gap-2">
+            @if (session.modules().has('crm') && session.can('activity:edit')) {
+              <a appButton routerLink="/actividades/nueva" [queryParams]="{ empresa: company.id }">
+                <app-icon name="lucideCalendar" />{{ 'companies.detail.logActivity' | translate }}
+              </a>
+            }
             <a *appCan="'company:edit'" appButton routerLink="editar">
               <app-icon name="lucidePencil" />{{ 'companies.detail.edit' | translate }}
             </a>

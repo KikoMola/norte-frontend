@@ -7,6 +7,8 @@ import {
 } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
 
+import activitiesEn from '../../public/i18n/activities/en.json';
+import activitiesEs from '../../public/i18n/activities/es.json';
 import companiesEn from '../../public/i18n/companies/en.json';
 import companiesEs from '../../public/i18n/companies/es.json';
 import coreEn from '../../public/i18n/core/en.json';
@@ -17,8 +19,8 @@ import settingsEn from '../../public/i18n/settings/en.json';
 import settingsEs from '../../public/i18n/settings/es.json';
 
 const translations: Record<string, TranslationObject> = {
-  es: { ...coreEs, ...companiesEs, ...settingsEs, ...opportunitiesEs },
-  en: { ...coreEn, ...companiesEn, ...settingsEn, ...opportunitiesEn },
+  es: { ...coreEs, ...companiesEs, ...settingsEs, ...opportunitiesEs, ...activitiesEs },
+  en: { ...coreEn, ...companiesEn, ...settingsEn, ...opportunitiesEn, ...activitiesEn },
 };
 
 class StaticLoader implements TranslateLoader {

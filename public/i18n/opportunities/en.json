@@ -80,7 +80,10 @@
       "historySubject": "the opportunity",
       "reopened": "Opportunity reopened.",
       "notFound": "The opportunity does not exist or you have no access to it.",
-      "back": "Back to opportunities"
+      "back": "Back to opportunities",
+      "activities": "Activities",
+      "activitiesEmpty": "No activities yet.",
+      "logActivity": "Log activity"
     },
     "win": {
       "title": "Mark “{{title}}” as won",

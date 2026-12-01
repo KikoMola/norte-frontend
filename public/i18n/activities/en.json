@@ -1,0 +1,91 @@
+{
+  "activities": {
+    "breadcrumb": "CRM",
+    "kinds": {
+      "call": "Call",
+      "meeting": "Meeting",
+      "task": "Task",
+      "email": "Email"
+    },
+    "status": {
+      "pending": "Pending",
+      "done": "Done",
+      "all": "All"
+    },
+    "list": {
+      "title": "Activities",
+      "new": "Log activity",
+      "view": "View",
+      "list": "List",
+      "agenda": "Agenda",
+      "ownerLabel": "Owner",
+      "anyOwner": "All owners",
+      "statusLabel": "Show",
+      "caption": "Activities",
+      "pageCount": "{{count}} on this page",
+      "emptyTitle": "No activities",
+      "emptyBody": "Log calls, meetings and tasks to keep track of every customer.",
+      "columns": {
+        "done": "Done",
+        "when": "When",
+        "kind": "Type",
+        "subject": "Subject",
+        "related": "Related to",
+        "owner": "Owner"
+      }
+    },
+    "agenda": {
+      "previous": "Previous week",
+      "next": "Next week",
+      "today": "This week",
+      "week": "Week from {{from}} to {{to}}",
+      "empty": "Nothing",
+      "loadError": "The agenda could not be loaded.",
+      "retry": "Retry"
+    },
+    "done": {
+      "mark": "Mark “{{subject}}” as done",
+      "unmark": "Set “{{subject}}” back to pending",
+      "failed": "It could not be saved. Try again."
+    },
+    "overdue": "overdue",
+    "form": {
+      "newTitle": "Log activity",
+      "editTitle": "Edit {{subject}}",
+      "kind": "Type",
+      "subject": "Subject",
+      "subjectHelp": "What has to be done or what it was about.",
+      "date": "Date",
+      "time": "Time",
+      "owner": "Owner",
+      "reminder": "Reminder",
+      "reminderHelp": "Emailed to the owner if it is still pending.",
+      "reminders": {
+        "none": "No reminder",
+        "atTime": "At the time",
+        "15m": "15 minutes before",
+        "1h": "1 hour before",
+        "1d": "1 day before"
+      },
+      "company": "Company",
+      "companyPlaceholder": "Search by name or tax ID",
+      "noCompanies": "No company matches",
+      "showCompanies": "Show companies",
+      "contact": "Contact",
+      "noContact": "No contact",
+      "opportunity": "Opportunity",
+      "noOpportunity": "No opportunity",
+      "notes": "Notes",
+      "openCalendar": "Open calendar",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "saved": "Activity “{{subject}}” saved.",
+      "deleted": "Activity deleted.",
+      "stale": "Someone else changed this activity while you were editing it.",
+      "reload": "Load the current version"
+    }
+  }
+}

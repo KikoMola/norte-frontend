@@ -15,7 +15,9 @@
     "newInvoice": "New invoice",
     "opportunities": "Opportunities",
     "newOpportunity": "New opportunity",
-    "opportunityStages": "Pipeline stages"
+    "opportunityStages": "Pipeline stages",
+    "activities": "Activities",
+    "newActivity": "Log activity"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -31,7 +33,8 @@
       "settings": "Settings",
       "products": "Products",
       "invoices": "Invoices",
-      "opportunities": "Opportunities"
+      "opportunities": "Opportunities",
+      "activities": "Activities"
     },
     "collapse": "Collapse menu",
     "expand": "Expand menu",
@@ -73,7 +76,11 @@
     "chartTitle": "Invoicing over the last six months",
     "loadError": "The figures could not be loaded. Try again in a few minutes.",
     "loading": "Loading the figures…",
-    "chartEmpty": "No invoices issued in the last six months yet. Once you issue the first one, it will show up here."
+    "chartEmpty": "No invoices issued in the last six months yet. Once you issue the first one, it will show up here.",
+    "today": "Your tasks for today",
+    "todayEmpty": "Nothing pending for today.",
+    "todayAll": "See all activities",
+    "todayMark": "Mark “{{subject}}” as done"
   },
   "ui": {
     "table": {

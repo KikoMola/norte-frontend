@@ -1,4 +1,5 @@
 import type {
+  Activity,
   AuditEvent,
   Company,
   CompanySettings,
@@ -13,7 +14,7 @@ import type {
   User,
 } from '../../app/api';
 import { getGetMeResponseMock } from '../../app/api/mocks';
-import { seedOpportunities, seedStages, seedUsers } from './opportunities-seed';
+import { seedActivities, seedOpportunities, seedStages, seedUsers } from './opportunities-seed';
 import { seedProducts } from './products-mock';
 import { seedPaymentMethods, seedTaxTypes } from './settings-seed';
 
@@ -51,6 +52,8 @@ export interface MockDb {
   opportunityStages: OpportunityStage[];
   opportunityStagesVersion: number;
   opportunities: Opportunity[];
+  /** Actividades (paso 2.7). */
+  activities: Activity[];
 }
 
 /** Identificadores fijos: los tests y el E2E navegan a /empresas/<id>. */
@@ -155,6 +158,7 @@ export const db: MockDb = {
   opportunityStages: seedStages(),
   opportunityStagesVersion: 0,
   opportunities: seedOpportunities(),
+  activities: seedActivities(),
 };
 
 /** Vuelve al estado inicial (entre tests). */
@@ -182,6 +186,7 @@ export function resetDb(overrides: Partial<MockDb> = {}): void {
   db.opportunityStages = seedStages();
   db.opportunityStagesVersion = 0;
   db.opportunities = seedOpportunities();
+  db.activities = seedActivities();
   Object.assign(db, overrides);
 }
 

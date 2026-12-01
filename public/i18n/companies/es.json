@@ -71,7 +71,8 @@
         "title": "Historial",
         "seeAll": "Ver todo",
         "subject": "la empresa"
-      }
+      },
+      "logActivity": "Registrar actividad"
     },
     "form": {
       "newTitle": "Nueva empresa",
