@@ -305,5 +305,23 @@
     "currency": {
       "unsupported": "El importe va en euros."
     }
+  },
+  "palette": {
+    "label": "Buscar o ejecutar una acción",
+    "placeholder": "Buscar clientes, facturas, oportunidades…",
+    "empty": "Nada coincide con «{{q}}».",
+    "groups": {
+      "actions": "Acciones",
+      "company": "Empresas",
+      "contact": "Contactos",
+      "opportunity": "Oportunidades",
+      "invoice": "Facturas"
+    },
+    "actions": {
+      "newOpportunity": "Nueva oportunidad",
+      "newActivity": "Registrar actividad",
+      "newInvoice": "Nueva factura",
+      "newCompany": "Nueva empresa"
+    }
   }
 }

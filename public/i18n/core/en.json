@@ -305,5 +305,23 @@
     "currency": {
       "unsupported": "The amount must be in euros."
     }
+  },
+  "palette": {
+    "label": "Search or run an action",
+    "placeholder": "Search customers, invoices, opportunities…",
+    "empty": "Nothing matches “{{q}}”.",
+    "groups": {
+      "actions": "Actions",
+      "company": "Companies",
+      "contact": "Contacts",
+      "opportunity": "Opportunities",
+      "invoice": "Invoices"
+    },
+    "actions": {
+      "newOpportunity": "New opportunity",
+      "newActivity": "Log activity",
+      "newInvoice": "New invoice",
+      "newCompany": "New company"
+    }
   }
 }

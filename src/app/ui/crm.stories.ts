@@ -2,12 +2,14 @@ import { signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 
+import { CommandPalette } from './command-palette/command-palette';
 import { Kanban, KanbanCard, type KanbanColumn, type KanbanMove } from './kanban/kanban';
+import { Kbd } from './kbd/kbd';
 
-/** Componentes del CRM (paso 2.6), sobre Angular Primitives y el lienzo. */
+/** Componentes del CRM (pasos 2.6 y 2.8), sobre Angular Primitives y el lienzo. */
 const meta: Meta = {
   title: 'CRM',
-  decorators: [moduleMetadata({ imports: [Kanban, KanbanCard] })],
+  decorators: [moduleMetadata({ imports: [CommandPalette, Kanban, KanbanCard, Kbd] })],
 };
 export default meta;
 
@@ -101,4 +103,43 @@ export const Embudo: Story = {
       `,
     };
   },
+};
+
+/** Paleta de comandos (paso 2.8): ↑ y ↓ para moverse, Intro para elegir. */
+export const PaletaDeComandos: Story = {
+  render: () => ({
+    props: {
+      groups: [
+        {
+          label: 'Acciones',
+          items: [{ id: 'new', label: 'Nueva oportunidad', icon: 'lucidePlus' }],
+        },
+        {
+          label: 'Empresas',
+          items: [
+            {
+              id: 'acme',
+              label: 'Acme Ibérica S.L.',
+              detail: 'B12345674',
+              icon: 'lucideBuilding2',
+            },
+            {
+              id: 'turia',
+              label: 'Cerámicas del Turia S.L.',
+              detail: 'B46000006',
+              icon: 'lucideBuilding2',
+            },
+          ],
+        },
+      ],
+    },
+    template: `
+      <div class="flex max-w-[640px] flex-col gap-4">
+        <p>Se abre con <kbd appKbd>Ctrl K</kbd>.</p>
+        <div class="rounded-lg border border-border bg-surface shadow-pop">
+          <app-command-palette [groups]="groups" label="Buscar o ejecutar una acción" placeholder="Buscar clientes, facturas, oportunidades…" />
+        </div>
+      </div>
+    `,
+  }),
 };
