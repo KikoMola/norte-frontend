@@ -10,7 +10,9 @@
     "taxes": "Impuestos",
     "paymentMethods": "Formas de pago",
     "products": "Productos",
-    "newProduct": "Nuevo producto"
+    "newProduct": "Nuevo producto",
+    "invoices": "Facturas",
+    "newInvoice": "Nueva factura"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -24,7 +26,8 @@
         "sales": "Ventas"
       },
       "settings": "Ajustes",
-      "products": "Productos"
+      "products": "Productos",
+      "invoices": "Facturas"
     },
     "collapse": "Contraer menú",
     "expand": "Expandir menú"
@@ -53,8 +56,18 @@
   "home": {
     "title": "Inicio",
     "welcome": "Hola, {{name}}",
-    "intro": "Esto es Norte. De momento puedes gestionar las empresas de tu organización.",
-    "goToCompanies": "Ir a empresas"
+    "intro": "Esto es Norte. Gestiona tus empresas, productos y facturas desde el menú.",
+    "goToCompanies": "Ir a empresas",
+    "newInvoice": "Nueva factura",
+    "figuresLabel": "Cifras del mes",
+    "invoiced": "Facturado en {{month}}",
+    "invoiceCount": "{{count}} facturas emitidas",
+    "outstanding": "Pendiente de cobro",
+    "overdue": "Vencido",
+    "overdueCount": "{{count}} facturas vencidas",
+    "chartTitle": "Facturación de los últimos seis meses",
+    "loadError": "No se han podido cargar las cifras. Vuelve a intentarlo en unos minutos.",
+    "loading": "Cargando las cifras…"
   },
   "ui": {
     "table": {
@@ -92,7 +105,28 @@
       "and": "y",
       "blank": "(vacío)"
     },
-    "breadcrumb": "Migas de pan"
+    "breadcrumb": "Migas de pan",
+    "dialog": {
+      "close": "Cerrar"
+    },
+    "lines": {
+      "line": "Línea {{n}}",
+      "product": "Producto",
+      "productHelp": "Busca un producto para rellenar la línea, o escribe la descripción a mano.",
+      "productPlaceholder": "Buscar por nombre o referencia",
+      "noProducts": "Ningún producto coincide",
+      "showProducts": "Ver productos",
+      "description": "Descripción",
+      "quantity": "Cantidad",
+      "unit": "Unidad",
+      "unitPrice": "Precio unitario",
+      "discount": "Dto. %",
+      "vat": "IVA",
+      "base": "Base",
+      "remove": "Quitar la línea {{n}}",
+      "add": "Añadir línea",
+      "empty": "La factura todavía no tiene líneas."
+    }
   },
   "errors": {
     "generic": "Algo ha salido mal. Vuelve a intentarlo.",
@@ -132,6 +166,49 @@
       "reference": {
         "duplicate": "Ya hay un producto con esa referencia."
       }
+    },
+    "invoice": {
+      "series": {
+        "invalid": "La serie no existe."
+      },
+      "customer": {
+        "invalid": "Elige un cliente de la lista."
+      },
+      "withholding": {
+        "invalid": "Ese tipo de retención no existe."
+      },
+      "tax_rate": {
+        "missing": "Este impuesto no tiene porcentaje vigente en la fecha de la factura. Revísalo en Ajustes › Impuestos."
+      },
+      "lines": {
+        "size": "Como máximo 200 líneas.",
+        "empty": "Añade al menos una línea antes de emitir."
+      },
+      "line": {
+        "quantity": {
+          "invalid": "La cantidad no puede ser cero y admite hasta 4 decimales."
+        }
+      },
+      "payment_method": {
+        "missing": "Elige una forma de pago, o marca una por defecto en Ajustes."
+      },
+      "email": {
+        "missing": "El cliente no tiene correo: escribe a quién enviarla."
+      },
+      "not_found": "La factura no existe.",
+      "not_draft": "La factura ya está emitida y no se puede cambiar.",
+      "not_issued": "La factura todavía es un borrador."
+    },
+    "payment": {
+      "before_issue": "El cobro no puede ser anterior a la fecha de la factura.",
+      "amount": {
+        "invalid": "Escribe un importe mayor que cero.",
+        "exceeds": "El importe pasa de lo que queda por cobrar."
+      },
+      "not_found": "Ese cobro ya no existe."
+    },
+    "mail": {
+      "delivery_failed": "El servidor de correo no ha aceptado el mensaje. Vuelve a intentarlo en unos minutos."
     }
   },
   "validation": {

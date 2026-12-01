@@ -10,7 +10,9 @@
     "taxes": "Taxes",
     "paymentMethods": "Payment methods",
     "products": "Products",
-    "newProduct": "New product"
+    "newProduct": "New product",
+    "invoices": "Invoices",
+    "newInvoice": "New invoice"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -24,7 +26,8 @@
         "sales": "Sales"
       },
       "settings": "Settings",
-      "products": "Products"
+      "products": "Products",
+      "invoices": "Invoices"
     },
     "collapse": "Collapse menu",
     "expand": "Expand menu"
@@ -53,8 +56,18 @@
   "home": {
     "title": "Home",
     "welcome": "Hello, {{name}}",
-    "intro": "This is Norte. For now you can manage the companies of your organization.",
-    "goToCompanies": "Go to companies"
+    "intro": "This is Norte. Manage your companies, products and invoices from the menu.",
+    "goToCompanies": "Go to companies",
+    "newInvoice": "New invoice",
+    "figuresLabel": "This month in figures",
+    "invoiced": "Invoiced in {{month}}",
+    "invoiceCount": "{{count}} invoices issued",
+    "outstanding": "Outstanding",
+    "overdue": "Overdue",
+    "overdueCount": "{{count}} overdue invoices",
+    "chartTitle": "Invoicing over the last six months",
+    "loadError": "The figures could not be loaded. Try again in a few minutes.",
+    "loading": "Loading the figures…"
   },
   "ui": {
     "table": {
@@ -92,7 +105,28 @@
       "and": "and",
       "blank": "(empty)"
     },
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "dialog": {
+      "close": "Close"
+    },
+    "lines": {
+      "line": "Line {{n}}",
+      "product": "Product",
+      "productHelp": "Search for a product to fill in the line, or type the description yourself.",
+      "productPlaceholder": "Search by name or reference",
+      "noProducts": "No product matches",
+      "showProducts": "Show products",
+      "description": "Description",
+      "quantity": "Quantity",
+      "unit": "Unit",
+      "unitPrice": "Unit price",
+      "discount": "Disc. %",
+      "vat": "VAT",
+      "base": "Base",
+      "remove": "Remove line {{n}}",
+      "add": "Add line",
+      "empty": "The invoice has no lines yet."
+    }
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -132,6 +166,49 @@
       "reference": {
         "duplicate": "There is already a product with that reference."
       }
+    },
+    "invoice": {
+      "series": {
+        "invalid": "The series does not exist."
+      },
+      "customer": {
+        "invalid": "Pick a customer from the list."
+      },
+      "withholding": {
+        "invalid": "That withholding tax does not exist."
+      },
+      "tax_rate": {
+        "missing": "This tax has no rate in force on the invoice date. Check it in Settings › Taxes."
+      },
+      "lines": {
+        "size": "At most 200 lines.",
+        "empty": "Add at least one line before issuing."
+      },
+      "line": {
+        "quantity": {
+          "invalid": "The quantity cannot be zero and allows up to 4 decimals."
+        }
+      },
+      "payment_method": {
+        "missing": "Choose a payment method, or set a default one in Settings."
+      },
+      "email": {
+        "missing": "The customer has no email: enter who to send it to."
+      },
+      "not_found": "The invoice does not exist.",
+      "not_draft": "The invoice is already issued and cannot be changed.",
+      "not_issued": "The invoice is still a draft."
+    },
+    "payment": {
+      "before_issue": "The payment cannot be dated before the invoice.",
+      "amount": {
+        "invalid": "Enter an amount greater than zero.",
+        "exceeds": "The amount is more than what is left to collect."
+      },
+      "not_found": "That payment no longer exists."
+    },
+    "mail": {
+      "delivery_failed": "The mail server did not accept the message. Try again in a few minutes."
     }
   },
   "validation": {

@@ -129,6 +129,22 @@
     }
   }
 
+  /* Fondo de los diálogos: solo fundido. */
+  --animate-fade-in: fade-in 150ms ease-out;
+  --animate-fade-out: fade-out 100ms ease-in forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
   /* Radios: 3 px badges y casillas, 4 px controles, 6 px paneles y diálogos. */
   --radius-*: initial;
   --radius-sm: 3px;
