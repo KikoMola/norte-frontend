@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, Injectable,
-  Injector, Type, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Injectable,
+  Injector,
+  Type,
+  inject,
+  input,
+} from '@angular/core';
 import {
   NgpDialog,
   NgpDialogDescription,
