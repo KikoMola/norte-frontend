@@ -72,6 +72,25 @@ describe('OpportunitiesPage (embudo)', () => {
     );
   });
 
+  it('chains two quick moves of the same card instead of failing on its own If-Match', async () => {
+    const compressors = '0e900000-0000-4000-8000-000000000003';
+    const fixture = await render(OpportunitiesPage);
+    const element = fixture.nativeElement as HTMLElement;
+    const press = () =>
+      element
+        .querySelector(`[data-move="${compressors}"]`)!
+        .dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    press();
+    await fixture.whenStable();
+    press();
+    await settle(fixture, 6);
+
+    const moved = db.opportunities.find((deal) => deal.id === compressors)!;
+    expect(moved.stageId).toBe(STAGE_IDS[2]);
+    expect(moved.version).toBe(2);
+    expect(TestBed.inject(Toasts).items()).toHaveLength(0);
+  });
+
   it('leaves the card where it was if the server refuses the move', async () => {
     server.use(
       http.post('*/opportunities/:id/move', () =>

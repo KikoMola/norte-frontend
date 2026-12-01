@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * E2E contra el stack real: Angular (4200, con proxy) → BFF (8080) → Keycloak (8180) → app (8081) → PostgreSQL.
- * Es el criterio de salida del hito 0. No corre en CI: necesita el backend levantado (`just up`, `just run-app`,
+ * Son los criterios de salida de los hitos (e2e-real/hito-N.spec.ts). No corre en CI: necesita el backend levantado (`just up`, `just run-app`,
  * `just run-bff` en norte-backend). Arranca `npm start` si no está ya en marcha.
  */
 export default defineConfig({

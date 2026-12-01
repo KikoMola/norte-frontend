@@ -23,3 +23,10 @@ aviso, barra lateral (240 px y contraída a 64 px) y barra superior (60 px).
 **Pantallas:** shell (barra lateral y superior), listado de empresas limitado a los campos del contrato y alta de
 empresa. El inicio, la ficha de empresa y el resto llegan con sus hitos. La pantalla de acceso no es de Angular:
 la sirve Keycloak con su propio tema.
+
+**Hito 2 (CRM):** el embudo de oportunidades sigue el tablero del lienzo (columnas con total, tarjetas con título,
+empresa, importe, cierre previsto y responsable, «Ganadas este mes»). Lo que el lienzo no dibujaba (ficha y formulario
+de oportunidad, tabla, ajustes de etapas, diálogos de ganar y perder, actividades con su agenda semanal, «Tus tareas
+de hoy» y el inicio comercial) se ha resuelto en código con los mismos componentes, tokens y patrones. La barra
+superior lleva el buscador con «Ctrl K» del lienzo, que abre la paleta de comandos. Componentes nuevos: `app-kanban`
+(con alternativa por teclado para mover entre columnas), `app-command-palette` y `app-kbd`.
