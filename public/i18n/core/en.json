@@ -30,7 +30,8 @@
       "invoices": "Invoices"
     },
     "collapse": "Collapse menu",
-    "expand": "Expand menu"
+    "expand": "Expand menu",
+    "openMenu": "Open the menu"
   },
   "topbar": {
     "themeToDark": "Switch to dark mode",
@@ -67,7 +68,8 @@
     "overdueCount": "{{count}} overdue invoices",
     "chartTitle": "Invoicing over the last six months",
     "loadError": "The figures could not be loaded. Try again in a few minutes.",
-    "loading": "Loading the figures…"
+    "loading": "Loading the figures…",
+    "chartEmpty": "No invoices issued in the last six months yet. Once you issue the first one, it will show up here."
   },
   "ui": {
     "table": {

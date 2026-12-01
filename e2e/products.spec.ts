@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 
+import { navigateTo } from './nav';
+
 /** WCAG 2.1 A y AA, como exige la definición de hecho. */
 async function expectNoA11yViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -16,10 +18,7 @@ for (const theme of ['light', 'dark'] as const) {
   test(`da de alta, busca y archiva productos en tema ${theme}`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem('norte.theme', t), theme);
     await page.goto('/');
-    await page
-      .getByRole('navigation', { name: 'Navegación principal' })
-      .getByRole('link', { name: 'Productos' })
-      .click();
+    await navigateTo(page, 'Productos');
     await expect(
       page.getByRole('heading', { level: 1, name: 'Productos y servicios' }),
     ).toBeVisible();

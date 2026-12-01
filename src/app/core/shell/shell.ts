@@ -5,6 +5,7 @@ import {
   computed,
   effect,
   inject,
+  Injector,
   signal,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
@@ -94,7 +95,7 @@ const NAV: ShellNavGroup[] = [
     >
 
     <div
-      class="sticky top-0 z-20 h-dvh shrink-0 border-r border-border bg-surface max-[900px]:static max-[900px]:h-auto max-[900px]:basis-full max-[900px]:border-b max-[900px]:border-r-0 [@media(max-height:720px)]:overflow-y-auto"
+      class="sticky top-0 z-20 h-dvh shrink-0 border-r border-border bg-surface max-[900px]:hidden [@media(max-height:720px)]:overflow-y-auto"
     >
       <app-sidebar
         [groups]="nav()"
@@ -108,6 +109,18 @@ const NAV: ShellNavGroup[] = [
 
     <div class="flex min-h-dvh min-w-0 flex-[999_1_560px] flex-col max-[900px]:min-h-0">
       <app-topbar>
+        <!-- En el móvil la navegación es un cajón modal (mobile-nav.ts), que se descarga al abrirlo por primera vez. -->
+        <button
+          appButton
+          variant="ghost"
+          iconOnly
+          class="min-[901px]:hidden"
+          [attr.aria-label]="'shell.openMenu' | translate"
+          aria-haspopup="dialog"
+          (click)="openMenu()"
+        >
+          <app-icon name="lucideMenu" />
+        </button>
         <ng-container topbarEnd>
           <button
             appButton
@@ -184,6 +197,7 @@ export class Shell {
   protected readonly theme = inject(Theme);
   protected readonly i18n = inject(I18n);
   private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
 
   protected readonly collapsed = signal(this.readCollapsed());
 
@@ -210,6 +224,15 @@ export class Shell {
     effect(() => {
       this.document.defaultView?.localStorage?.setItem(COLLAPSED_KEY, String(this.collapsed()));
     });
+  }
+
+  /** Carga el cajón la primera vez (no va en el bundle inicial) y lo abre con la navegación actual. */
+  protected async openMenu(): Promise<void> {
+    const [{ MobileNav }, { Dialogs }] = await Promise.all([
+      import('./mobile-nav'),
+      import('../../ui/dialog/dialog'),
+    ]);
+    this.injector.get(Dialogs).open(MobileNav, this.nav(), this.injector);
   }
 
   protected switchLanguage(): void {

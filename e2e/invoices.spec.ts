@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 
+import { navigateTo } from './nav';
+
 /** WCAG 2.1 A y AA, como exige la definición de hecho. */
 async function expectNoA11yViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -35,10 +37,7 @@ for (const theme of ['light', 'dark'] as const) {
   test(`crea, emite, envía y cobra una factura en tema ${theme}`, async ({ page }) => {
     await page.addInitScript((t) => localStorage.setItem('norte.theme', t), theme);
     await page.goto('/');
-    await page
-      .getByRole('navigation', { name: 'Navegación principal' })
-      .getByRole('link', { name: 'Facturas' })
-      .click();
+    await navigateTo(page, 'Facturas');
     await expect(page.getByRole('heading', { level: 1, name: 'Facturas' })).toBeVisible();
     await expect(page.getByText('Todavía no hay facturas')).toBeVisible();
     await expectNoA11yViolations(page);
@@ -117,18 +116,11 @@ for (const theme of ['light', 'dark'] as const) {
     await expectNoA11yViolations(page);
 
     // El listado y el inicio lo reflejan.
-    await page
-      .getByRole('navigation', { name: 'Navegación principal' })
-      .getByRole('link', { name: 'Facturas' })
-      .click();
+    await navigateTo(page, 'Facturas');
     await expect(
       page.getByRole('row', { name: /F2026-00001.*Acme Ibérica.*670,64\s€.*Cobrada/ }),
     ).toBeVisible();
-    await page
-      .getByRole('navigation', { name: 'Navegación principal' })
-      .getByRole('link', { name: 'Inicio', exact: true })
-      .last()
-      .click();
+    await navigateTo(page, 'Inicio');
     await expect(page.getByText('Pendiente de cobro')).toBeVisible();
     await expectNoA11yViolations(page);
   });
