@@ -487,29 +487,49 @@ export class OpportunitiesPage {
       return;
     }
     const stageName = this.summary.value()?.stages.find((s) => s.stageId === event.to)?.stageName;
-    const before = this.open();
-    this.open.set(
-      before.map((candidate) =>
+    this.open.update((list) =>
+      list.map((candidate) =>
         candidate.id === deal.id
           ? { ...candidate, stageId: event.to, stageName: stageName ?? candidate.stageName }
           : candidate,
       ),
     );
+    // Con un movimiento de esta tarjeta en vuelo, se apunta el destino y se envía al terminar, con la versión nueva:
+    // pulsar → dos veces seguidas no choca con su propio If-Match.
+    if (this.moving.has(deal.id)) {
+      this.moving.set(deal.id, event.to);
+      return;
+    }
+    this.moving.set(deal.id, null);
+    this.send(deal, event.to);
+  }
+
+  /** Destino pendiente de cada tarjeta que se está moviendo (null: ninguno más). */
+  private readonly moving = new Map<string, string | null>();
+
+  private send(deal: Opportunity, stageId: string): void {
     this.api
       .moveOpportunity(
         deal.id,
-        { stageId: event.to },
+        { stageId },
         { 'If-Match': etagOf(deal) },
         { context: handles(409, 412, 422) },
       )
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (moved) => {
+          const next = this.moving.get(deal.id);
+          if (next && next !== moved.stageId) {
+            this.moving.set(deal.id, null);
+            this.send(moved, next);
+            return;
+          }
+          this.moving.delete(deal.id);
           this.open.update((list) => list.map((item) => (item.id === moved.id ? moved : item)));
           this.summary.reload();
         },
         error: () => {
-          this.open.set(before);
+          this.moving.delete(deal.id);
           this.toasts.error(
             this.translate.instant('opportunities.board.moveFailed', {
               title: deal.title,
