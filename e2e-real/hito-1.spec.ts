@@ -81,7 +81,7 @@ test('hito 1: cliente, dos productos, factura emitida, enviada por correo con PD
   await page.getByLabel('NIF').fill(randomCif());
   await page.getByLabel('Correo de facturación').fill(email);
   await page.getByRole('button', { name: 'Guardar empresa' }).click();
-  await expect(page.getByText(customer, { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: customer })).toBeVisible();
 
   // Dos productos.
   await createProduct(page, `MO-${run}`, `Mano de obra ${run}`, '40');

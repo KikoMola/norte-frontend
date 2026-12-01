@@ -54,8 +54,9 @@ test('hito 0: alta de empresa con sesión real y aislamiento entre tenants', asy
   await ana.getByLabel('NIF').fill(taxId);
   await expectNoAxeViolations(ana);
   await ana.getByRole('button', { name: 'Guardar empresa' }).click();
-  await expect(ana).toHaveURL(/\/empresas$/);
-  await expect(ana.getByText(name, { exact: true })).toBeVisible();
+  // Desde el paso 1.10, guardar abre la ficha de la empresa.
+  await expect(ana).toHaveURL(/\/empresas\/[0-9a-f-]{36}$/);
+  await expect(ana.getByRole('heading', { level: 1, name })).toBeVisible();
   await expectNoAxeViolations(ana);
 
   // El mismo NIF en el mismo tenant: 409 traducido en un aviso.
