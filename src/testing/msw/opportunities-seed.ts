@@ -1,4 +1,4 @@
-import type { Opportunity, OpportunityStage, User } from '../../app/api';
+import type { Activity, Opportunity, OpportunityStage, User } from '../../app/api';
 
 /** Mismo id que ACME_ID de db.ts; aquí sin importarlo, porque db.ts importa este fichero. */
 const ACME_ID = '0b6f1c3e-9a43-4d0e-8f1e-7f6a2b1c9d10';
@@ -82,5 +82,56 @@ export function seedOpportunities(): Opportunity[] {
       '2027-01-12',
       JAVIER_ID,
     ),
+  ];
+}
+
+/** Actividad fija para los tests: pendiente hoy a las 10:00, de Acme y de la renovación de prensas. */
+export const CALL_ID = '0ac70000-0000-4000-8000-000000000001';
+
+/** Agenda de ejemplo relativa a hoy: una llamada hoy, una tarea atrasada de ayer y un email ya hecho. */
+export function seedActivities(): Activity[] {
+  const at = (days: number, hours: number) => {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    date.setHours(hours, 0, 0, 0);
+    return date.toISOString();
+  };
+  const base = {
+    ownerId: ANA_ID,
+    ownerName: 'Ana Acme',
+    companyId: ACME_ID,
+    companyName: 'Acme Ibérica S.L.',
+    version: 0,
+    createdAt: '2026-11-20T10:00:00Z',
+    updatedAt: '2026-11-20T10:00:00Z',
+  };
+  return [
+    {
+      ...base,
+      id: CALL_ID,
+      kind: 'call',
+      subject: 'Llamar a Lucía por la propuesta',
+      dueAt: at(0, 10),
+      opportunityId: PRESSES_ID,
+      opportunityTitle: 'Renovación de prensas, línea 2',
+      done: false,
+    },
+    {
+      ...base,
+      id: '0ac70000-0000-4000-8000-000000000002',
+      kind: 'task',
+      subject: 'Preparar la oferta de mantenimiento',
+      dueAt: at(-1, 16),
+      done: false,
+    },
+    {
+      ...base,
+      id: '0ac70000-0000-4000-8000-000000000003',
+      kind: 'email',
+      subject: 'Enviar el catálogo',
+      dueAt: at(0, 8),
+      done: true,
+      doneAt: at(0, 8),
+    },
   ];
 }

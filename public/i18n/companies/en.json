@@ -71,7 +71,8 @@
         "title": "History",
         "seeAll": "See all",
         "subject": "the company"
-      }
+      },
+      "logActivity": "Log activity"
     },
     "form": {
       "newTitle": "New company",

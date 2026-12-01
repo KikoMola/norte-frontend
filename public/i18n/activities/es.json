@@ -1,0 +1,91 @@
+{
+  "activities": {
+    "breadcrumb": "CRM",
+    "kinds": {
+      "call": "Llamada",
+      "meeting": "Reunión",
+      "task": "Tarea",
+      "email": "Email"
+    },
+    "status": {
+      "pending": "Pendientes",
+      "done": "Hechas",
+      "all": "Todas"
+    },
+    "list": {
+      "title": "Actividades",
+      "new": "Registrar actividad",
+      "view": "Vista",
+      "list": "Lista",
+      "agenda": "Agenda",
+      "ownerLabel": "Responsable",
+      "anyOwner": "Todos los responsables",
+      "statusLabel": "Mostrar",
+      "caption": "Actividades",
+      "pageCount": "{{count}} en esta página",
+      "emptyTitle": "No hay actividades",
+      "emptyBody": "Registra llamadas, reuniones y tareas para no perder el hilo con cada cliente.",
+      "columns": {
+        "done": "Hecha",
+        "when": "Cuándo",
+        "kind": "Tipo",
+        "subject": "Asunto",
+        "related": "Relacionada con",
+        "owner": "Responsable"
+      }
+    },
+    "agenda": {
+      "previous": "Semana anterior",
+      "next": "Semana siguiente",
+      "today": "Esta semana",
+      "week": "Semana del {{from}} al {{to}}",
+      "empty": "Nada",
+      "loadError": "No se ha podido cargar la agenda.",
+      "retry": "Reintentar"
+    },
+    "done": {
+      "mark": "Marcar «{{subject}}» como hecha",
+      "unmark": "Volver a dejar pendiente «{{subject}}»",
+      "failed": "No se ha podido guardar. Inténtalo de nuevo."
+    },
+    "overdue": "atrasada",
+    "form": {
+      "newTitle": "Registrar actividad",
+      "editTitle": "Editar {{subject}}",
+      "kind": "Tipo",
+      "subject": "Asunto",
+      "subjectHelp": "Qué hay que hacer o de qué fue.",
+      "date": "Fecha",
+      "time": "Hora",
+      "owner": "Responsable",
+      "reminder": "Recordatorio",
+      "reminderHelp": "Se envía por correo al responsable si sigue pendiente.",
+      "reminders": {
+        "none": "Sin recordatorio",
+        "atTime": "A la hora",
+        "15m": "15 minutos antes",
+        "1h": "1 hora antes",
+        "1d": "1 día antes"
+      },
+      "company": "Empresa",
+      "companyPlaceholder": "Busca por nombre o NIF",
+      "noCompanies": "Ninguna empresa coincide",
+      "showCompanies": "Ver empresas",
+      "contact": "Contacto",
+      "noContact": "Sin contacto",
+      "opportunity": "Oportunidad",
+      "noOpportunity": "Sin oportunidad",
+      "notes": "Notas",
+      "openCalendar": "Abrir calendario",
+      "previousMonth": "Mes anterior",
+      "nextMonth": "Mes siguiente",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Borrar",
+      "saved": "Actividad «{{subject}}» guardada.",
+      "deleted": "Actividad borrada.",
+      "stale": "Otra persona ha cambiado esta actividad mientras la editabas.",
+      "reload": "Cargar la versión actual"
+    }
+  }
+}

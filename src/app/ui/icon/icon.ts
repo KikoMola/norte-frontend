@@ -40,6 +40,9 @@ import {
   lucideUpload,
   lucideUsers,
   lucideX,
+  lucideMail,
+  lucidePhone,
+  lucideSquareCheck,
   lucideClock,
   lucideCircleX,
   lucideGripVertical,
@@ -51,6 +54,9 @@ import {
 
 /** Iconos registrados (set Lucide). Solo los que se usan, para no inflar el bundle. */
 const ICONS = {
+  lucideMail,
+  lucidePhone,
+  lucideSquareCheck,
   lucideClock,
   lucideCircleX,
   lucideGripVertical,

@@ -16,6 +16,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { type Opportunity, OpportunitiesService } from '../../api';
 import { Can } from '../../core/auth/can';
+import { Session } from '../../core/auth/session';
 import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
 import { formatDate, formatMoney } from '../../core/i18n/format';
@@ -34,6 +35,7 @@ import {
   WinOpportunityDialog,
   etagOf,
 } from './opportunity-dialogs';
+import { OpportunityActivities } from './opportunity-activities';
 import { OpportunityHistory } from './opportunity-history';
 
 const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok', lost: 'err' };
@@ -52,6 +54,7 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
     Description,
     DescriptionList,
     Icon,
+    OpportunityActivities,
     OpportunityHistory,
     Panel,
     RouterLink,
@@ -127,52 +130,57 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
       <div
         class="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start gap-6 max-[1000px]:grid-cols-1"
       >
-        <app-panel [heading]="'opportunities.detail.data' | translate">
-          @let none = 'opportunities.detail.none' | translate;
-          <dl appDescriptionList>
-            <div appDescription [term]="'opportunities.detail.company' | translate">
-              <a [routerLink]="['/empresas', deal.companyId]">{{ deal.companyName }}</a>
-            </div>
-            <div
-              appDescription
-              [term]="'opportunities.detail.contact' | translate"
-              [empty]="!deal.contactName"
-              [emptyText]="none"
-            >
-              {{ deal.contactName }}
-            </div>
-            <div appDescription [term]="'opportunities.detail.amount' | translate" numeric>
-              {{ amount() }}
-            </div>
-            <div appDescription [term]="'opportunities.detail.probability' | translate" numeric>
-              {{ deal.probability }} %
-            </div>
-            <div appDescription [term]="'opportunities.detail.weighted' | translate" numeric>
-              {{ weighted() }}
-            </div>
-            <div
-              appDescription
-              [term]="'opportunities.detail.expectedCloseDate' | translate"
-              numeric
-            >
-              {{ closeDate() }}
-            </div>
-            <div appDescription [term]="'opportunities.detail.owner' | translate">
-              {{ deal.ownerName }}
-            </div>
-            <div appDescription [term]="'opportunities.detail.stage' | translate">
-              {{ deal.stageName }}
-            </div>
-            <div
-              appDescription
-              [term]="'opportunities.detail.description' | translate"
-              [empty]="!deal.description"
-              [emptyText]="none"
-            >
-              <span class="whitespace-pre-line">{{ deal.description }}</span>
-            </div>
-          </dl>
-        </app-panel>
+        <div class="flex flex-col gap-6">
+          <app-panel [heading]="'opportunities.detail.data' | translate">
+            @let none = 'opportunities.detail.none' | translate;
+            <dl appDescriptionList>
+              <div appDescription [term]="'opportunities.detail.company' | translate">
+                <a [routerLink]="['/empresas', deal.companyId]">{{ deal.companyName }}</a>
+              </div>
+              <div
+                appDescription
+                [term]="'opportunities.detail.contact' | translate"
+                [empty]="!deal.contactName"
+                [emptyText]="none"
+              >
+                {{ deal.contactName }}
+              </div>
+              <div appDescription [term]="'opportunities.detail.amount' | translate" numeric>
+                {{ amount() }}
+              </div>
+              <div appDescription [term]="'opportunities.detail.probability' | translate" numeric>
+                {{ deal.probability }} %
+              </div>
+              <div appDescription [term]="'opportunities.detail.weighted' | translate" numeric>
+                {{ weighted() }}
+              </div>
+              <div
+                appDescription
+                [term]="'opportunities.detail.expectedCloseDate' | translate"
+                numeric
+              >
+                {{ closeDate() }}
+              </div>
+              <div appDescription [term]="'opportunities.detail.owner' | translate">
+                {{ deal.ownerName }}
+              </div>
+              <div appDescription [term]="'opportunities.detail.stage' | translate">
+                {{ deal.stageName }}
+              </div>
+              <div
+                appDescription
+                [term]="'opportunities.detail.description' | translate"
+                [empty]="!deal.description"
+                [emptyText]="none"
+              >
+                <span class="whitespace-pre-line">{{ deal.description }}</span>
+              </div>
+            </dl>
+          </app-panel>
+          @if (session.can('activity:read')) {
+            <app-opportunity-activities [opportunityId]="deal.id" />
+          }
+        </div>
         <app-panel [heading]="'opportunities.detail.history' | translate">
           <app-opportunity-history [opportunityId]="deal.id" [version]="deal.version" />
         </app-panel>
@@ -181,6 +189,7 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
   `,
 })
 export class OpportunityPage {
+  protected readonly session = inject(Session);
   private readonly api = inject(OpportunitiesService);
   private readonly dialogs = inject(Dialogs);
   private readonly toasts = inject(Toasts);

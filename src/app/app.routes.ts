@@ -23,6 +23,12 @@ export const routes: Routes = [
       import('./features/opportunities/opportunities.routes').then((m) => m.OPPORTUNITIES_ROUTES),
   },
   {
+    path: 'actividades',
+    canMatch: [requireModule('crm'), requirePermission('activity:read')],
+    loadChildren: () =>
+      import('./features/activities/activities.routes').then((m) => m.ACTIVITIES_ROUTES),
+  },
+  {
     path: 'productos',
     canMatch: [requirePermission('product:read')],
     loadChildren: () =>

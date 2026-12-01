@@ -15,7 +15,9 @@
     "newInvoice": "Nueva factura",
     "opportunities": "Oportunidades",
     "newOpportunity": "Nueva oportunidad",
-    "opportunityStages": "Etapas del embudo"
+    "opportunityStages": "Etapas del embudo",
+    "activities": "Actividades",
+    "newActivity": "Registrar actividad"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -31,7 +33,8 @@
       "settings": "Ajustes",
       "products": "Productos",
       "invoices": "Facturas",
-      "opportunities": "Oportunidades"
+      "opportunities": "Oportunidades",
+      "activities": "Actividades"
     },
     "collapse": "Contraer menú",
     "expand": "Expandir menú",
@@ -73,7 +76,11 @@
     "chartTitle": "Facturación de los últimos seis meses",
     "loadError": "No se han podido cargar las cifras. Vuelve a intentarlo en unos minutos.",
     "loading": "Cargando las cifras…",
-    "chartEmpty": "Todavía no hay facturas emitidas en los últimos seis meses. Cuando emitas la primera, aparecerá aquí."
+    "chartEmpty": "Todavía no hay facturas emitidas en los últimos seis meses. Cuando emitas la primera, aparecerá aquí.",
+    "today": "Tus tareas de hoy",
+    "todayEmpty": "No tienes nada pendiente para hoy.",
+    "todayAll": "Ver todas las actividades",
+    "todayMark": "Marcar «{{subject}}» como hecha"
   },
   "ui": {
     "table": {
