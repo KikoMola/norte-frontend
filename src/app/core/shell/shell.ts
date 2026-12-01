@@ -44,6 +44,13 @@ const NAV: ShellNavGroup[] = [
         route: '/empresas',
         permission: 'company:read',
       },
+      {
+        label: 'shell.nav.opportunities',
+        icon: 'lucideKanban',
+        route: '/oportunidades',
+        permission: 'opportunity:read',
+        module: 'crm',
+      },
     ],
   },
   {

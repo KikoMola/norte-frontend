@@ -5,7 +5,8 @@
       "label": "Secciones de ajustes",
       "company": "Empresa",
       "taxes": "Impuestos",
-      "paymentMethods": "Formas de pago"
+      "paymentMethods": "Formas de pago",
+      "stages": "Etapas del embudo"
     },
     "company": {
       "loadError": "No se han podido cargar los ajustes de la empresa.",
@@ -160,6 +161,23 @@
       "cancel": "Cancelar",
       "saved": "Forma de pago «{{name}}» guardada.",
       "stale": "Otra persona ha cambiado esta forma de pago mientras la editabas. Recarga para ver la versión actual."
+    },
+    "stages": {
+      "title": "Etapas del embudo",
+      "description": "Por dónde pasan las oportunidades hasta ganarse o perderse. Cada etapa da su probabilidad a las oportunidades que entran en ella.",
+      "name": "Nombre",
+      "probability": "Probabilidad (%)",
+      "open": "{{count}} abiertas",
+      "add": "Añadir etapa",
+      "remove": "Quitar {{name}}",
+      "up": "Subir {{name}}",
+      "down": "Bajar {{name}}",
+      "save": "Guardar etapas",
+      "saved": "Etapas guardadas.",
+      "inUse": "No se puede quitar una etapa con oportunidades abiertas: muévelas antes.",
+      "stale": "Otra persona ha cambiado las etapas. Se han cargado las actuales.",
+      "readOnly": "Solo un administrador puede cambiar las etapas.",
+      "caption": "Etapas del embudo, en orden"
     }
   }
 }

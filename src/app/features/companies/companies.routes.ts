@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { requirePermission } from '../../core/auth/guards';
+import { requireModule, requirePermission } from '../../core/auth/guards';
 import { provideFeatureTranslations } from '../../core/i18n/i18n';
 
 /** Empresas (módulo parties del backend). Sus textos se cargan con la ruta: public/i18n/companies/. */
@@ -51,6 +51,14 @@ export const COMPANIES_ROUTES: Routes = [
           {
             path: 'contactos',
             loadComponent: () => import('./company-contacts-tab').then((m) => m.CompanyContactsTab),
+          },
+          {
+            // Paso 2.6: sus oportunidades, con los textos del CRM.
+            path: 'oportunidades',
+            canMatch: [requireModule('crm'), requirePermission('opportunity:read')],
+            providers: [provideFeatureTranslations('opportunities')],
+            loadComponent: () =>
+              import('./company-opportunities-tab').then((m) => m.CompanyOpportunitiesTab),
           },
           {
             path: 'historial',

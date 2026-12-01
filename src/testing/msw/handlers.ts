@@ -16,6 +16,7 @@ import type {
 import { isValidTaxId, normalizeTaxId } from '../../app/core/validation/tax-id';
 import { db } from './db';
 import { invoiceHandlers } from './invoices-mock';
+import { opportunityHandlers } from './opportunities-mock';
 import { productHandlers } from './products-mock';
 import { settingsHandlers } from './settings-handlers';
 
@@ -56,6 +57,7 @@ export const handlers = [
   ...settingsHandlers,
   ...productHandlers,
   ...invoiceHandlers,
+  ...opportunityHandlers,
   http.get(`${API}/me`, () =>
     db.me
       ? HttpResponse.json(db.me)

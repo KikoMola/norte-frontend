@@ -12,7 +12,10 @@
     "products": "Productos",
     "newProduct": "Nuevo producto",
     "invoices": "Facturas",
-    "newInvoice": "Nueva factura"
+    "newInvoice": "Nueva factura",
+    "opportunities": "Oportunidades",
+    "newOpportunity": "Nueva oportunidad",
+    "opportunityStages": "Etapas del embudo"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -27,7 +30,8 @@
       },
       "settings": "Ajustes",
       "products": "Productos",
-      "invoices": "Facturas"
+      "invoices": "Facturas",
+      "opportunities": "Oportunidades"
     },
     "collapse": "Contraer menú",
     "expand": "Expandir menú",

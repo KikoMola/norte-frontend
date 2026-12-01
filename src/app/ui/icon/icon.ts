@@ -40,10 +40,24 @@ import {
   lucideUpload,
   lucideUsers,
   lucideX,
+  lucideClock,
+  lucideCircleX,
+  lucideGripVertical,
+  lucideKanban,
+  lucideList,
+  lucideRotateCcw,
+  lucideTrophy,
 } from '@ng-icons/lucide';
 
 /** Iconos registrados (set Lucide). Solo los que se usan, para no inflar el bundle. */
 const ICONS = {
+  lucideClock,
+  lucideCircleX,
+  lucideGripVertical,
+  lucideKanban,
+  lucideList,
+  lucideRotateCcw,
+  lucideTrophy,
   lucideArrowDown,
   lucideArrowUp,
   lucideArrowUpDown,
