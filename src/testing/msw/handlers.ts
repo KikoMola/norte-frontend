@@ -19,6 +19,7 @@ import { activityHandlers } from './activities-mock';
 import { invoiceHandlers } from './invoices-mock';
 import { opportunityHandlers } from './opportunities-mock';
 import { productHandlers } from './products-mock';
+import { searchHandlers } from './search-mock';
 import { settingsHandlers } from './settings-handlers';
 
 const API = '/api/v1';
@@ -60,6 +61,7 @@ export const handlers = [
   ...invoiceHandlers,
   ...opportunityHandlers,
   ...activityHandlers,
+  ...searchHandlers,
   http.get(`${API}/me`, () =>
     db.me
       ? HttpResponse.json(db.me)

@@ -13,6 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { Button } from '../../ui/button/button';
 import { Icon } from '../../ui/icon/icon';
+import { Kbd } from '../../ui/kbd/kbd';
 import { NavGroup, Sidebar } from '../../ui/sidebar/sidebar';
 import { Topbar } from '../../ui/topbar/topbar';
 import { type BusinessModule } from '../../api';
@@ -20,6 +21,7 @@ import { type Permission } from '../auth/permissions';
 import { Session } from '../auth/session';
 import { I18n } from '../i18n/i18n';
 import { Theme } from '../theme/theme';
+import type { PaletteAction } from './command-palette-dialog';
 
 const COLLAPSED_KEY = 'norte.sidebar.collapsed';
 
@@ -91,6 +93,47 @@ const NAV: ShellNavGroup[] = [
 ];
 
 /**
+ * Acciones de la paleta de comandos (paso 2.8): crear lo habitual y, después, ir a cada sección del menú. La paleta
+ * solo enseña las que el usuario puede usar.
+ */
+const PALETTE_ACTIONS: PaletteAction[] = [
+  {
+    label: 'palette.actions.newOpportunity',
+    icon: 'lucidePlus',
+    route: '/oportunidades/nueva',
+    permission: 'opportunity:edit',
+    module: 'crm',
+  },
+  {
+    label: 'palette.actions.newActivity',
+    icon: 'lucidePlus',
+    route: '/actividades/nueva',
+    permission: 'activity:edit',
+    module: 'crm',
+  },
+  {
+    label: 'palette.actions.newInvoice',
+    icon: 'lucidePlus',
+    route: '/facturas/nueva',
+    permission: 'invoice:edit',
+    module: 'invoicing',
+  },
+  {
+    label: 'palette.actions.newCompany',
+    icon: 'lucidePlus',
+    route: '/empresas/nueva',
+    permission: 'company:edit',
+  },
+  ...NAV.flatMap((group) => group.items).map(({ label, icon, route, permission, module }) => ({
+    label,
+    icon,
+    route,
+    permission,
+    module,
+  })),
+];
+
+/**
  * Shell de la aplicación (paso 0.28): barra lateral fija y contraíble, barra superior fija y contenido desplazable.
  * La navegación solo muestra lo que existe: Inicio, Empresas, Productos y Ajustes. Los grupos (CRM, Ventas, Operaciones, Finanzas) se
  * irán llenando con cada hito; el cambio de organización, el periodo, las notificaciones y la paleta de comandos
@@ -98,9 +141,12 @@ const NAV: ShellNavGroup[] = [
  */
 @Component({
   selector: 'app-shell',
-  imports: [Button, Icon, RouterOutlet, Sidebar, Topbar, TranslatePipe],
+  imports: [Button, Icon, Kbd, RouterOutlet, Sidebar, Topbar, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex min-h-dvh flex-wrap content-start items-start' },
+  host: {
+    class: 'flex min-h-dvh flex-wrap content-start items-start',
+    '(document:keydown)': 'shortcut($event)',
+  },
   template: `
     <a
       href="#main"
@@ -134,6 +180,20 @@ const NAV: ShellNavGroup[] = [
           (click)="openMenu()"
         >
           <app-icon name="lucideMenu" />
+        </button>
+        <!-- Paleta de comandos (paso 2.8), como en el lienzo; también con Ctrl+K. Se descarga al abrirla. -->
+        <button
+          type="button"
+          class="flex h-10 min-w-0 flex-[0_1_420px] cursor-pointer items-center gap-2 rounded-r border border-border bg-bg px-3 text-text-2 hover:border-border-strong"
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Control+K"
+          (click)="openPalette()"
+        >
+          <app-icon name="lucideSearch" [size]="18" />
+          <span class="min-w-0 flex-1 truncate text-left">{{
+            'palette.placeholder' | translate
+          }}</span>
+          <kbd appKbd class="max-[700px]:hidden">Ctrl K</kbd>
         </button>
         <ng-container topbarEnd>
           <button
@@ -212,6 +272,7 @@ export class Shell {
   protected readonly i18n = inject(I18n);
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
+  private paletteOpen = false;
 
   protected readonly collapsed = signal(this.readCollapsed());
 
@@ -238,6 +299,30 @@ export class Shell {
     effect(() => {
       this.document.defaultView?.localStorage?.setItem(COLLAPSED_KEY, String(this.collapsed()));
     });
+  }
+
+  /** Ctrl+K (⌘K en Mac) abre la paleta de comandos desde cualquier sitio. */
+  protected shortcut(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      void this.openPalette();
+    }
+  }
+
+  /** Carga la paleta la primera vez (no va en el bundle inicial) y la abre con las acciones del usuario. */
+  protected async openPalette(): Promise<void> {
+    if (this.paletteOpen) {
+      return;
+    }
+    this.paletteOpen = true;
+    const [{ CommandPaletteDialog }, { Dialogs }] = await Promise.all([
+      import('./command-palette-dialog'),
+      import('../../ui/dialog/dialog'),
+    ]);
+    this.injector
+      .get(Dialogs)
+      .open(CommandPaletteDialog, PALETTE_ACTIONS, this.injector)
+      .subscribe({ complete: () => (this.paletteOpen = false) });
   }
 
   /** Carga el cajón la primera vez (no va en el bundle inicial) y lo abre con la navegación actual. */
