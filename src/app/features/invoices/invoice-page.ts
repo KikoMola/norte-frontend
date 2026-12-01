@@ -330,14 +330,12 @@ export class InvoicePage {
   protected readonly resource = rxResource({
     params: () => this.invoiceId(),
     stream: ({ params }) =>
-      this.api
-        .getInvoice(params, { observe: 'response', context: handles(404) })
-        .pipe(
-          map((response): InvoiceUpdate => ({
-            invoice: response.body!,
-            etag: response.headers.get('ETag') ?? '',
-          })),
-        ),
+      this.api.getInvoice(params, { observe: 'response', context: handles(404) }).pipe(
+        map((response): InvoiceUpdate => ({
+          invoice: response.body!,
+          etag: response.headers.get('ETag') ?? '',
+        })),
+      ),
   });
   /** Lo cargado, sustituido por lo que devuelve cada acción (enviar, cobrar…) sin volver a pedirlo. */
   protected readonly loaded = linkedSignal(() =>

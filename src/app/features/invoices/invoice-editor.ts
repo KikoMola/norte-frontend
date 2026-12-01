@@ -112,7 +112,13 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
       </button>
     </app-page-header>
 
-    <form id="invoice-form" class="flex flex-col gap-6" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <form
+      id="invoice-form"
+      class="flex flex-col gap-6"
+      [formGroup]="form"
+      (ngSubmit)="save()"
+      novalidate
+    >
       @if (stale()) {
         <app-alert tone="warn" [heading]="'invoices.editor.staleTitle' | translate">
           {{ 'invoices.editor.stale' | translate }}
@@ -214,7 +220,6 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
           }
         </app-panel>
       </div>
-
     </form>
   `,
 })
@@ -561,7 +566,10 @@ export class InvoiceEditor {
       this.stale.set(true);
     } else if (problem?.status === 422) {
       // El contrato señala el importe dentro del dinero (`lines[0].unitPrice.amount`); el campo es la línea.
-      const errors = problem.errors?.map((e) => ({ ...e, field: e.field.replace(/\.amount$/, '') }));
+      const errors = problem.errors?.map((e) => ({
+        ...e,
+        field: e.field.replace(/\.amount$/, ''),
+      }));
       applyServerErrors(this.form, { ...problem, errors });
       this.focusFirstInvalid();
     }
