@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 
+import { navigateTo } from './nav';
+
 /** WCAG 2.1 A y AA, como exige la definición de hecho. */
 async function expectNoA11yViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -98,10 +100,7 @@ for (const theme of ['light', 'dark'] as const) {
       ).toBeVisible();
 
       // Sin recargar: en modo mock los datos viven en memoria mientras dura la página.
-      await page
-        .getByRole('navigation', { name: 'Navegación principal' })
-        .getByRole('link', { name: 'Empresas' })
-        .click();
+      await navigateTo(page, 'Empresas');
       await page.getByRole('link', { name: 'Nueva empresa' }).click();
       await page.getByRole('textbox', { name: /^Razón social/ }).fill('Imprenta Ebro S.L.');
       await page.getByRole('textbox', { name: /^NIF/ }).fill('B50218874');

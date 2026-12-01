@@ -43,11 +43,15 @@ import { Panel } from '../../ui/panel/panel';
             <app-figures [figures]="figures()" />
           </section>
           <app-panel [heading]="'home.chartTitle' | translate">
-            <app-chart
-              [bars]="bars()"
-              [label]="'home.chartTitle' | translate"
-              [format]="axisMoney()"
-            />
+            @if (hasInvoiced()) {
+              <app-chart
+                [bars]="bars()"
+                [label]="'home.chartTitle' | translate"
+                [format]="axisMoney()"
+              />
+            } @else {
+              <p class="text-text-2">{{ 'home.chartEmpty' | translate }}</p>
+            }
           </app-panel>
         } @else {
           <p class="sr-only" role="status">{{ 'home.loading' | translate }}</p>
@@ -122,6 +126,9 @@ export class HomePage {
       value: Number(point.invoiced.amount),
     }));
   });
+
+  /** Sin nada facturado en seis meses el gráfico no dice nada (y su eje sería 0 €, 1 €…): se explica con texto. */
+  protected readonly hasInvoiced = computed(() => this.bars().some((bar) => bar.value > 0));
 
   protected readonly axisMoney = computed(() => {
     const format = new Intl.NumberFormat(this.i18n.current(), {

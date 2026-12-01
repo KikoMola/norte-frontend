@@ -1,6 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 
+import { navigateTo } from './nav';
+
 /** WCAG 2.1 A y AA, como exige la definición de hecho. */
 async function expectNoA11yViolations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -22,10 +24,7 @@ for (const theme of ['light', 'dark'] as const) {
       await expect(page.getByRole('heading', { level: 1, name: /Hola, Ana/ })).toBeVisible();
       await expectNoA11yViolations(page);
 
-      await page
-        .getByRole('navigation', { name: 'Navegación principal' })
-        .getByRole('link', { name: 'Empresas' })
-        .click();
+      await navigateTo(page, 'Empresas');
       await expect(page.getByRole('heading', { level: 1, name: 'Empresas' })).toBeVisible();
       await expect(page.getByRole('cell', { name: 'Acme Ibérica S.L.' })).toBeVisible();
       await expect(page).toHaveTitle('Empresas · Norte');

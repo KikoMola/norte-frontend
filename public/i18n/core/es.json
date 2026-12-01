@@ -30,7 +30,8 @@
       "invoices": "Facturas"
     },
     "collapse": "Contraer menú",
-    "expand": "Expandir menú"
+    "expand": "Expandir menú",
+    "openMenu": "Abrir el menú"
   },
   "topbar": {
     "themeToDark": "Cambiar a modo oscuro",
@@ -67,7 +68,8 @@
     "overdueCount": "{{count}} facturas vencidas",
     "chartTitle": "Facturación de los últimos seis meses",
     "loadError": "No se han podido cargar las cifras. Vuelve a intentarlo en unos minutos.",
-    "loading": "Cargando las cifras…"
+    "loading": "Cargando las cifras…",
+    "chartEmpty": "Todavía no hay facturas emitidas en los últimos seis meses. Cuando emitas la primera, aparecerá aquí."
   },
   "ui": {
     "table": {

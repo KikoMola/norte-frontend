@@ -91,32 +91,34 @@ export interface NavGroup {
         </div>
       }
 
-      <div
-        class="mt-auto flex w-full flex-col gap-px border-t border-border pt-2"
-        [class.items-center]="collapsed()"
-      >
-        <button
-          ngpButton
-          type="button"
-          class="relative flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-r border-0 bg-transparent px-2.5 text-left text-body text-text-2 data-hover:bg-surface-2 data-hover:text-text data-press:bg-surface-3"
-          [class]="collapsed() ? 'min-h-10 w-11 justify-center px-0' : ''"
-          [attr.aria-expanded]="!collapsed()"
-          [appTooltip]="expandLabel()"
-          appTooltipPlacement="right"
-          [appTooltipDisabled]="!collapsed()"
-          (click)="toggle()"
+      @if (collapsible()) {
+        <div
+          class="mt-auto flex w-full flex-col gap-px border-t border-border pt-2"
+          [class.items-center]="collapsed()"
         >
-          <app-icon [name]="collapsed() ? 'lucidePanelLeftOpen' : 'lucidePanelLeftClose'" />
-          <span class="truncate" [class.sr-only]="collapsed()">{{
-            collapsed() ? expandLabel() : collapseLabel()
-          }}</span>
-          <kbd
-            class="ml-auto rounded-sm border border-b-2 border-border bg-surface px-1.5 py-px font-sans text-micro text-text-2"
-            [class.sr-only]="collapsed()"
-            >Ctrl B</kbd
+          <button
+            ngpButton
+            type="button"
+            class="relative flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-r border-0 bg-transparent px-2.5 text-left text-body text-text-2 data-hover:bg-surface-2 data-hover:text-text data-press:bg-surface-3"
+            [class]="collapsed() ? 'min-h-10 w-11 justify-center px-0' : ''"
+            [attr.aria-expanded]="!collapsed()"
+            [appTooltip]="expandLabel()"
+            appTooltipPlacement="right"
+            [appTooltipDisabled]="!collapsed()"
+            (click)="toggle()"
           >
-        </button>
-      </div>
+            <app-icon [name]="collapsed() ? 'lucidePanelLeftOpen' : 'lucidePanelLeftClose'" />
+            <span class="truncate" [class.sr-only]="collapsed()">{{
+              collapsed() ? expandLabel() : collapseLabel()
+            }}</span>
+            <kbd
+              class="ml-auto rounded-sm border border-b-2 border-border bg-surface px-1.5 py-px font-sans text-micro text-text-2"
+              [class.sr-only]="collapsed()"
+              >Ctrl B</kbd
+            >
+          </button>
+        </div>
+      }
     </nav>
   `,
 })
@@ -128,6 +130,8 @@ export class Sidebar {
   readonly homeLabel = input.required<string>();
   readonly collapseLabel = input.required<string>();
   readonly expandLabel = input.required<string>();
+  /** Con `false` (el cajón del móvil) no hay botón de contraer ni atajo Ctrl B. */
+  readonly collapsible = input(true);
 
   toggle(): void {
     this.collapsed.update((collapsed) => !collapsed);
@@ -135,6 +139,7 @@ export class Sidebar {
 
   protected onKeydown(event: KeyboardEvent): void {
     if (
+      this.collapsible() &&
       (event.ctrlKey || event.metaKey) &&
       !event.altKey &&
       !event.shiftKey &&
