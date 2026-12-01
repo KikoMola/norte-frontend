@@ -13,6 +13,8 @@ RUN npm run build
 
 FROM ${NGINX_IMAGE}
 # La imagen base va por detrás de los parches de Alpine: se aplican al construir (repositorios oficiales).
+# APK_REFRESH cambia en cada build de CI para que la caché de Docker no reutilice un apk upgrade antiguo.
+ARG APK_REFRESH=local
 USER root
 RUN apk upgrade --no-cache
 USER 101
