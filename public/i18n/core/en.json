@@ -80,7 +80,19 @@
     "today": "Your tasks for today",
     "todayEmpty": "Nothing pending for today.",
     "todayAll": "See all activities",
-    "todayMark": "Mark “{{subject}}” as done"
+    "todayMark": "Mark “{{subject}}” as done",
+    "crm": {
+      "figuresLabel": "Pipeline figures",
+      "open": "Open pipeline",
+      "openCount": "{{count}} open opportunities",
+      "weighted": "Weighted by probability",
+      "won": "Won this month",
+      "wonCount": "{{count}} opportunities won",
+      "chartTitle": "Open amount by stage",
+      "goToFunnel": "See the pipeline",
+      "empty": "There are no open opportunities. Once you log the first one, you will see how the pipeline is split here.",
+      "loadError": "The pipeline figures could not be loaded."
+    }
   },
   "ui": {
     "table": {

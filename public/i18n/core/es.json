@@ -80,7 +80,19 @@
     "today": "Tus tareas de hoy",
     "todayEmpty": "No tienes nada pendiente para hoy.",
     "todayAll": "Ver todas las actividades",
-    "todayMark": "Marcar «{{subject}}» como hecha"
+    "todayMark": "Marcar «{{subject}}» como hecha",
+    "crm": {
+      "figuresLabel": "Cifras del embudo",
+      "open": "Embudo abierto",
+      "openCount": "{{count}} oportunidades abiertas",
+      "weighted": "Ponderado por probabilidad",
+      "won": "Ganado este mes",
+      "wonCount": "{{count}} oportunidades ganadas",
+      "chartTitle": "Importe abierto por etapa",
+      "goToFunnel": "Ver el embudo",
+      "empty": "No hay oportunidades abiertas. Cuando registres la primera, verás aquí cómo se reparte el embudo.",
+      "loadError": "No se han podido cargar las cifras del embudo."
+    }
   },
   "ui": {
     "table": {

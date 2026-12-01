@@ -15,10 +15,11 @@ import { type Figure, Figures } from '../../ui/figures/figures';
 import { Icon } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
 import { Panel } from '../../ui/panel/panel';
+import { CrmSummary } from './crm-summary';
 import { TodayTasks } from './today-tasks';
 
 /**
- * Inicio (paso 1.21). Con facturación: lo facturado este mes, lo pendiente de cobro y lo vencido, y la facturación de
+ * Inicio (pasos 1.21, 2.7 y 2.9). Con el CRM: el embudo y «Tus tareas de hoy». Con facturación: lo facturado este mes, lo pendiente de cobro y lo vencido, y la facturación de
  * los últimos seis meses. Sin ella, la bienvenida con el acceso a empresas.
  */
 @Component({
@@ -27,6 +28,7 @@ import { TodayTasks } from './today-tasks';
     Alert,
     Button,
     Chart,
+    CrmSummary,
     Figures,
     Icon,
     PageHeader,
@@ -46,8 +48,15 @@ import { TodayTasks } from './today-tasks';
       }
     </app-page-header>
 
-    @if (crm() && session.can('activity:read')) {
-      <app-today-tasks />
+    @if (crm()) {
+      <div class="flex flex-col gap-6">
+        @if (session.can('opportunity:read')) {
+          <app-crm-summary />
+        }
+        @if (session.can('activity:read')) {
+          <app-today-tasks />
+        }
+      </div>
     }
 
     @if (invoicing()) {
