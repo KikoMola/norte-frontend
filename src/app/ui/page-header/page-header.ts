@@ -17,6 +17,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         <p class="mb-1 text-small text-text-2">{{ breadcrumb() }}</p>
       }
       <h1 class="text-h1">{{ heading() }}</h1>
+      @if (description()) {
+        <p class="mt-1 text-text-2 tabular-nums">{{ description() }}</p>
+      }
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <ng-content />
@@ -27,4 +30,6 @@ export class PageHeader {
   readonly heading = input.required<string>();
   /** Sección a la que pertenece la página (texto plano en el hito 0; app-breadcrumbs llega en el hito 1). */
   readonly breadcrumb = input<string>();
+  /** Línea bajo el título con el resumen de la página (paso 2.6: «24 abiertas por 156.900 €…»). */
+  readonly description = input<string>();
 }

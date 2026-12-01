@@ -11,12 +11,14 @@ import companiesEn from '../../public/i18n/companies/en.json';
 import companiesEs from '../../public/i18n/companies/es.json';
 import coreEn from '../../public/i18n/core/en.json';
 import coreEs from '../../public/i18n/core/es.json';
+import opportunitiesEn from '../../public/i18n/opportunities/en.json';
+import opportunitiesEs from '../../public/i18n/opportunities/es.json';
 import settingsEn from '../../public/i18n/settings/en.json';
 import settingsEs from '../../public/i18n/settings/es.json';
 
 const translations: Record<string, TranslationObject> = {
-  es: { ...coreEs, ...companiesEs, ...settingsEs },
-  en: { ...coreEn, ...companiesEn, ...settingsEn },
+  es: { ...coreEs, ...companiesEs, ...settingsEs, ...opportunitiesEs },
+  en: { ...coreEn, ...companiesEn, ...settingsEn, ...opportunitiesEn },
 };
 
 class StaticLoader implements TranslateLoader {

@@ -5,7 +5,8 @@
       "label": "Settings sections",
       "company": "Company",
       "taxes": "Taxes",
-      "paymentMethods": "Payment methods"
+      "paymentMethods": "Payment methods",
+      "stages": "Pipeline stages"
     },
     "company": {
       "loadError": "The company settings could not be loaded.",
@@ -160,6 +161,23 @@
       "cancel": "Cancel",
       "saved": "Payment method “{{name}}” saved.",
       "stale": "Someone else changed this payment method while you were editing it. Reload to see the current version."
+    },
+    "stages": {
+      "title": "Pipeline stages",
+      "description": "The steps opportunities go through until they are won or lost. Each stage gives its probability to the opportunities that enter it.",
+      "name": "Name",
+      "probability": "Probability (%)",
+      "open": "{{count}} open",
+      "add": "Add stage",
+      "remove": "Remove {{name}}",
+      "up": "Move {{name}} up",
+      "down": "Move {{name}} down",
+      "save": "Save stages",
+      "saved": "Stages saved.",
+      "inUse": "A stage with open opportunities cannot be removed: move them first.",
+      "stale": "Someone else changed the stages. The current ones were loaded.",
+      "readOnly": "Only an administrator can change the stages.",
+      "caption": "Pipeline stages, in order"
     }
   }
 }

@@ -46,7 +46,8 @@
         "label": "Secciones de la empresa",
         "summary": "Resumen",
         "contacts": "Contactos",
-        "history": "Historial"
+        "history": "Historial",
+        "opportunities": "Oportunidades"
       },
       "fiscal": {
         "title": "Datos fiscales y comerciales",

@@ -12,7 +12,10 @@
     "products": "Products",
     "newProduct": "New product",
     "invoices": "Invoices",
-    "newInvoice": "New invoice"
+    "newInvoice": "New invoice",
+    "opportunities": "Opportunities",
+    "newOpportunity": "New opportunity",
+    "opportunityStages": "Pipeline stages"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -27,7 +30,8 @@
       },
       "settings": "Settings",
       "products": "Products",
-      "invoices": "Invoices"
+      "invoices": "Invoices",
+      "opportunities": "Opportunities"
     },
     "collapse": "Collapse menu",
     "expand": "Expand menu",

@@ -46,7 +46,8 @@
         "label": "Company sections",
         "summary": "Summary",
         "contacts": "Contacts",
-        "history": "History"
+        "history": "History",
+        "opportunities": "Opportunities"
       },
       "fiscal": {
         "title": "Tax and commercial details",

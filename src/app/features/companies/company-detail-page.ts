@@ -6,6 +6,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { filter, map } from 'rxjs';
 
 import { Can } from '../../core/auth/can';
+import { Session } from '../../core/auth/session';
 import { I18n } from '../../core/i18n/i18n';
 import { Badge } from '../../ui/badge/badge';
 import { Breadcrumbs } from '../../ui/breadcrumbs/breadcrumbs';
@@ -128,6 +129,7 @@ const NOT_INITIALS = new Set([
 })
 export class CompanyDetailPage {
   protected readonly store = inject(CompanyStore);
+  protected readonly session = inject(Session);
   private readonly i18n = inject(I18n);
 
   /** Parámetro de la ruta (withComponentInputBinding). */
@@ -162,6 +164,14 @@ export class CompanyDetailPage {
         label: this.translate.instant('companies.detail.tabs.contacts'),
         count: this.store.contacts.value()?.length,
       },
+      ...(this.session.can('opportunity:read') && this.session.modules().has('crm')
+        ? [
+            {
+              value: 'oportunidades',
+              label: this.translate.instant('companies.detail.tabs.opportunities') as string,
+            },
+          ]
+        : []),
       { value: 'historial', label: this.translate.instant('companies.detail.tabs.history') },
     ];
   });
