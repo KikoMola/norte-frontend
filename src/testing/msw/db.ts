@@ -3,6 +3,7 @@ import type {
   Company,
   CompanySettings,
   Contact,
+  Invoice,
   Me,
   PaymentMethod,
   Product,
@@ -36,6 +37,11 @@ export interface MockDb {
   /** Catálogo (paso 1.11) con la versión de cada producto para If-Match. */
   products: Product[];
   productVersions: Record<string, number>;
+  /** Facturas (pasos 1.13 a 1.21), su versión, el contador de cada serie y año y los correos enviados. */
+  invoices: Invoice[];
+  invoiceVersions: Record<string, number>;
+  invoiceCounters: Record<string, number>;
+  sentMails: { to: string; number: string }[];
 }
 
 /** Identificadores fijos: los tests y el E2E navegan a /empresas/<id>. */
@@ -132,6 +138,10 @@ export const db: MockDb = {
   paymentMethodVersions: {},
   products: seedProducts(),
   productVersions: {},
+  invoices: [],
+  invoiceVersions: {},
+  invoiceCounters: {},
+  sentMails: [],
 };
 
 /** Vuelve al estado inicial (entre tests). */
@@ -151,6 +161,10 @@ export function resetDb(overrides: Partial<MockDb> = {}): void {
   db.paymentMethodVersions = {};
   db.products = seedProducts();
   db.productVersions = {};
+  db.invoices = [];
+  db.invoiceVersions = {};
+  db.invoiceCounters = {};
+  db.sentMails = [];
   Object.assign(db, overrides);
 }
 

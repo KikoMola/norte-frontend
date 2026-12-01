@@ -49,6 +49,13 @@ const NAV: ShellNavGroup[] = [
     title: 'shell.nav.groups.sales',
     items: [
       {
+        label: 'shell.nav.invoices',
+        icon: 'lucideReceipt',
+        route: '/facturas',
+        permission: 'invoice:read',
+        module: 'invoicing',
+      },
+      {
         label: 'shell.nav.products',
         icon: 'lucidePackage',
         route: '/productos',
