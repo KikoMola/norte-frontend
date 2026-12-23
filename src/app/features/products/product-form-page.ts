@@ -19,6 +19,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable, catchError, map, of } from 'rxjs';
 
 import {
+  PriceListsService,
   type Product,
   type ProductInput,
   type ProductKind,
@@ -123,6 +124,15 @@ const AMOUNT = /^\d{1,15}([.,]\d{1,4})?$/;
           >
             <input appInput formControlName="name" maxlength="200" />
           </app-field>
+          @if (families().length) {
+            <app-field
+              [label]="'products.form.family' | translate"
+              [hint]="'products.form.familyHelp' | translate"
+              [error]="errorFor('familyId')"
+            >
+              <app-select formControlName="familyId" [options]="familyOptions()" />
+            </app-field>
+          }
           <app-field
             class="col-span-2 max-[700px]:col-span-1"
             [label]="'products.form.description' | translate"
@@ -206,6 +216,7 @@ export class ProductFormPage {
     kind: this.fb.control<ProductKind>('product', Validators.required),
     reference: ['', [Validators.required, Validators.maxLength(30)]],
     name: ['', [Validators.required, Validators.maxLength(200)]],
+    familyId: [''],
     description: ['', Validators.maxLength(1000)],
     unitPrice: ['', [Validators.required, Validators.pattern(AMOUNT)]],
     unit: this.fb.control<ProductUnit>('unit', Validators.required),
@@ -233,6 +244,23 @@ export class ProductFormPage {
       ),
     { initialValue: [] },
   );
+
+  protected readonly families = toSignal(
+    inject(PriceListsService)
+      .listProductFamilies()
+      .pipe(
+        map((list) => list.items),
+        catchError(() => of([])),
+      ),
+    { initialValue: [] },
+  );
+  protected readonly familyOptions = computed<SelectOption<string>[]>(() => {
+    this.language();
+    return [
+      { value: '', label: this.translate.instant('products.form.noFamily') as string },
+      ...this.families().map(({ id, name }) => ({ value: id, label: name })),
+    ];
+  });
 
   protected readonly kindOptions = computed<SelectOption<ProductKind>[]>(() => {
     this.language();
@@ -361,6 +389,7 @@ export class ProductFormPage {
       kind: product.kind,
       reference: product.reference,
       name: product.name,
+      familyId: product.familyId ?? '',
       description: product.description ?? '',
       unitPrice: this.i18n.current() === 'es' ? amount.replace('.', ',') : amount,
       unit: product.unit,
@@ -375,6 +404,7 @@ export class ProductFormPage {
       kind: value.kind,
       reference: value.reference.trim(),
       name: value.name.trim(),
+      familyId: value.familyId || null,
       description: value.description.trim() || null,
       unit: value.unit,
       unitPrice: { amount: value.unitPrice.trim().replace(',', '.'), currency: 'EUR' },

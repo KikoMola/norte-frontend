@@ -25,7 +25,11 @@ import { Icon } from '../icon/icon';
   template: `
     <!-- ngpLabel pone el atributo for con el id del control registrado en el campo. -->
     <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -->
-    <label ngpLabel class="text-small font-medium text-text data-disabled:text-text-3">
+    <label
+      ngpLabel
+      class="text-small font-medium text-text data-disabled:text-text-3"
+      [class.sr-only]="labelHidden()"
+    >
       {{ label() }}
       @if (required()) {
         <span class="ml-0.5 text-err" aria-hidden="true">*</span>
@@ -46,6 +50,8 @@ import { Icon } from '../icon/icon';
 export class Field {
   readonly label = input.required<string>();
   readonly hint = input<string>();
+  /** La etiqueta solo para lectores de pantalla: en filas donde el contexto ya dice qué es cada campo. */
+  readonly labelHidden = input(false, { transform: booleanAttribute });
   /** Mensaje de error ya traducido; se muestra cuando el control es inválido y está tocado. */
   readonly error = input<string | null>();
   readonly required = input(false, { transform: booleanAttribute });

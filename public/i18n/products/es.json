@@ -65,7 +65,64 @@
       "reload": "Recargar",
       "sections": {
         "item": "Producto o servicio"
-      }
+      },
+      "family": "Familia",
+      "familyHelp": "Para agrupar y para aplicar tarifas.",
+      "noFamily": "Sin familia"
+    },
+    "sections": {
+      "label": "Secciones del catálogo",
+      "products": "Productos",
+      "priceLists": "Tarifas",
+      "families": "Familias"
+    },
+    "families": {
+      "title": "Familias",
+      "description": "Agrupan productos para encontrarlos y para darles precio de una vez en las tarifas.",
+      "name": "Nombre de la familia {{n}}",
+      "one": "1 producto",
+      "count": "{{count}} productos",
+      "remove": "Quitar «{{name}}»",
+      "empty": "Todavía no hay familias.",
+      "add": "Añadir familia",
+      "save": "Guardar familias",
+      "saved": "Familias guardadas"
+    },
+    "priceLists": {
+      "title": "Tarifas",
+      "new": "Nueva tarifa",
+      "emptyTitle": "Todavía no hay tarifas",
+      "emptyBody": "Con una tarifa, un grupo de clientes tiene sus precios o descuentos en presupuestos, pedidos y facturas.",
+      "data": "Tarifa",
+      "name": "Nombre",
+      "discount": "Descuento general",
+      "discountPercent": "Descuento general %",
+      "rules": "Excepciones",
+      "rulesHelp": "Precio fijo o descuento para un producto o una familia. Gana la más concreta y sustituye al descuento general.",
+      "rule": "Excepción {{n}}",
+      "target": "Producto o familia",
+      "targetPlaceholder": "Buscar producto o familia",
+      "targetEmpty": "Ningún producto ni familia",
+      "targetToggle": "Ver productos y familias",
+      "family": "Familia",
+      "mode": "Se aplica",
+      "modes": {
+        "price": "Precio fijo",
+        "discount": "Descuento %"
+      },
+      "addRule": "Añadir excepción",
+      "removeRule": "Quitar la excepción {{n}}",
+      "customers": "Clientes",
+      "customersHelp": "Cada cliente tiene una sola tarifa: si ya tenía otra, pasa a esta.",
+      "addCustomer": "Añadir cliente",
+      "removeCustomer": "Quitar a {{name}}",
+      "noCustomers": "Todavía no la tiene ningún cliente.",
+      "save": "Guardar tarifa",
+      "saved": "Tarifa «{{name}}» guardada",
+      "delete": "Borrar tarifa",
+      "deleteTitle": "¿Borrar la tarifa «{{name}}»?",
+      "deleteBody": "Sus clientes vuelven a los precios del catálogo. Los documentos ya hechos no cambian.",
+      "deleted": "Tarifa «{{name}}» borrada"
     }
   }
 }

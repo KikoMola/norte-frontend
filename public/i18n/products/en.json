@@ -65,7 +65,64 @@
       "reload": "Reload",
       "sections": {
         "item": "Product or service"
-      }
+      },
+      "family": "Family",
+      "familyHelp": "To group products and apply price lists.",
+      "noFamily": "No family"
+    },
+    "sections": {
+      "label": "Catalogue sections",
+      "products": "Products",
+      "priceLists": "Price lists",
+      "families": "Families"
+    },
+    "families": {
+      "title": "Families",
+      "description": "They group products so you can find them and price them all at once in price lists.",
+      "name": "Name of family {{n}}",
+      "one": "1 product",
+      "count": "{{count}} products",
+      "remove": "Remove “{{name}}”",
+      "empty": "No families yet.",
+      "add": "Add family",
+      "save": "Save families",
+      "saved": "Families saved"
+    },
+    "priceLists": {
+      "title": "Price lists",
+      "new": "New price list",
+      "emptyTitle": "No price lists yet",
+      "emptyBody": "With a price list, a group of customers gets its own prices or discounts on quotes, orders and invoices.",
+      "data": "Price list",
+      "name": "Name",
+      "discount": "General discount",
+      "discountPercent": "General discount %",
+      "rules": "Exceptions",
+      "rulesHelp": "Fixed price or discount for a product or family. The most specific one wins and replaces the general discount.",
+      "rule": "Exception {{n}}",
+      "target": "Product or family",
+      "targetPlaceholder": "Search product or family",
+      "targetEmpty": "No product or family",
+      "targetToggle": "Show products and families",
+      "family": "Family",
+      "mode": "Applies",
+      "modes": {
+        "price": "Fixed price",
+        "discount": "Discount %"
+      },
+      "addRule": "Add exception",
+      "removeRule": "Remove exception {{n}}",
+      "customers": "Customers",
+      "customersHelp": "Each customer has a single price list: if they had another one, they move to this one.",
+      "addCustomer": "Add customer",
+      "removeCustomer": "Remove {{name}}",
+      "noCustomers": "No customer has it yet.",
+      "save": "Save price list",
+      "saved": "Price list “{{name}}” saved",
+      "delete": "Delete price list",
+      "deleteTitle": "Delete price list “{{name}}”?",
+      "deleteBody": "Its customers go back to catalogue prices. Existing documents do not change.",
+      "deleted": "Price list “{{name}}” deleted"
     }
   }
 }
