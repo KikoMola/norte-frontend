@@ -50,10 +50,26 @@ import {
   lucideList,
   lucideRotateCcw,
   lucideTrophy,
+  lucideClipboardList,
+  lucideTruck,
+  lucideShoppingCart,
+  lucidePackageCheck,
+  lucideFileInput,
+  lucideBoxes,
+  lucideLandmark,
+  lucideBookOpen,
 } from '@ng-icons/lucide';
 
 /** Iconos registrados (set Lucide). Solo los que se usan, para no inflar el bundle. */
 const ICONS = {
+  lucideClipboardList,
+  lucideTruck,
+  lucideShoppingCart,
+  lucidePackageCheck,
+  lucideFileInput,
+  lucideBoxes,
+  lucideLandmark,
+  lucideBookOpen,
   lucideMail,
   lucidePhone,
   lucideSquareCheck,
