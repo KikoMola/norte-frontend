@@ -16,7 +16,8 @@ import { History, HistoryEvent, HistoryStatus } from './history/history';
 import { Input } from './input/input';
 import { Search } from './search/search';
 import { Sidebar } from './sidebar/sidebar';
-import { Toaster, Toasts } from './toast/toast';
+import { Toasts } from './toast/toast';
+import { Toaster } from './toast/toaster';
 
 async function render<T>(component: new () => T) {
   TestBed.configureTestingModule({
