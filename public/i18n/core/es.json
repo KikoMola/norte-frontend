@@ -666,6 +666,26 @@
         "date": "Fecha de recepción",
         "submit": "Registrar recepción"
       }
+    },
+    "settlement": {
+      "outstanding": "Pendiente",
+      "dueOn": "Vence el {{date}}",
+      "receivable": {
+        "heading": "Estado del cobro",
+        "settledOf": "{{paid}} cobrados de {{total}}",
+        "payments": "Cobros",
+        "actions": "Acciones del cobro de {{amount}}",
+        "remove": "Deshacer el cobro",
+        "none": "Todavía no hay cobros."
+      },
+      "payable": {
+        "heading": "Estado del pago",
+        "settledOf": "{{paid}} pagados de {{total}}",
+        "payments": "Pagos",
+        "actions": "Acciones del pago de {{amount}}",
+        "remove": "Deshacer el pago",
+        "none": "Todavía no hay pagos."
+      }
     }
   }
 }

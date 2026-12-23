@@ -666,6 +666,26 @@
         "date": "Receipt date",
         "submit": "Record receipt"
       }
+    },
+    "settlement": {
+      "outstanding": "Outstanding",
+      "dueOn": "Due on {{date}}",
+      "receivable": {
+        "heading": "Payment status",
+        "settledOf": "{{paid}} collected of {{total}}",
+        "payments": "Payments",
+        "actions": "Actions for the {{amount}} payment",
+        "remove": "Undo the payment",
+        "none": "No payments yet."
+      },
+      "payable": {
+        "heading": "Payment status",
+        "settledOf": "{{paid}} paid of {{total}}",
+        "payments": "Payments",
+        "actions": "Actions for the {{amount}} payment",
+        "remove": "Undo the payment",
+        "none": "No payments yet."
+      }
     }
   }
 }

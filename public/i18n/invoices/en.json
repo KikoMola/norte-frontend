@@ -82,12 +82,7 @@
       "issueDate": "Issue date",
       "paymentMethod": "Payment method",
       "dueDates": "Due dates",
-      "payments": "Payments",
       "paid": "Paid",
-      "outstanding": "Outstanding",
-      "noPayments": "No payments yet.",
-      "paymentActions": "Actions for the {{amount}} payment",
-      "removePayment": "Undo the payment",
       "paymentRemoved": "Payment undone",
       "events": "Log",
       "hash": "Hash:",
@@ -95,10 +90,7 @@
       "notFound": "The invoice does not exist or has been deleted.",
       "loadError": "Try again in a few minutes.",
       "back": "Back to invoices",
-      "loading": "Loading the invoice…",
-      "dueOn": "Due on {{date}}",
-      "collection": "Payment status",
-      "collectedOf": "{{paid}} collected of {{total}}"
+      "loading": "Loading the invoice…"
     },
     "events": {
       "created": "Draft created",

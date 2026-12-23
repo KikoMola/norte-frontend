@@ -8,7 +8,8 @@ import { I18n } from './i18n';
 export interface Formatter {
   language: () => string;
   money(value: Money): string;
-  date(value: string): string;
+  /** Vacía si no hay fecha. */
+  date(value: string | null | undefined): string;
   dateTime(value: string): string;
   percent(value: string): string;
   /** Cantidad del contrato («10.5000») sin ceros de relleno: «10,5». */
@@ -20,7 +21,7 @@ export function injectFormatter(): Formatter {
   return {
     language: () => i18n.current(),
     money: (value) => formatMoney(value, i18n.current()),
-    date: (value) => formatDate(value, i18n.current()),
+    date: (value) => (value ? formatDate(value, i18n.current()) : ''),
     dateTime: (value) =>
       new Intl.DateTimeFormat(i18n.current(), { dateStyle: 'medium', timeStyle: 'short' }).format(
         new Date(value),
