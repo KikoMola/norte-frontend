@@ -18,3 +18,11 @@ export async function navigateTo(page: Page, label: string): Promise<void> {
     .click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }
+
+/** Abre el cajón en el móvil, donde vive la cuenta (idioma, tema y salir); en escritorio ya está a la vista. */
+export async function showAccount(page: Page): Promise<void> {
+  if ((page.viewportSize()?.width ?? 1280) <= 900) {
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await page.getByRole('button', { name: 'Abrir el menú' }).click();
+  }
+}
