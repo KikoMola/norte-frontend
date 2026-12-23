@@ -34,8 +34,11 @@ import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
 import { countryName } from '../../core/i18n/format';
 import { normalizeTaxId } from '../../core/validation/tax-id';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
+import { Checkbox } from '../../ui/checkbox/checkbox';
 import { Field } from '../../ui/field/field';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
 import { PageHeader } from '../../ui/page-header/page-header';
@@ -96,8 +99,11 @@ type Duplicate = CompanyDuplicateList['items'][number];
 @Component({
   selector: 'app-company-form-page',
   imports: [
+    Alert,
     Button,
+    Checkbox,
     Field,
+    FormActions,
     Icon,
     Input,
     PageHeader,
@@ -116,11 +122,12 @@ type Duplicate = CompanyDuplicateList['items'][number];
           ? ('companies.form.editTitle' | translate: { name: loaded()?.name })
           : ('companies.form.newTitle' | translate)
       "
-      [breadcrumb]="'companies.new.breadcrumb' | translate"
+      [back]="editing() ? loaded()?.name : ('companies.new.breadcrumb' | translate)"
+      [backLink]="cancelLink()"
     />
 
     @if (editing() && loadFailed()) {
-      <div class="flex flex-col items-start gap-3 rounded-lg border border-border p-5" role="alert">
+      <div class="flex flex-col items-start gap-4" role="alert">
         <p>{{ 'companies.detail.loadError' | translate }}</p>
         <a appButton variant="ghost" size="sm" routerLink="/empresas">
           <app-icon name="lucideChevronLeft" />{{ 'companies.detail.back' | translate }}
@@ -128,26 +135,25 @@ type Duplicate = CompanyDuplicateList['items'][number];
       </div>
     } @else {
       <form
-        class="flex max-w-[880px] flex-col gap-6"
+        class="flex max-w-[920px] flex-col gap-10"
         [formGroup]="form"
         (ngSubmit)="submit()"
         novalidate
       >
         @if (stale()) {
-          <div
-            class="flex flex-wrap items-center justify-between gap-3 rounded-r border border-warn bg-warn-bg px-4 py-3"
-            role="alert"
-          >
-            <span>{{ 'companies.form.stale' | translate }}</span>
-            <button appButton size="sm" type="button" (click)="load()">
+          <app-alert tone="warn"
+            >{{ 'companies.form.stale' | translate
+            }}<button alertActions appButton size="sm" type="button" (click)="load()">
               <app-icon name="lucideRefreshCw" />{{ 'companies.form.reload' | translate }}
-            </button>
-          </div>
+            </button></app-alert
+          >
         }
 
         @if (duplicates().length > 0) {
-          <div class="rounded-r border border-warn bg-warn-bg px-4 py-3" role="status">
-            <p class="font-medium">{{ 'companies.form.duplicates.title' | translate }}</p>
+          <div class="rounded-r bg-warn-bg px-4 py-3" role="status">
+            <p class="font-semibold text-warn">
+              {{ 'companies.form.duplicates.title' | translate }}
+            </p>
             <ul class="mt-1 flex flex-col gap-0.5">
               @for (duplicate of duplicates(); track duplicate.company.id) {
                 <li>
@@ -164,7 +170,7 @@ type Duplicate = CompanyDuplicateList['items'][number];
           </div>
         }
 
-        <app-panel [heading]="'companies.form.fiscal' | translate">
+        <app-panel split [heading]="'companies.form.fiscal' | translate">
           <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
             <app-field
               class="col-span-2 max-[900px]:col-span-1"
@@ -203,22 +209,12 @@ type Duplicate = CompanyDuplicateList['items'][number];
                 {{ 'companies.form.kind' | translate }}
               </legend>
               <div class="flex flex-wrap gap-5">
-                <label class="flex min-h-11 cursor-pointer items-center gap-2">
-                  <input
-                    type="checkbox"
-                    class="size-4 accent-accent"
-                    formControlName="isCustomer"
-                  />
-                  {{ 'companies.form.isCustomer' | translate }}
-                </label>
-                <label class="flex min-h-11 cursor-pointer items-center gap-2">
-                  <input
-                    type="checkbox"
-                    class="size-4 accent-accent"
-                    formControlName="isSupplier"
-                  />
-                  {{ 'companies.form.isSupplier' | translate }}
-                </label>
+                <app-checkbox formControlName="isCustomer">{{
+                  'companies.form.isCustomer' | translate
+                }}</app-checkbox>
+                <app-checkbox formControlName="isSupplier">{{
+                  'companies.form.isSupplier' | translate
+                }}</app-checkbox>
               </div>
               <p
                 class="text-small"
@@ -232,7 +228,7 @@ type Duplicate = CompanyDuplicateList['items'][number];
           </div>
         </app-panel>
 
-        <app-panel [heading]="'companies.form.address' | translate">
+        <app-panel split [heading]="'companies.form.address' | translate">
           <div
             class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1"
             formGroupName="address"
@@ -305,7 +301,7 @@ type Duplicate = CompanyDuplicateList['items'][number];
           </div>
         </app-panel>
 
-        <app-panel [heading]="'companies.form.contact' | translate">
+        <app-panel split [heading]="'companies.form.contact' | translate">
           <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
             <app-field
               class="col-span-2 max-[900px]:col-span-1"
@@ -361,13 +357,7 @@ type Duplicate = CompanyDuplicateList['items'][number];
           </div>
         </app-panel>
 
-        <div class="flex flex-wrap justify-end gap-2">
-          <a
-            appButton
-            variant="ghost"
-            [routerLink]="editing() ? ['/empresas', companyId()] : ['/empresas']"
-            >{{ 'companies.new.cancel' | translate }}</a
-          >
+        <app-form-actions split>
           <button appButton variant="primary" type="submit" [loading]="saving()">
             @if (!saving() && !editing()) {
               <app-icon name="lucidePlus" />
@@ -381,7 +371,10 @@ type Duplicate = CompanyDuplicateList['items'][number];
               ) | translate
             }}
           </button>
-        </div>
+          <a appButton variant="ghost" [routerLink]="cancelLink()">{{
+            'companies.new.cancel' | translate
+          }}</a>
+        </app-form-actions>
       </form>
     }
   `,
@@ -399,6 +392,9 @@ export class CompanyFormPage {
   /** Parámetro de la ruta al editar; sin él, es un alta. */
   readonly companyId = input<string>();
   protected readonly editing = computed(() => !!this.companyId());
+  protected readonly cancelLink = computed(() =>
+    this.editing() ? ['/empresas', this.companyId()] : ['/empresas'],
+  );
 
   private readonly fb = inject(NonNullableFormBuilder);
   protected readonly form = this.fb.group({

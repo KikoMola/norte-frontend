@@ -147,6 +147,9 @@
         "purchasing": "Purchasing",
         "technical": "Technical",
         "other": "Other"
+      },
+      "sections": {
+        "data": "Contact details"
       }
     },
     "fields": {

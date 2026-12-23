@@ -26,13 +26,12 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (store.company.value(); as company) {
-      <app-panel class="max-w-[880px]" [heading]="'opportunities.list.title' | translate">
+      <app-panel [heading]="'opportunities.list.title' | translate">
         <a
           *appCan="'opportunity:edit'"
           panelActions
           appButton
           size="sm"
-          variant="ghost"
           routerLink="/oportunidades/nueva"
           [queryParams]="{ empresa: company.id }"
         >
@@ -52,9 +51,7 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
             @for (deal of items(); track deal.id) {
               <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
                 <span class="flex min-w-0 flex-col">
-                  <a class="font-medium text-text" [routerLink]="['/oportunidades', deal.id]">{{
-                    deal.title
-                  }}</a>
+                  <a class="entity" [routerLink]="['/oportunidades', deal.id]">{{ deal.title }}</a>
                   <span class="text-small text-text-2">
                     {{ 'opportunities.board.close' | translate: { date: date(deal) } }} ·
                     {{ deal.ownerName }}
@@ -68,7 +65,7 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
                       'opportunities.status.' + deal.status | translate
                     }}</app-badge>
                   }
-                  <span class="font-medium tabular-nums">{{ amount(deal) }}</span>
+                  <span class="num font-semibold">{{ amount(deal) }}</span>
                 </span>
               </li>
             }

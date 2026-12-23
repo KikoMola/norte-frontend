@@ -20,8 +20,10 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CompaniesService, type ContactInput, type ContactRole } from '../../api';
 import { applyServerErrors, controlErrorMessage } from '../../core/forms/server-errors';
 import { handles, toProblem } from '../../core/http/http-context';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
 import { Field } from '../../ui/field/field';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
 import { PageHeader } from '../../ui/page-header/page-header';
@@ -35,8 +37,10 @@ const ROLES: ContactRole[] = ['billing', 'decision_maker', 'purchasing', 'techni
 @Component({
   selector: 'app-contact-form-page',
   imports: [
+    Alert,
     Button,
     Field,
+    FormActions,
     Icon,
     Input,
     PageHeader,
@@ -53,22 +57,25 @@ const ROLES: ContactRole[] = ['billing', 'decision_maker', 'purchasing', 'techni
       [heading]="
         (editing() ? 'companies.contacts.editTitle' : 'companies.contacts.newTitle') | translate
       "
-      [breadcrumb]="companyName() ?? ('companies.new.breadcrumb' | translate)"
+      [back]="companyName() ?? ('companies.new.breadcrumb' | translate)"
+      [backLink]="backLink()"
     />
 
-    <form class="max-w-[720px]" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <form
+      class="flex max-w-[920px] flex-col gap-8"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      novalidate
+    >
       @if (stale()) {
-        <div
-          class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-r border border-warn bg-warn-bg px-4 py-3"
-          role="alert"
-        >
-          <span>{{ 'companies.contacts.stale' | translate }}</span>
-          <button appButton size="sm" type="button" (click)="load()">
+        <app-alert tone="warn"
+          >{{ 'companies.contacts.stale' | translate
+          }}<button alertActions appButton size="sm" type="button" (click)="load()">
             <app-icon name="lucideRefreshCw" />{{ 'companies.form.reload' | translate }}
-          </button>
-        </div>
+          </button></app-alert
+        >
       }
-      <app-panel>
+      <app-panel split [heading]="'companies.contacts.sections.data' | translate">
         <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
           <app-field
             [label]="'companies.contacts.firstName' | translate"
@@ -114,16 +121,16 @@ const ROLES: ContactRole[] = ['billing', 'decision_maker', 'purchasing', 'techni
             <input appInput type="tel" formControlName="phone" autocomplete="tel" maxlength="30" />
           </app-field>
         </div>
-
-        <div panelFooter class="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-3">
-          <a appButton variant="ghost" [routerLink]="backLink()">{{
-            'companies.new.cancel' | translate
-          }}</a>
-          <button appButton variant="primary" type="submit" [loading]="saving()">
-            {{ (saving() ? 'companies.contacts.saving' : 'companies.contacts.save') | translate }}
-          </button>
-        </div>
       </app-panel>
+
+      <app-form-actions split>
+        <button appButton variant="primary" type="submit" [loading]="saving()">
+          {{ (saving() ? 'companies.contacts.saving' : 'companies.contacts.save') | translate }}
+        </button>
+        <a appButton variant="ghost" [routerLink]="backLink()">{{
+          'companies.new.cancel' | translate
+        }}</a>
+      </app-form-actions>
     </form>
   `,
 })

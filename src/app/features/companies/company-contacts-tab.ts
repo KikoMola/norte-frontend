@@ -30,7 +30,7 @@ import { CompanyStore } from './company-store';
   imports: [Badge, Button, Can, DataTable, DataTableCell, Icon, Panel, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-panel flush [heading]="'companies.detail.contacts.title' | translate">
+    <app-panel [heading]="'companies.detail.contacts.title' | translate">
       <a
         *appCan="'company:edit'"
         panelActions
@@ -54,7 +54,7 @@ import { CompanyStore } from './company-store';
       >
         <ng-template appCell="name" let-contact>
           <span class="flex flex-col">
-            <span class="font-medium text-text"
+            <span class="font-semibold text-text"
               >{{ contact.firstName }} {{ contact.lastName }}</span
             >
             @if (contact.jobTitle) {
@@ -69,7 +69,7 @@ import { CompanyStore } from './company-store';
         </ng-template>
         <ng-template appCell="role" let-contact>
           @if (contact.role) {
-            <app-badge [tone]="contact.role === 'billing' ? 'info' : 'neutral'" [dot]="false">{{
+            <app-badge [dot]="false">{{
               'companies.contacts.roles.' + contact.role | translate
             }}</app-badge>
           }
@@ -144,14 +144,25 @@ export class CompanyContactsTab {
 
   protected readonly columns = computed<DataTableColumn<Contact>[]>(() => [
     { id: 'name', header: 'companies.contacts.columns.name', value: (c) => c.firstName },
-    { id: 'email', header: 'companies.contacts.columns.email', value: (c) => c.email },
+    {
+      id: 'email',
+      secondary: true,
+      header: 'companies.contacts.columns.email',
+      value: (c) => c.email,
+    },
     {
       id: 'phone',
+      secondary: true,
       header: 'companies.contacts.columns.phone',
       value: (c) => c.phone,
       numeric: false,
     },
-    { id: 'role', header: 'companies.contacts.columns.role', value: (c) => c.role },
+    {
+      id: 'role',
+      secondary: true,
+      header: 'companies.contacts.columns.role',
+      value: (c) => c.role,
+    },
     ...(this.session.can('company:edit')
       ? [{ id: 'actions', header: 'companies.contacts.columns.actions', value: () => '' }]
       : []),

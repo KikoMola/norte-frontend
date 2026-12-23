@@ -147,6 +147,9 @@
         "purchasing": "Compras",
         "technical": "Técnico",
         "other": "Otra"
+      },
+      "sections": {
+        "data": "Datos del contacto"
       }
     },
     "fields": {
