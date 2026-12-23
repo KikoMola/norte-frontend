@@ -25,36 +25,42 @@ const today = () => {
   selector: 'app-today-tasks',
   imports: [Checkbox, Panel, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block' },
   template: `
     <section [attr.aria-label]="'home.today' | translate">
       <app-panel [heading]="'home.today' | translate">
-        <a panelActions class="text-small" routerLink="/actividades">{{
-          'home.todayAll' | translate
-        }}</a>
         @if (tasks.hasValue()) {
           @if (tasks.value().length === 0) {
             <p class="text-text-2">{{ 'home.todayEmpty' | translate }}</p>
           } @else {
             <ul class="flex flex-col divide-y divide-border">
               @for (task of tasks.value(); track task.id) {
-                <li class="flex items-start gap-3 py-2.5">
+                <li class="flex items-start gap-1 py-1.5">
                   <app-checkbox
+                    class="-ml-2 w-9 justify-center"
                     [checked]="done().has(task.id)"
                     [disabled]="!canEdit"
                     [attr.aria-label]="'home.todayMark' | translate: { subject: task.subject }"
                     (checkedChange)="complete(task)"
                   />
-                  <span class="flex min-w-0 flex-col">
+                  <span class="flex min-w-0 flex-col gap-0.5 py-2">
                     <a
-                      class="font-medium text-text"
+                      class="entity"
                       [class.line-through]="done().has(task.id)"
                       [routerLink]="['/actividades', task.id]"
                       >{{ task.subject }}</a
                     >
-                    <span class="text-small text-text-2" [class.text-err]="overdue(task)">
-                      <span class="tabular-nums">{{ when(task) }}</span>
-                      @if (task.companyName) {
-                        · {{ task.companyName }}
+                    @if (task.companyName) {
+                      <span class="truncate text-small text-text-2">{{ task.companyName }}</span>
+                    }
+                    <span
+                      class="num text-small"
+                      [class.text-err]="overdue(task)"
+                      [class.text-text-2]="!overdue(task)"
+                    >
+                      {{ when(task) }}
+                      @if (overdue(task)) {
+                        · {{ 'home.todayOverdue' | translate }}
                       }
                     </span>
                   </span>
@@ -63,6 +69,9 @@ const today = () => {
             </ul>
           }
         }
+        <p panelFooter class="pt-4 text-small">
+          <a class="font-medium" routerLink="/actividades">{{ 'home.todayAll' | translate }}</a>
+        </p>
       </app-panel>
     </section>
   `,

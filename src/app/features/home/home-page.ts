@@ -19,8 +19,9 @@ import { CrmSummary } from './crm-summary';
 import { TodayTasks } from './today-tasks';
 
 /**
- * Inicio (pasos 1.21, 2.7 y 2.9). Con el CRM: el embudo y «Tus tareas de hoy». Con facturación: lo facturado este mes, lo pendiente de cobro y lo vencido, y la facturación de
- * los últimos seis meses. Sin ella, la bienvenida con el acceso a empresas.
+ * Inicio (pasos 1.21, 2.7 y 2.9): a la izquierda, cómo va el negocio (lo facturado y lo que falta por cobrar, con los
+ * últimos seis meses, y el embudo por etapas); a la derecha, lo que toca hacer hoy, que en el móvil va primero. Cada
+ * bloque depende del módulo contratado y del permiso; sin ninguno, la bienvenida con el acceso a empresas.
  */
 @Component({
   selector: 'app-home-page',
@@ -40,7 +41,10 @@ import { TodayTasks } from './today-tasks';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <app-page-header [heading]="'home.welcome' | translate: { name: firstName() }">
+    <app-page-header
+      [heading]="'home.welcome' | translate: { name: firstName() }"
+      [description]="today()"
+    >
       @if (invoicing() && session.can('invoice:edit')) {
         <a appButton variant="primary" routerLink="/facturas/nueva">
           <app-icon name="lucidePlus" />{{ 'home.newInvoice' | translate }}
@@ -48,49 +52,60 @@ import { TodayTasks } from './today-tasks';
       }
     </app-page-header>
 
-    @if (crm()) {
-      <div class="flex flex-col gap-6">
-        @if (session.can('opportunity:read')) {
-          <app-crm-summary />
-        }
-        @if (session.can('activity:read')) {
-          <app-today-tasks />
-        }
-      </div>
-    }
-
-    @if (invoicing()) {
-      <div class="flex flex-col gap-6">
-        @if (summary.error()) {
-          <app-alert tone="err">{{ 'home.loadError' | translate }}</app-alert>
-        } @else if (figures().length) {
-          <section [attr.aria-label]="'home.figuresLabel' | translate">
-            <app-figures [figures]="figures()" />
-          </section>
-          <app-panel [heading]="'home.chartTitle' | translate">
-            @if (hasInvoiced()) {
-              <app-chart
-                [bars]="bars()"
-                [label]="'home.chartTitle' | translate"
-                [format]="axisMoney()"
-              />
-            } @else {
-              <p class="text-text-2">{{ 'home.chartEmpty' | translate }}</p>
-            }
-          </app-panel>
-        } @else {
-          <p class="sr-only" role="status">{{ 'home.loading' | translate }}</p>
+    @if (crm() || invoicing()) {
+      <div
+        class="grid items-start gap-x-14 gap-y-10"
+        [class.min-[1160px]:grid-cols-[minmax(0,1fr)_340px]]="tasks()"
+      >
+        <div class="flex min-w-0 flex-col gap-10">
+          @if (invoicing()) {
+            <app-panel [heading]="'home.billing' | translate">
+              <a panelActions class="text-small font-medium" routerLink="/facturas">{{
+                'home.goToInvoices' | translate
+              }}</a>
+              @if (summary.error()) {
+                <app-alert tone="err">{{ 'home.loadError' | translate }}</app-alert>
+              } @else if (figures().length) {
+                <div class="flex flex-col gap-7 pt-2">
+                  <section [attr.aria-label]="'home.figuresLabel' | translate">
+                    <app-figures [figures]="figures()" />
+                  </section>
+                  @if (hasInvoiced()) {
+                    <div class="flex flex-col gap-3">
+                      <h3 class="text-small font-medium text-text-2">
+                        {{ 'home.chartTitle' | translate }}
+                      </h3>
+                      <app-chart
+                        markLast
+                        [bars]="bars()"
+                        [label]="'home.chartTitle' | translate"
+                        [format]="axisMoney()"
+                      />
+                    </div>
+                  } @else {
+                    <p class="max-w-[60ch] text-text-2">{{ 'home.chartEmpty' | translate }}</p>
+                  }
+                </div>
+              } @else {
+                <p class="sr-only" role="status">{{ 'home.loading' | translate }}</p>
+              }
+            </app-panel>
+          }
+          @if (crm() && session.can('opportunity:read')) {
+            <app-crm-summary />
+          }
+        </div>
+        @if (tasks()) {
+          <app-today-tasks class="min-w-0 max-[1159px]:order-first" />
         }
       </div>
     } @else {
-      <app-panel>
-        <div class="flex flex-col items-start gap-4">
-          <p class="text-text-2">{{ 'home.intro' | translate }}</p>
-          <a appButton variant="primary" routerLink="/empresas">
-            <app-icon name="lucideBuilding2" />{{ 'home.goToCompanies' | translate }}
-          </a>
-        </div>
-      </app-panel>
+      <div class="flex flex-col items-start gap-4">
+        <p class="text-text-2">{{ 'home.intro' | translate }}</p>
+        <a appButton variant="primary" routerLink="/empresas">
+          <app-icon name="lucideBuilding2" />{{ 'home.goToCompanies' | translate }}
+        </a>
+      </div>
     }
   `,
 })
@@ -110,6 +125,18 @@ export class HomePage {
   protected readonly invoicing = computed(
     () => this.session.hasModule('invoicing') && this.session.can('invoice:read'),
   );
+
+  protected readonly tasks = computed(() => this.crm() && this.session.can('activity:read'));
+
+  /** «Miércoles, 23 de diciembre». */
+  protected readonly today = computed(() => {
+    const date = new Intl.DateTimeFormat(this.i18n.current(), {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    }).format(new Date());
+    return date.charAt(0).toUpperCase() + date.slice(1);
+  });
 
   protected readonly summary = rxResource({
     params: () => this.invoicing(),
@@ -162,6 +189,7 @@ export class HomePage {
       style: 'currency',
       currency: 'EUR',
       maximumFractionDigits: 0,
+      useGrouping: true,
     });
     return (value: number) => format.format(value);
   });
