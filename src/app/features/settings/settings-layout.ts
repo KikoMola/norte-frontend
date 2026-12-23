@@ -22,8 +22,8 @@ const SECTIONS: SettingsSection[] = [
 ];
 
 /**
- * Ajustes como en el lienzo: submenú de secciones a la izquierda y la sección elegida a la derecha. En pantallas
- * estrechas el submenú pasa arriba y se desplaza en horizontal.
+ * Ajustes: las secciones en una fila bajo el título, con el mismo aspecto que las pestañas, y debajo la elegida. Son
+ * enlaces, no pestañas: cada sección es una página con su URL.
  */
 @Component({
   selector: 'app-settings-layout',
@@ -31,27 +31,26 @@ const SECTIONS: SettingsSection[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <app-page-header [heading]="'settings.title' | translate" />
-
-    <div class="grid grid-cols-[220px_minmax(0,1fr)] items-start gap-8 max-[900px]:grid-cols-1">
-      <nav
-        class="flex flex-col gap-px max-[900px]:flex-row max-[900px]:overflow-x-auto"
-        [attr.aria-label]="'settings.sections.label' | translate"
-      >
-        @for (section of sections(); track section.route) {
-          <a
-            class="rounded-r px-3 py-2 text-body whitespace-nowrap text-text-2 hover:bg-surface-2 hover:text-text"
-            [routerLink]="section.route"
-            routerLinkActive="bg-accent-soft font-medium !text-accent-text"
-            ariaCurrentWhenActive="page"
-          >
-            {{ section.label | translate }}
-          </a>
-        }
-      </nav>
-      <div class="min-w-0">
-        <router-outlet />
-      </div>
+    <app-page-header [heading]="'settings.title' | translate" [floating]="false" />
+    <nav
+      class="-mx-(--gutter,0px) -mt-6 flex gap-6 overflow-x-auto px-(--gutter,0px)"
+      [attr.aria-label]="'settings.sections.label' | translate"
+    >
+      @for (section of sections(); track section.route) {
+        <a
+          class="relative py-3 font-medium whitespace-nowrap text-text-2 no-underline -outline-offset-2 hover:text-text"
+          [routerLink]="section.route"
+          routerLinkActive="!text-text after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-mark"
+          ariaCurrentWhenActive="page"
+          #link
+          (isActiveChange)="$event && reveal(link)"
+        >
+          {{ section.label | translate }}
+        </a>
+      }
+    </nav>
+    <div class="min-w-0 pt-2 [&>router-outlet]:hidden">
+      <router-outlet />
     </div>
   `,
 })
@@ -60,4 +59,9 @@ export class SettingsLayout {
   protected readonly sections = computed(() =>
     SECTIONS.filter((section) => !section.module || this.session.modules().has(section.module)),
   );
+
+  /** En pantallas estrechas la fila se desplaza: la sección abierta tiene que quedar a la vista. */
+  protected reveal(link: HTMLElement): void {
+    link.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }
 }

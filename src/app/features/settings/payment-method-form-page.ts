@@ -27,9 +27,11 @@ import {
 import { applyServerErrors, controlErrorMessage } from '../../core/forms/server-errors';
 import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
 import { Checkbox } from '../../ui/checkbox/checkbox';
 import { Field } from '../../ui/field/field';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
 import { Panel } from '../../ui/panel/panel';
@@ -48,9 +50,11 @@ const toPercentage = (value: string) => value.trim().replace(',', '.');
 @Component({
   selector: 'app-payment-method-form-page',
   imports: [
+    Alert,
     Button,
     Checkbox,
     Field,
+    FormActions,
     Icon,
     Input,
     Panel,
@@ -62,8 +66,13 @@ const toPercentage = (value: string) => value.trim().replace(',', '.');
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
-    <form class="flex flex-col gap-6" [formGroup]="form" (ngSubmit)="save()" novalidate>
-      <h2 class="text-h2">
+    <form
+      class="flex max-w-[920px] flex-col gap-10"
+      [formGroup]="form"
+      (ngSubmit)="save()"
+      novalidate
+    >
+      <h2 class="wide text-h2">
         {{
           editing()
             ? ('settings.paymentMethods.editTitle' | translate: { name: loaded()?.name })
@@ -72,18 +81,15 @@ const toPercentage = (value: string) => value.trim().replace(',', '.');
       </h2>
 
       @if (stale()) {
-        <div
-          class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warn bg-warn-bg px-4 py-3"
-          role="alert"
-        >
-          <span>{{ 'settings.paymentMethods.stale' | translate }}</span>
-          <button appButton size="sm" type="button" (click)="load()">
+        <app-alert tone="warn"
+          >{{ 'settings.paymentMethods.stale' | translate
+          }}<button alertActions appButton size="sm" type="button" (click)="load()">
             <app-icon name="lucideRefreshCw" />{{ 'settings.company.reload' | translate }}
-          </button>
-        </div>
+          </button></app-alert
+        >
       }
 
-      <app-panel>
+      <app-panel split [heading]="'settings.paymentMethods.data' | translate">
         <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[700px]:grid-cols-1">
           <app-field
             [label]="'settings.paymentMethods.name' | translate"
@@ -105,10 +111,11 @@ const toPercentage = (value: string) => value.trim().replace(',', '.');
         </div>
       </app-panel>
 
-      <app-panel [heading]="'settings.paymentMethods.installments' | translate">
-        <p class="mb-4 text-small text-text-2">
-          {{ 'settings.paymentMethods.installmentsHelp' | translate }}
-        </p>
+      <app-panel
+        split
+        [heading]="'settings.paymentMethods.installments' | translate"
+        [description]="'settings.paymentMethods.installmentsHelp' | translate"
+      >
         <div class="flex flex-col gap-4" formArrayName="installments">
           @for (installment of installments.controls; track installment; let i = $index) {
             <fieldset
@@ -173,14 +180,13 @@ const toPercentage = (value: string) => value.trim().replace(',', '.');
         }
       </app-panel>
 
-      <div class="flex flex-wrap justify-end gap-2">
-        <a appButton variant="ghost" routerLink="..">{{
+      <app-form-actions split
+        ><button appButton variant="primary" type="submit" [loading]="saving()">
+          {{ 'settings.paymentMethods.save' | translate }}</button
+        ><a appButton variant="ghost" routerLink="..">{{
           'settings.paymentMethods.cancel' | translate
-        }}</a>
-        <button appButton variant="primary" type="submit" [loading]="saving()">
-          {{ 'settings.paymentMethods.save' | translate }}
-        </button>
-      </div>
+        }}</a></app-form-actions
+      >
     </form>
   `,
 })

@@ -26,8 +26,10 @@ import { applyServerErrors, controlErrorMessage } from '../../core/forms/server-
 import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
 import { normalizeTaxId } from '../../core/validation/tax-id';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
 import { Field } from '../../ui/field/field';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { History, type HistoryEvent, type HistoryStatus } from '../../ui/history/history';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
@@ -90,24 +92,33 @@ type Language = (typeof LANGUAGES)[number];
  */
 @Component({
   selector: 'app-company-settings-page',
-  imports: [Button, Field, History, Icon, Input, Panel, ReactiveFormsModule, Select, TranslatePipe],
+  imports: [
+    Alert,
+    Button,
+    Field,
+    FormActions,
+    History,
+    Icon,
+    Input,
+    Panel,
+    ReactiveFormsModule,
+    Select,
+    TranslatePipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex flex-col gap-6' },
+  host: { class: 'flex max-w-[920px] flex-col gap-10' },
   template: `
     @switch (status()) {
       @case ('loading') {
         <div class="flex flex-col gap-4" aria-busy="true" role="status">
           <span class="sr-only">{{ 'ui.table.loading' | translate }}</span>
           @for (row of [0, 1]; track row) {
-            <div class="h-40 rounded-lg border border-border bg-surface-2" aria-hidden="true"></div>
+            <div class="h-40 rounded-r bg-surface-2" aria-hidden="true"></div>
           }
         </div>
       }
       @case ('error') {
-        <div
-          class="flex flex-col items-start gap-3 rounded-lg border border-border p-5"
-          role="alert"
-        >
+        <div class="flex flex-col items-start gap-4" role="alert">
           <p>{{ 'settings.company.loadError' | translate }}</p>
           <button appButton size="sm" (click)="load()">
             <app-icon name="lucideRefreshCw" />{{ 'ui.table.retry' | translate }}
@@ -116,27 +127,25 @@ type Language = (typeof LANGUAGES)[number];
       }
       @default {
         @if (!canEdit()) {
-          <p class="rounded-r border border-border bg-surface-2 px-4 py-3 text-text-2" role="note">
+          <p class="rounded-r bg-surface-2 px-4 py-3 text-text-2" role="note">
             {{ 'settings.company.readOnly' | translate }}
           </p>
         }
         @if (stale()) {
-          <div
-            class="flex flex-wrap items-center justify-between gap-3 rounded-r border border-warn bg-warn-bg px-4 py-3"
-            role="alert"
-          >
-            <span>{{ 'settings.company.stale' | translate }}</span>
-            <button appButton size="sm" (click)="load()">
+          <app-alert tone="warn"
+            >{{ 'settings.company.stale' | translate
+            }}<button alertActions appButton size="sm" type="button" (click)="load()">
               <app-icon name="lucideRefreshCw" />{{ 'settings.company.reload' | translate }}
-            </button>
-          </div>
+            </button></app-alert
+          >
         }
 
-        <form class="flex flex-col gap-6" [formGroup]="form" (ngSubmit)="save()" novalidate>
-          <app-panel [heading]="'settings.company.fiscal.title' | translate">
-            <p class="mb-4 text-small text-text-2">
-              {{ 'settings.company.fiscal.help' | translate }}
-            </p>
+        <form class="flex flex-col gap-10" [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <app-panel
+            split
+            [heading]="'settings.company.fiscal.title' | translate"
+            [description]="'settings.company.fiscal.help' | translate"
+          >
             <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
               <app-field
                 class="col-span-2 max-[900px]:col-span-1"
@@ -175,7 +184,7 @@ type Language = (typeof LANGUAGES)[number];
             </div>
           </app-panel>
 
-          <app-panel [heading]="'settings.company.address.title' | translate">
+          <app-panel split [heading]="'settings.company.address.title' | translate">
             <div
               class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1"
               formGroupName="address"
@@ -248,7 +257,7 @@ type Language = (typeof LANGUAGES)[number];
             </div>
           </app-panel>
 
-          <app-panel [heading]="'settings.company.contact.title' | translate">
+          <app-panel split [heading]="'settings.company.contact.title' | translate">
             <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
               <app-field
                 class="col-span-2 max-[900px]:col-span-1"
@@ -291,7 +300,7 @@ type Language = (typeof LANGUAGES)[number];
             </div>
           </app-panel>
 
-          <app-panel [heading]="'settings.company.region.title' | translate">
+          <app-panel split [heading]="'settings.company.region.title' | translate">
             <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
               <app-field
                 [label]="'settings.company.region.fiscalYearStartMonth' | translate"
@@ -320,10 +329,12 @@ type Language = (typeof LANGUAGES)[number];
           </app-panel>
 
           @if (canEdit()) {
-            <div
-              class="sticky bottom-0 flex flex-wrap justify-end gap-2 rounded-lg border border-border bg-surface px-5 py-3"
-            >
-              <button
+            <app-form-actions split
+              ><button appButton variant="primary" type="submit" [loading]="saving()">
+                {{
+                  (saving() ? 'settings.company.saving' : 'settings.company.save') | translate
+                }}</button
+              ><button
                 appButton
                 variant="ghost"
                 type="button"
@@ -331,15 +342,12 @@ type Language = (typeof LANGUAGES)[number];
                 (click)="discard()"
               >
                 {{ 'settings.company.discard' | translate }}
-              </button>
-              <button appButton variant="primary" type="submit" [loading]="saving()">
-                {{ (saving() ? 'settings.company.saving' : 'settings.company.save') | translate }}
-              </button>
-            </div>
+              </button></app-form-actions
+            >
           }
         </form>
 
-        <app-panel [heading]="'settings.company.logo.title' | translate">
+        <app-panel split [heading]="'settings.company.logo.title' | translate">
           <div class="flex flex-wrap items-center gap-5">
             <div
               class="grid h-20 w-40 place-items-center overflow-hidden rounded-r border border-border bg-surface-2"
@@ -412,7 +420,7 @@ type Language = (typeof LANGUAGES)[number];
           </div>
         </app-panel>
 
-        <app-panel [heading]="'settings.company.history.title' | translate">
+        <app-panel split [heading]="'settings.company.history.title' | translate">
           <app-history
             [events]="history()"
             [status]="historyStatus()"
@@ -462,7 +470,12 @@ export class CompanySettingsPage {
   protected readonly stale = signal(false);
   protected readonly logoBusy = signal(false);
   protected readonly logoError = signal<string | null>(null);
-  protected readonly history = signal<HistoryEvent[]>([]);
+  /** Se traduce al pintarlo: puede llegar antes que los textos de Ajustes, y el idioma cambia. */
+  private readonly historyEvents = signal<AuditEvent[]>([]);
+  protected readonly history = computed(() => {
+    this.language();
+    return this.historyEvents().map((event) => this.toHistoryEvent(event));
+  });
   protected readonly historyStatus = signal<HistoryStatus>('loading');
   protected readonly historyCursor = signal<string | null>(null);
 
@@ -475,7 +488,7 @@ export class CompanySettingsPage {
 
   /** Cambia con cualquier evento del formulario (valor, estado, touched) y con el idioma. */
   private readonly formEvents = toSignal(this.form.events);
-  private readonly language = toSignal(this.translate.onLangChange);
+  private readonly language = toSignal(this.translate.stream('settings.title'));
 
   protected readonly dirty = computed(() => {
     this.formEvents();
@@ -548,8 +561,7 @@ export class CompanySettingsPage {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (page) => {
-          const events = page.items.map((event) => this.toHistoryEvent(event));
-          this.history.update((current) => (more ? [...current, ...events] : events));
+          this.historyEvents.update((current) => (more ? [...current, ...page.items] : page.items));
           this.historyCursor.set(page.pageInfo.hasNext ? (page.pageInfo.nextCursor ?? null) : null);
           this.historyStatus.set('ready');
         },
