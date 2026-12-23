@@ -14,10 +14,11 @@ import { type OpportunityStageList, OpportunitiesService } from '../../api';
 import { Session } from '../../core/auth/session';
 import { applyServerErrors, controlErrorMessage } from '../../core/forms/server-errors';
 import { handles, toProblem } from '../../core/http/http-context';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
-import { Panel } from '../../ui/panel/panel';
 import { Toasts } from '../../ui/toast/toast';
 
 const MAX_STAGES = 12;
@@ -35,7 +36,7 @@ interface StageRow {
  */
 @Component({
   selector: 'app-opportunity-stages-page',
-  imports: [Button, Icon, Input, Panel, ReactiveFormsModule, TranslatePipe],
+  imports: [Alert, Button, FormActions, Icon, Input, ReactiveFormsModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
@@ -43,17 +44,18 @@ interface StageRow {
       [formGroup]="form"
       (ngSubmit)="save()"
       novalidate
-      class="flex max-w-[720px] flex-col gap-4"
+      class="flex max-w-[760px] flex-col gap-6"
     >
-      <app-panel [heading]="'settings.stages.title' | translate">
-        <p class="mb-4 text-text-2">{{ 'settings.stages.description' | translate }}</p>
+      <header class="flex max-w-[620px] flex-col gap-1">
+        <h2 class="wide text-h2">{{ 'settings.stages.title' | translate }}</h2>
+        <p class="text-text-2">{{ 'settings.stages.description' | translate }}</p>
+      </header>
+      <div>
         @if (!canEdit) {
           <p class="mb-4 text-small text-text-2">{{ 'settings.stages.readOnly' | translate }}</p>
         }
         @if (message()) {
-          <p class="mb-4 rounded-lg border border-warn bg-warn-bg px-4 py-3" role="alert">
-            {{ message() }}
-          </p>
+          <app-alert class="mb-4" tone="warn">{{ message() }}</app-alert>
         }
         <table class="w-full border-collapse">
           <caption class="sr-only">
@@ -62,19 +64,25 @@ interface StageRow {
             }}
           </caption>
           <thead>
-            <tr class="text-left font-condensed text-small text-text-2">
-              <th scope="col" class="pb-2 font-medium">{{ 'settings.stages.name' | translate }}</th>
-              <th scope="col" class="w-36 pb-2 font-medium">
+            <tr class="border-b border-text text-left text-small text-text-2">
+              <th scope="col" class="pb-2 align-bottom font-medium">
+                {{ 'settings.stages.name' | translate }}
+              </th>
+              <th scope="col" class="w-36 pb-2 align-bottom font-medium max-[700px]:w-22">
                 {{ 'settings.stages.probability' | translate }}
               </th>
-              <th scope="col" class="w-28 pb-2"><span class="sr-only">—</span></th>
-              <th scope="col" class="w-32 pb-2"><span class="sr-only">—</span></th>
+              <th scope="col" class="w-28 pb-2 font-medium max-[700px]:hidden">
+                {{ 'settings.stages.openHeading' | translate }}
+              </th>
+              <th scope="col" class="w-32 pb-2 max-[700px]:w-25">
+                <span class="sr-only">{{ 'settings.stages.actions' | translate }}</span>
+              </th>
             </tr>
           </thead>
           <tbody formArrayName="items">
             @for (row of rows(); track row.key; let i = $index, last = $last) {
-              <tr [formGroupName]="i" class="border-t border-border">
-                <td class="py-2 pr-3">
+              <tr [formGroupName]="i" class="border-b border-border">
+                <td class="py-2 pr-3 max-[700px]:pr-2">
                   <input
                     appInput
                     formControlName="name"
@@ -86,7 +94,7 @@ interface StageRow {
                     <span class="mt-1 block text-small text-err">{{ error }}</span>
                   }
                 </td>
-                <td class="py-2 pr-3">
+                <td class="py-2 pr-3 max-[700px]:pr-2">
                   <input
                     appInput
                     numeric
@@ -97,12 +105,12 @@ interface StageRow {
                     [attr.aria-invalid]="invalid(i, 'probability')"
                   />
                 </td>
-                <td class="py-2 pr-3 text-small text-text-2 tabular-nums">
-                  {{ 'settings.stages.open' | translate: { count: row.openCount } }}
+                <td class="num py-2 pr-3 text-small text-text-2 max-[700px]:hidden">
+                  {{ row.openCount }}
                 </td>
                 <td class="py-2">
                   @if (canEdit) {
-                    <span class="flex justify-end gap-1">
+                    <span class="flex justify-end gap-1 max-[700px]:gap-0">
                       <button
                         appButton
                         variant="ghost"
@@ -149,17 +157,17 @@ interface StageRow {
           </tbody>
         </table>
         @if (canEdit && rows().length < maxStages) {
-          <button appButton variant="ghost" size="sm" type="button" class="mt-3" (click)="add()">
+          <button appButton type="button" class="mt-4" (click)="add()">
             <app-icon name="lucidePlus" />{{ 'settings.stages.add' | translate }}
           </button>
         }
-      </app-panel>
+      </div>
       @if (canEdit) {
-        <div class="flex justify-end">
-          <button appButton variant="primary" type="submit" [loading]="saving()">
+        <app-form-actions
+          ><button appButton variant="primary" type="submit" [loading]="saving()">
             {{ 'settings.stages.save' | translate }}
-          </button>
-        </div>
+          </button></app-form-actions
+        >
       }
     </form>
   `,

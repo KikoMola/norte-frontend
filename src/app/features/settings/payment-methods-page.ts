@@ -16,7 +16,6 @@ import {
   type DataTableStatus,
 } from '../../ui/data-table/data-table';
 import { Icon } from '../../ui/icon/icon';
-import { Panel } from '../../ui/panel/panel';
 
 /**
  * Resumen legible de los vencimientos: «Al contado», «A 30 días», «A 30 y 60 días (50 % y 50 %)». Lo usan también el
@@ -40,13 +39,13 @@ export function describeInstallments(
 /** Formas de pago (paso 1.12): cómo se cobra y en qué vencimientos. Una es la que se propone por defecto. */
 @Component({
   selector: 'app-payment-methods-page',
-  imports: [Badge, Button, Can, DataTable, DataTableCell, Icon, Panel, RouterLink, TranslatePipe],
+  imports: [Badge, Button, Can, DataTable, DataTableCell, Icon, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex flex-col gap-6' },
+  host: { class: 'flex flex-col gap-8' },
   template: `
     <header class="flex flex-wrap items-start justify-between gap-4">
       <div class="flex max-w-[620px] flex-col gap-1">
-        <h2 class="text-h2">{{ 'settings.paymentMethods.title' | translate }}</h2>
+        <h2 class="wide text-h2">{{ 'settings.paymentMethods.title' | translate }}</h2>
         <p class="text-text-2">{{ 'settings.paymentMethods.help' | translate }}</p>
       </div>
       <a *appCan="'settings:edit'" appButton variant="primary" routerLink="nueva">
@@ -54,30 +53,26 @@ export function describeInstallments(
       </a>
     </header>
 
-    <app-panel flush>
-      <app-data-table
-        [columns]="columns()"
-        [rows]="methods.value() ?? []"
-        [rowId]="rowId"
-        [status]="status()"
-        [paginated]="false"
-        [caption]="'settings.paymentMethods.title' | translate"
-        emptyIcon="lucideSearch"
-        [emptyTitle]="'settings.paymentMethods.empty' | translate"
-        (retry)="methods.reload()"
-      >
-        <ng-template appCell="name" let-row>
-          <span class="flex flex-wrap items-center gap-2">
-            <a [routerLink]="row.id">{{ row.name }}</a>
-            @if (row.isDefault) {
-              <app-badge tone="info" [dot]="false">{{
-                'settings.paymentMethods.default' | translate
-              }}</app-badge>
-            }
-          </span>
-        </ng-template>
-      </app-data-table>
-    </app-panel>
+    <app-data-table
+      [columns]="columns()"
+      [rows]="methods.value() ?? []"
+      [rowId]="rowId"
+      [status]="status()"
+      [paginated]="false"
+      [caption]="'settings.paymentMethods.title' | translate"
+      emptyIcon="lucideSearch"
+      [emptyTitle]="'settings.paymentMethods.empty' | translate"
+      (retry)="methods.reload()"
+    >
+      <ng-template appCell="name" let-row>
+        <span class="flex flex-wrap items-center gap-2">
+          <a class="entity" [routerLink]="row.id">{{ row.name }}</a>
+          @if (row.isDefault) {
+            <app-badge [dot]="false">{{ 'settings.paymentMethods.default' | translate }}</app-badge>
+          }
+        </span>
+      </ng-template>
+    </app-data-table>
   `,
 })
 export class PaymentMethodsPage {
@@ -103,6 +98,7 @@ export class PaymentMethodsPage {
       { id: 'name', header: 'settings.paymentMethods.columns.name', value: (m) => m.name },
       {
         id: 'means',
+        secondary: true,
         header: 'settings.paymentMethods.columns.means',
         value: (m) => this.translate.instant(`settings.paymentMethods.means.${m.means}`) as string,
       },

@@ -122,7 +122,8 @@
       "save": "Guardar tipo",
       "cancel": "Cancelar",
       "saved": "Tipo «{{name}}» guardado.",
-      "stale": "Otra persona ha cambiado este tipo mientras lo editabas. Recarga para ver la versión actual."
+      "stale": "Otra persona ha cambiado este tipo mientras lo editabas. Recarga para ver la versión actual.",
+      "data": "Datos del tipo"
     },
     "paymentMethods": {
       "title": "Formas de pago",
@@ -160,14 +161,14 @@
       "save": "Guardar forma de pago",
       "cancel": "Cancelar",
       "saved": "Forma de pago «{{name}}» guardada.",
-      "stale": "Otra persona ha cambiado esta forma de pago mientras la editabas. Recarga para ver la versión actual."
+      "stale": "Otra persona ha cambiado esta forma de pago mientras la editabas. Recarga para ver la versión actual.",
+      "data": "Datos de la forma de pago"
     },
     "stages": {
       "title": "Etapas del embudo",
       "description": "Por dónde pasan las oportunidades hasta ganarse o perderse. Cada etapa da su probabilidad a las oportunidades que entran en ella.",
       "name": "Nombre",
       "probability": "Probabilidad (%)",
-      "open": "{{count}} abiertas",
       "add": "Añadir etapa",
       "remove": "Quitar {{name}}",
       "up": "Subir {{name}}",
@@ -177,7 +178,9 @@
       "inUse": "No se puede quitar una etapa con oportunidades abiertas: muévelas antes.",
       "stale": "Otra persona ha cambiado las etapas. Se han cargado las actuales.",
       "readOnly": "Solo un administrador puede cambiar las etapas.",
-      "caption": "Etapas del embudo, en orden"
+      "caption": "Etapas del embudo, en orden",
+      "openHeading": "Abiertas",
+      "actions": "Acciones"
     }
   }
 }

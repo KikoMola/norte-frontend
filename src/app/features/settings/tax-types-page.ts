@@ -27,11 +27,11 @@ import { Panel } from '../../ui/panel/panel';
   selector: 'app-tax-types-page',
   imports: [Badge, Button, Can, DataTable, DataTableCell, Icon, Panel, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex flex-col gap-6' },
+  host: { class: 'flex flex-col gap-8' },
   template: `
     <header class="flex flex-wrap items-start justify-between gap-4">
       <div class="flex max-w-[620px] flex-col gap-1">
-        <h2 class="text-h2">{{ 'settings.taxes.title' | translate }}</h2>
+        <h2 class="wide text-h2">{{ 'settings.taxes.title' | translate }}</h2>
         <p class="text-text-2">{{ 'settings.taxes.help' | translate }}</p>
       </div>
       <a *appCan="'settings:edit'" appButton variant="primary" routerLink="nuevo">
@@ -40,7 +40,7 @@ import { Panel } from '../../ui/panel/panel';
     </header>
 
     @for (group of groups(); track group.kind) {
-      <app-panel flush [heading]="group.title">
+      <app-panel [heading]="group.title">
         <app-data-table
           [columns]="group.kind === 'vat' ? vatColumns() : withholdingColumns()"
           [rows]="group.items"
@@ -54,11 +54,9 @@ import { Panel } from '../../ui/panel/panel';
         >
           <ng-template appCell="name" let-row>
             <span class="flex flex-wrap items-center gap-2">
-              <a [routerLink]="row.id">{{ row.name }}</a>
+              <a class="entity" [routerLink]="row.id">{{ row.name }}</a>
               @if (row.isDefault) {
-                <app-badge tone="info" [dot]="false">{{
-                  'settings.taxes.default' | translate
-                }}</app-badge>
+                <app-badge [dot]="false">{{ 'settings.taxes.default' | translate }}</app-badge>
               }
             </span>
           </ng-template>
@@ -111,6 +109,8 @@ export class TaxTypesPage {
     { id: 'rate', header: 'settings.taxes.columns.rate', value: this.rate, numeric: true },
     {
       id: 'surcharge',
+      secondary: true,
+      labelled: true,
       header: 'settings.taxes.columns.surcharge',
       value: (type) =>
         type.currentRate?.equivalenceSurcharge
@@ -118,13 +118,27 @@ export class TaxTypesPage {
           : '—',
       numeric: true,
     },
-    { id: 'since', header: 'settings.taxes.columns.since', value: this.since, numeric: true },
+    {
+      id: 'since',
+      secondary: true,
+      labelled: true,
+      header: 'settings.taxes.columns.since',
+      value: this.since,
+      numeric: true,
+    },
   ]);
 
   protected readonly withholdingColumns = computed<DataTableColumn<TaxType>[]>(() => [
     ...this.languageTick(),
     { id: 'name', header: 'settings.taxes.columns.name', value: (type) => type.name },
     { id: 'rate', header: 'settings.taxes.columns.rate', value: this.rate, numeric: true },
-    { id: 'since', header: 'settings.taxes.columns.since', value: this.since, numeric: true },
+    {
+      id: 'since',
+      secondary: true,
+      labelled: true,
+      header: 'settings.taxes.columns.since',
+      value: this.since,
+      numeric: true,
+    },
   ]);
 }

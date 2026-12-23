@@ -122,7 +122,8 @@
       "save": "Save tax",
       "cancel": "Cancel",
       "saved": "Tax “{{name}}” saved.",
-      "stale": "Someone else changed this tax while you were editing it. Reload to see the current version."
+      "stale": "Someone else changed this tax while you were editing it. Reload to see the current version.",
+      "data": "Tax type details"
     },
     "paymentMethods": {
       "title": "Payment methods",
@@ -160,14 +161,14 @@
       "save": "Save payment method",
       "cancel": "Cancel",
       "saved": "Payment method “{{name}}” saved.",
-      "stale": "Someone else changed this payment method while you were editing it. Reload to see the current version."
+      "stale": "Someone else changed this payment method while you were editing it. Reload to see the current version.",
+      "data": "Payment method details"
     },
     "stages": {
       "title": "Pipeline stages",
       "description": "The steps opportunities go through until they are won or lost. Each stage gives its probability to the opportunities that enter it.",
       "name": "Name",
       "probability": "Probability (%)",
-      "open": "{{count}} open",
       "add": "Add stage",
       "remove": "Remove {{name}}",
       "up": "Move {{name}} up",
@@ -177,7 +178,9 @@
       "inUse": "A stage with open opportunities cannot be removed: move them first.",
       "stale": "Someone else changed the stages. The current ones were loaded.",
       "readOnly": "Only an administrator can change the stages.",
-      "caption": "Pipeline stages, in order"
+      "caption": "Pipeline stages, in order",
+      "openHeading": "Open deals",
+      "actions": "Actions"
     }
   }
 }
