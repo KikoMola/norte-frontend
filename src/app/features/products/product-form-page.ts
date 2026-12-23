@@ -34,9 +34,11 @@ import {
 import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
 import { formatPercent } from '../../core/i18n/format';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
 import { Checkbox } from '../../ui/checkbox/checkbox';
 import { Field } from '../../ui/field/field';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
 import { PageHeader } from '../../ui/page-header/page-header';
@@ -57,9 +59,11 @@ const AMOUNT = /^\d{1,15}([.,]\d{1,4})?$/;
 @Component({
   selector: 'app-product-form-page',
   imports: [
+    Alert,
     Button,
     Checkbox,
     Field,
+    FormActions,
     Icon,
     Input,
     PageHeader,
@@ -79,28 +83,26 @@ const AMOUNT = /^\d{1,15}([.,]\d{1,4})?$/;
           ? ('products.form.editTitle' | translate: { name: loaded()?.name })
           : ('products.form.newTitle' | translate)
       "
-      [breadcrumb]="'products.list.title' | translate"
+      [back]="'products.list.title' | translate"
+      backLink="/productos"
     />
 
     <form
-      class="flex max-w-[880px] flex-col gap-6"
+      class="flex max-w-[920px] flex-col gap-10"
       [formGroup]="form"
       (ngSubmit)="save()"
       novalidate
     >
       @if (stale()) {
-        <div
-          class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warn bg-warn-bg px-4 py-3"
-          role="alert"
-        >
-          <span>{{ 'products.form.stale' | translate }}</span>
-          <button appButton size="sm" type="button" (click)="load()">
+        <app-alert tone="warn"
+          >{{ 'products.form.stale' | translate
+          }}<button alertActions appButton size="sm" type="button" (click)="load()">
             <app-icon name="lucideRefreshCw" />{{ 'products.form.reload' | translate }}
-          </button>
-        </div>
+          </button></app-alert
+        >
       }
 
-      <app-panel>
+      <app-panel split [heading]="'products.form.sections.item' | translate">
         <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[700px]:grid-cols-1">
           <app-field [label]="'products.form.kind' | translate" [error]="errorFor('kind')" required>
             <app-select formControlName="kind" [options]="kindOptions()" />
@@ -137,7 +139,7 @@ const AMOUNT = /^\d{1,15}([.,]\d{1,4})?$/;
         </div>
       </app-panel>
 
-      <app-panel [heading]="'products.form.pricing' | translate">
+      <app-panel split [heading]="'products.form.pricing' | translate">
         <div class="grid grid-cols-3 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
           <app-field
             [label]="'products.form.unitPrice' | translate"
@@ -167,21 +169,21 @@ const AMOUNT = /^\d{1,15}([.,]\d{1,4})?$/;
               [placeholder]="'products.form.vatPlaceholder' | translate"
             />
           </app-field>
+          @if (editing()) {
+            <app-checkbox class="col-span-full" formControlName="archived">{{
+              'products.form.archived' | translate
+            }}</app-checkbox>
+          }
         </div>
       </app-panel>
 
-      @if (editing()) {
-        <app-checkbox formControlName="archived">{{
-          'products.form.archived' | translate
-        }}</app-checkbox>
-      }
-
-      <div class="flex flex-wrap justify-end gap-2">
-        <a appButton variant="ghost" routerLink="..">{{ 'products.form.cancel' | translate }}</a>
-        <button appButton variant="primary" type="submit" [loading]="saving()">
-          {{ 'products.form.save' | translate }}
-        </button>
-      </div>
+      <app-form-actions split
+        ><button appButton variant="primary" type="submit" [loading]="saving()">
+          {{ 'products.form.save' | translate }}</button
+        ><a appButton variant="ghost" routerLink="..">{{
+          'products.form.cancel' | translate
+        }}</a></app-form-actions
+      >
     </form>
   `,
 })

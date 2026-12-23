@@ -22,9 +22,8 @@ import { Button } from '../../ui/button/button';
 import { DataTable, DataTableCell, type DataTableColumn } from '../../ui/data-table/data-table';
 import { Icon } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
-import { Panel } from '../../ui/panel/panel';
 import { Search } from '../../ui/search/search';
-import { Select, type SelectOption } from '../../ui/select/select';
+import { Segmented, type SegmentedOption } from '../../ui/segmented/segmented';
 
 const PAGE_SIZE = 25;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -43,83 +42,72 @@ const SEARCH_DEBOUNCE_MS = 300;
     DataTableCell,
     Icon,
     PageHeader,
-    Panel,
     RouterLink,
     Search,
-    Select,
+    Segmented,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <app-page-header
-      [heading]="'products.list.title' | translate"
-      [breadcrumb]="'products.list.breadcrumb' | translate"
-    >
+    <app-page-header [heading]="'products.list.title' | translate">
       <a *appCan="'product:edit'" appButton variant="primary" routerLink="nuevo">
         <app-icon name="lucidePlus" />{{ 'products.list.new' | translate }}
       </a>
     </app-page-header>
 
-    <app-panel flush>
-      <app-data-table
-        [columns]="columns()"
-        [rows]="rows()"
-        [rowId]="rowId"
-        [status]="status()"
-        [traceId]="traceId()"
-        [caption]="'products.list.caption' | translate"
-        [hasPrevious]="cursors().length > 1"
-        [hasNext]="!!nextCursor()"
-        [summary]="'products.list.pageCount' | translate: { count: rows().length }"
-        emptyIcon="lucidePackage"
-        [emptyTitle]="
-          query()
-            ? ('products.list.noResultsTitle' | translate: { q: query() })
-            : ('products.list.emptyTitle' | translate)
-        "
-        [emptyBody]="
-          (query() ? 'products.list.noResultsBody' : 'products.list.emptyBody') | translate
-        "
-        (next)="goNext()"
-        (previous)="goPrevious()"
-        (retry)="products.reload()"
-      >
-        <div
-          tableToolbar
-          class="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3"
-        >
-          <app-search
-            class="max-w-[360px] flex-[1_1_240px]"
-            [(value)]="searchText"
-            [placeholder]="'products.list.search' | translate"
-            [label]="'products.list.searchLabel' | translate"
-          />
-          <app-select
-            class="w-48"
-            [attr.aria-label]="'products.list.statusLabel' | translate"
-            [options]="statusOptions()"
-            [value]="statusFilter()"
-            (valueChange)="statusFilter.set($any($event))"
-          />
-        </div>
+    <app-data-table
+      [columns]="columns()"
+      [rows]="rows()"
+      [rowId]="rowId"
+      [status]="status()"
+      [traceId]="traceId()"
+      [caption]="'products.list.caption' | translate"
+      [hasPrevious]="cursors().length > 1"
+      [hasNext]="!!nextCursor()"
+      [summary]="'products.list.pageCount' | translate: { count: rows().length }"
+      emptyIcon="lucidePackage"
+      [emptyTitle]="
+        query()
+          ? ('products.list.noResultsTitle' | translate: { q: query() })
+          : ('products.list.emptyTitle' | translate)
+      "
+      [emptyBody]="
+        (query() ? 'products.list.noResultsBody' : 'products.list.emptyBody') | translate
+      "
+      (next)="goNext()"
+      (previous)="goPrevious()"
+      (retry)="products.reload()"
+    >
+      <div tableToolbar class="flex flex-wrap items-center gap-2 pb-4">
+        <app-search
+          class="max-w-[360px] flex-[1_1_240px] max-[700px]:max-w-none max-[700px]:basis-full"
+          [(value)]="searchText"
+          [placeholder]="'products.list.search' | translate"
+          [label]="'products.list.searchLabel' | translate"
+        />
+        <app-segmented
+          [label]="'products.list.statusLabel' | translate"
+          [options]="statusOptions()"
+          [(value)]="statusFilter"
+        />
+      </div>
 
-        <ng-template appCell="name" let-product>
-          <span class="flex flex-wrap items-center gap-2">
-            <a class="font-medium text-text" [routerLink]="product.id">{{ product.name }}</a>
-            @if (product.archived) {
-              <app-badge [dot]="false">{{ 'products.list.archived' | translate }}</app-badge>
-            }
-          </span>
-        </ng-template>
+      <ng-template appCell="name" let-product>
+        <span class="flex flex-wrap items-center gap-2">
+          <a class="entity" [routerLink]="product.id">{{ product.name }}</a>
+          @if (product.archived) {
+            <app-badge [dot]="false">{{ 'products.list.archived' | translate }}</app-badge>
+          }
+        </span>
+      </ng-template>
 
-        @if (!query() && session.can('product:edit')) {
-          <a tableEmpty appButton variant="primary" size="sm" routerLink="nuevo">
-            <app-icon name="lucidePlus" />{{ 'products.list.new' | translate }}
-          </a>
-        }
-      </app-data-table>
-    </app-panel>
+      @if (!query() && session.can('product:edit')) {
+        <a tableEmpty appButton variant="primary" size="sm" routerLink="nuevo">
+          <app-icon name="lucidePlus" />{{ 'products.list.new' | translate }}
+        </a>
+      }
+    </app-data-table>
   `,
 })
 export class ProductListPage {
@@ -174,7 +162,7 @@ export class ProductListPage {
   protected readonly traceId = computed(() => toProblem(this.products.error())?.traceId);
   protected readonly rowId = (product: Product) => product.id;
 
-  protected readonly statusOptions = computed<SelectOption<ListProductsStatus>[]>(() => {
+  protected readonly statusOptions = computed<SegmentedOption<ListProductsStatus>[]>(() => {
     this.language();
     return (['active', 'archived', 'all'] as const).map((value) => ({
       value,
@@ -191,6 +179,7 @@ export class ProductListPage {
       { id: 'name', header: 'products.list.columns.name', value: (p) => p.name },
       {
         id: 'unit',
+        secondary: true,
         header: 'products.list.columns.unit',
         value: (p) => this.translate.instant(`products.units.${p.unit}`) as string,
       },
@@ -200,7 +189,12 @@ export class ProductListPage {
         value: (p) => formatMoney(p.unitPrice, language),
         numeric: true,
       },
-      { id: 'vat', header: 'products.list.columns.vat', value: (p) => vatNames.get(p.taxTypeId) },
+      {
+        id: 'vat',
+        secondary: true,
+        header: 'products.list.columns.vat',
+        value: (p) => vatNames.get(p.taxTypeId),
+      },
     ];
   });
 
