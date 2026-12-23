@@ -1,4 +1,4 @@
-import { type Signal, computed, inject, signal } from '@angular/core';
+import { type Signal, computed, inject, signal, untracked } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { FormArray, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
@@ -173,7 +173,8 @@ export class DocumentLines {
   }
 
   load(lines: readonly (DocumentLineInput & { base?: Money })[]): void {
-    const language = this.format.language();
+    // Sin seguir el idioma: cambiarlo a media edición no puede volver a cargar las líneas.
+    const language = untracked(this.format.language);
     this.lines.clear();
     lines.forEach((line) =>
       this.lines.push(

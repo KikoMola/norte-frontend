@@ -24,6 +24,7 @@ import { Icon } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
 import { Search } from '../../ui/search/search';
 import { Segmented, type SegmentedOption } from '../../ui/segmented/segmented';
+import { CatalogNav } from './catalog-nav';
 
 const PAGE_SIZE = 25;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -38,6 +39,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     Badge,
     Button,
     Can,
+    CatalogNav,
     DataTable,
     DataTableCell,
     Icon,
@@ -55,6 +57,7 @@ const SEARCH_DEBOUNCE_MS = 300;
         <app-icon name="lucidePlus" />{{ 'products.list.new' | translate }}
       </a>
     </app-page-header>
+    <app-catalog-nav />
 
     <app-data-table
       [columns]="columns()"
