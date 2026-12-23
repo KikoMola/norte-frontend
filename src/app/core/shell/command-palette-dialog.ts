@@ -44,9 +44,81 @@ const KIND_ICONS: Record<SearchKind, IconName> = {
   contact: 'lucideUsers',
   opportunity: 'lucideKanban',
   invoice: 'lucideReceipt',
+  quote: 'lucideFileText',
+  sales_order: 'lucideClipboardList',
+  purchase_order: 'lucideShoppingCart',
+  supplier_invoice: 'lucideFileInput',
 };
 
-const KIND_ORDER: SearchKind[] = ['company', 'contact', 'opportunity', 'invoice'];
+const KIND_ORDER: SearchKind[] = [
+  'company',
+  'contact',
+  'opportunity',
+  'quote',
+  'sales_order',
+  'invoice',
+  'purchase_order',
+  'supplier_invoice',
+];
+
+/** Crear lo habitual; van antes que las secciones. Como ellas, solo salen las que el usuario puede usar. */
+const CREATE_ACTIONS: PaletteAction[] = [
+  {
+    label: 'palette.actions.newOpportunity',
+    icon: 'lucidePlus',
+    route: '/oportunidades/nueva',
+    permission: 'opportunity:edit',
+    module: 'crm',
+  },
+  {
+    label: 'palette.actions.newActivity',
+    icon: 'lucidePlus',
+    route: '/actividades/nueva',
+    permission: 'activity:edit',
+    module: 'crm',
+  },
+  {
+    label: 'palette.actions.newQuote',
+    icon: 'lucidePlus',
+    route: '/presupuestos/nuevo',
+    permission: 'quote:edit',
+    module: 'sales',
+  },
+  {
+    label: 'palette.actions.newSalesOrder',
+    icon: 'lucidePlus',
+    route: '/pedidos/nuevo',
+    permission: 'sales-order:edit',
+    module: 'sales',
+  },
+  {
+    label: 'palette.actions.newInvoice',
+    icon: 'lucidePlus',
+    route: '/facturas/nueva',
+    permission: 'invoice:edit',
+    module: 'invoicing',
+  },
+  {
+    label: 'palette.actions.newPurchaseOrder',
+    icon: 'lucidePlus',
+    route: '/pedidos-a-proveedor/nuevo',
+    permission: 'purchase-order:edit',
+    module: 'purchasing',
+  },
+  {
+    label: 'palette.actions.newSupplierInvoice',
+    icon: 'lucidePlus',
+    route: '/facturas-recibidas/nueva',
+    permission: 'supplier-invoice:edit',
+    module: 'purchasing',
+  },
+  {
+    label: 'palette.actions.newCompany',
+    icon: 'lucidePlus',
+    route: '/empresas/nueva',
+    permission: 'company:edit',
+  },
+];
 
 /** Sin tildes y en minúsculas, para comparar lo escrito con las acciones. */
 const fold = (text: string) =>
@@ -57,7 +129,7 @@ const fold = (text: string) =>
 
 /**
  * Paleta de comandos (paso 2.8) en un diálogo modal: acciones (ir a una sección, crear algo) y, al escribir, empresas,
- * contactos, oportunidades y facturas de `GET /search`. El shell la descarga la primera vez que se abre (Ctrl+K o el
+ * contactos, oportunidades y documentos de `GET /search`. El shell la descarga la primera vez que se abre (Ctrl+K o el
  * botón de la barra superior), así no pesa en el bundle inicial.
  */
 @Component({
@@ -87,7 +159,7 @@ const fold = (text: string) =>
   `,
 })
 export class CommandPaletteDialog {
-  private readonly actions = injectDialogData<PaletteAction[]>();
+  private readonly actions = [...CREATE_ACTIONS, ...injectDialogData<PaletteAction[]>()];
   private readonly close = injectDialogClose();
   private readonly api = inject(SearchService);
   private readonly session = inject(Session);
@@ -169,7 +241,15 @@ function route(hit: SearchHit): unknown[] {
       return ['/empresas', hit.companyId, 'contactos'];
     case 'opportunity':
       return ['/oportunidades', hit.id];
+    case 'quote':
+      return ['/presupuestos', hit.id];
+    case 'sales_order':
+      return ['/pedidos', hit.id];
     case 'invoice':
       return ['/facturas', hit.id];
+    case 'purchase_order':
+      return ['/pedidos-a-proveedor', hit.id];
+    case 'supplier_invoice':
+      return ['/facturas-recibidas', hit.id];
   }
 }
