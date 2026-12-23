@@ -2,12 +2,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  computed,
   effect,
   inject,
   input,
   signal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { type AuditEvent, OpportunitiesService } from '../../api';
@@ -41,7 +42,13 @@ export class OpportunityHistory {
   /** Cambia cada vez que la oportunidad se guarda: el historial se vuelve a pedir. */
   readonly version = input<unknown>();
 
-  protected readonly events = signal<HistoryEvent[]>([]);
+  /** Se traducen al pintarlos: el historial puede llegar antes que los textos de la feature, y el idioma cambia. */
+  private readonly language = toSignal(this.translate.stream('opportunities.fields'));
+  private readonly loaded = signal<AuditEvent[]>([]);
+  protected readonly events = computed(() => {
+    this.language();
+    return this.loaded().map((event) => this.toEvent(event));
+  });
   protected readonly status = signal<HistoryStatus>('loading');
   protected readonly cursor = signal<string | null>(null);
 
@@ -63,8 +70,7 @@ export class OpportunityHistory {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (page) => {
-          const events = page.items.map((event) => this.toEvent(event));
-          this.events.update((current) => (more ? [...current, ...events] : events));
+          this.loaded.update((current) => (more ? [...current, ...page.items] : page.items));
           this.cursor.set(page.pageInfo.hasNext ? (page.pageInfo.nextCursor ?? null) : null);
           this.status.set('ready');
         },

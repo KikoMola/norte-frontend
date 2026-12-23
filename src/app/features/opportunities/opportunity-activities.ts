@@ -26,7 +26,6 @@ import { Panel } from '../../ui/panel/panel';
         panelActions
         appButton
         size="sm"
-        variant="ghost"
         routerLink="/actividades/nueva"
         [queryParams]="{ oportunidad: opportunityId() }"
       >
@@ -38,15 +37,15 @@ import { Panel } from '../../ui/panel/panel';
         } @else {
           <ul class="flex flex-col divide-y divide-border">
             @for (activity of activities.value(); track activity.id) {
-              <li class="flex flex-wrap items-baseline justify-between gap-x-4 py-2.5">
+              <li class="flex flex-wrap items-baseline justify-between gap-x-4 py-2.5 first:pt-0">
                 <a
-                  class="font-medium text-text"
+                  class="entity"
                   [class.line-through]="activity.done"
                   [routerLink]="['/actividades', activity.id]"
                   [queryParams]="{ oportunidad: opportunityId() }"
                   >{{ activity.subject }}</a
                 >
-                <span class="text-small text-text-2 tabular-nums">{{ when(activity) }}</span>
+                <span class="text-small text-text-2 num">{{ when(activity) }}</span>
               </li>
             }
           </ul>

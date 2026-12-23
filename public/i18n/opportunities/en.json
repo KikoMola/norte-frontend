@@ -83,7 +83,8 @@
       "back": "Back to opportunities",
       "activities": "Activities",
       "activitiesEmpty": "No activities yet.",
-      "logActivity": "Log activity"
+      "logActivity": "Log activity",
+      "path": "Progress through the pipeline"
     },
     "win": {
       "title": "Mark “{{title}}” as won",
@@ -128,7 +129,11 @@
       "previousMonth": "Previous month",
       "nextMonth": "Next month",
       "save": "Save",
-      "saved": "Opportunity “{{title}}” saved."
+      "saved": "Opportunity “{{title}}” saved.",
+      "sections": {
+        "what": "What you are selling and to whom",
+        "forecast": "Forecast"
+      }
     },
     "fields": {
       "title": "the title",
