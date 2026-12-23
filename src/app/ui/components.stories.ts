@@ -16,6 +16,7 @@ import { Input } from './input/input';
 import { Logo } from './logo/logo';
 import { PageHeader } from './page-header/page-header';
 import { Panel } from './panel/panel';
+import { SectionNav } from './section-nav/section-nav';
 import { Search } from './search/search';
 import { Segmented } from './segmented/segmented';
 import { Select } from './select/select';
@@ -50,6 +51,7 @@ const meta: Meta = {
         Panel,
         ReactiveFormsModule,
         Search,
+        SectionNav,
         Segmented,
         Select,
         Steps,
@@ -293,6 +295,25 @@ export const ControlSegmentado: Story = {
       <div class="flex flex-wrap items-center gap-6">
         <app-segmented label="Mostrar" [options]="filters" [value]="filter" (valueChange)="filter = $event" />
         <app-segmented label="Vista" [options]="views" [value]="view" (valueChange)="view = $event" />
+      </div>`,
+  }),
+};
+
+/** Las secciones de un módulo: enlaces con aspecto de pestaña; en estrecho, la fila se desplaza. */
+export const Secciones: Story = {
+  render: () => ({
+    props: {
+      sections: [
+        { label: 'Previsión', route: '/', exact: true },
+        { label: 'Vencimientos', route: '/vencimientos' },
+        { label: 'Bancos', route: '/bancos' },
+        { label: 'Remesas', route: '/remesas' },
+      ],
+    },
+    template: `
+      <div class="flex flex-col gap-12 pt-6">
+        <app-section-nav label="Secciones" [sections]="sections" />
+        <div class="max-w-[260px]"><app-section-nav label="Secciones en estrecho" [sections]="sections" /></div>
       </div>`,
   }),
 };
