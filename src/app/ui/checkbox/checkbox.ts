@@ -12,7 +12,7 @@ import { NgpCheckbox, injectCheckboxState } from 'ng-primitives/checkbox';
 import { Icon } from '../icon/icon';
 
 /**
- * Casilla del lienzo (catálogo: editor de factura y ajustes) sobre el primitivo `ngpCheckbox` de Angular Primitives:
+ * Casilla (catálogo: editor de factura y ajustes) sobre el primitivo `ngpCheckbox` de Angular Primitives:
  * el propio elemento es el `role="checkbox"`, con `aria-checked`, foco y Espacio para marcar. El texto proyectado es
  * su etiqueta (y su nombre accesible). Funciona con Angular Forms.
  *

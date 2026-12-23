@@ -1,25 +1,29 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 
 const colors = [
-  ['bg', 'Fondo de la aplicación'],
-  ['surface', 'Paneles y controles'],
-  ['surface-2', 'Cabeceras de tabla, hover'],
-  ['surface-3', 'Esqueletos, avatares'],
-  ['border', 'Bordes de paneles'],
+  ['bg', 'Piedra: el marco'],
+  ['surface', 'Hoja de trabajo y controles'],
+  ['surface-2', 'Relleno suave, hover'],
+  ['surface-3', 'Relleno medio, esqueletos'],
+  ['border', 'Filetes'],
   ['border-strong', 'Bordes de controles'],
-  ['accent', 'Acento: acción principal'],
-  ['accent-soft', 'Acento suave: elemento activo'],
+  ['accent', 'Tinta: acción principal'],
+  ['accent-soft', 'Opción resaltada en listas'],
+  ['mark', 'La flecha: «estás aquí»'],
+  ['mark-soft', 'La flecha, suave'],
   ['ok-bg', 'Estado correcto'],
   ['warn-bg', 'Aviso'],
   ['err-bg', 'Error'],
+  ['info-bg', 'Información'],
   ['neu-bg', 'Neutro'],
 ] as const;
 
 const type = [
-  ['text-display', 'Display 32/40'],
-  ['text-h1', 'Título 1 24/32'],
-  ['text-h2', 'Título 2 20/28'],
-  ['text-h3', 'Título 3 16/24'],
+  ['wide text-display font-semibold', 'Display 40/44'],
+  ['wide text-figure font-semibold', 'Cifra 28/34'],
+  ['wide text-h1 font-semibold', 'Título 1 24/30'],
+  ['wide text-h2 font-semibold', 'Título 2 19/26'],
+  ['wide text-h3 font-semibold', 'Título 3 15/22'],
   ['text-body', 'Cuerpo 14/20'],
   ['text-small', 'Pequeño 13/18'],
   ['text-micro', 'Micro 12/16'],
@@ -48,7 +52,6 @@ const meta: Meta = {
           @for (t of type; track t[0]) {
             <p [class]="t[0]">{{ t[1] }} · Facturación de noviembre</p>
           }
-          <p class="font-cond text-cond font-medium text-text-2">Condensada 13/16 · CABECERA DE TABLA</p>
           <p class="num">Cifras tabulares: 1.234,56 € · 98.765,40 €</p>
         </section>
         <section class="flex flex-col gap-3">

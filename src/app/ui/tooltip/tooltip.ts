@@ -12,9 +12,9 @@ import { NgpTooltip, ngpTooltipTrigger, provideTooltipTriggerState } from 'ng-pr
 export type TooltipPlacement = 'top' | 'right' | 'bottom' | 'left';
 
 /**
- * Burbuja del tooltip: superficie invertida (texto sobre fondo de texto), 12/16 peso 500, radio 4 px, como en el
- * lienzo. Es un `ngpTooltip`: Angular Primitives la posiciona con Floating UI, le da `role="tooltip"` y enlaza su id
- * en el `aria-describedby` del disparador.
+ * Burbuja del tooltip: superficie invertida (texto sobre fondo de texto), 12/16 peso 500. Es un
+ * `ngpTooltip`: Angular Primitives la posiciona con Floating UI, le da `role="tooltip"` y enlaza su id en el
+ * `aria-describedby` del disparador.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -30,7 +30,7 @@ export class TooltipContent {
 }
 
 /**
- * Tooltip del lienzo (catálogo: factura emitida y cobro; primer uso, la barra lateral contraída). Directiva sobre el
+ * Tooltip (catálogo: factura emitida y cobro; primer uso, la barra lateral contraída). Directiva sobre el
  * elemento que lo dispara, con el primitivo `ngpTooltipTrigger`: aparece al pasar el ratón o al enfocar con el
  * teclado, se cierra con Escape y no tapa al disparador.
  *

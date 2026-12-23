@@ -6,7 +6,7 @@ import { CommandPalette } from './command-palette/command-palette';
 import { Kanban, KanbanCard, type KanbanColumn, type KanbanMove } from './kanban/kanban';
 import { Kbd } from './kbd/kbd';
 
-/** Componentes del CRM (pasos 2.6 y 2.8), sobre Angular Primitives y el lienzo. */
+/** Componentes del CRM (pasos 2.6 y 2.8), sobre Angular Primitives. */
 const meta: Meta = {
   title: 'CRM',
   decorators: [moduleMetadata({ imports: [CommandPalette, Kanban, KanbanCard, Kbd] })],

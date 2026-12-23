@@ -53,7 +53,7 @@ export function injectDialogClose<R>(): (result?: R) => void {
 }
 
 /**
- * Envoltura visual de un diálogo del lienzo: fondo oscurecido, superficie de 480 px con radio 6, título y descripción
+ * Envoltura visual de un diálogo: fondo oscurecido, superficie de 480 px con radio 10, título y descripción
  * enlazados por ARIA (`ngpDialogTitle`, `ngpDialogDescription`), botón de cerrar y acciones al pie
  * (`[dialogActions]`). Aparece con la animación de las capas flotantes.
  *
@@ -83,8 +83,8 @@ export function injectDialogClose<R>(): (result?: R) => void {
         ngpDialog
         class="flex max-h-[calc(100dvh-32px)] w-full max-w-[480px] flex-col overflow-y-auto rounded-lg border border-border bg-surface text-text shadow-pop outline-none data-enter:animate-overlay-in data-exit:animate-overlay-out"
       >
-        <header class="flex items-start justify-between gap-3 px-5 pb-1 pt-4">
-          <h2 ngpDialogTitle class="text-h3">{{ heading() }}</h2>
+        <header class="flex items-start justify-between gap-3 px-6 pb-1 pt-5">
+          <h2 ngpDialogTitle class="wide text-h2">{{ heading() }}</h2>
           <button
             appButton
             type="button"
@@ -99,10 +99,10 @@ export function injectDialogClose<R>(): (result?: R) => void {
           </button>
         </header>
         @if (description()) {
-          <p ngpDialogDescription class="px-5 text-small text-text-2">{{ description() }}</p>
+          <p ngpDialogDescription class="px-6 text-text-2">{{ description() }}</p>
         }
-        <div class="flex flex-col gap-4 px-5 py-4"><ng-content /></div>
-        <footer class="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-3">
+        <div class="flex flex-col gap-4 px-6 py-5"><ng-content /></div>
+        <footer class="flex flex-wrap justify-end gap-2 px-6 pb-5">
           <ng-content select="[dialogActions]" />
         </footer>
       </div>

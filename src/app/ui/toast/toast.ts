@@ -121,7 +121,7 @@ export class Toasts {
 }
 
 /**
- * Un aviso (`ngpToast`): superficie oscura sobre claro y al revés, como en el lienzo. Los errores llevan
+ * Un aviso (`ngpToast`): superficie oscura sobre claro y al revés. Los errores llevan
  * `role="alert"` para anunciarse en cuanto aparecen; el resto entra en la región «status» del gestor.
  * Las variables `--ngp-toast-*` las calcula el primitivo: con ellas se apilan hacia arriba y siguen al dedo.
  */
@@ -131,7 +131,7 @@ export class Toasts {
   hostDirectives: [NgpToast],
   host: {
     class:
-      'absolute bottom-0 right-0 flex w-[min(400px,calc(100vw-32px))] items-start gap-3 rounded-lg bg-text py-3 pl-4 pr-3 text-body text-bg shadow-pop ' +
+      'absolute bottom-0 right-0 flex w-[min(400px,calc(100vw-32px))] items-start gap-3 rounded-r bg-text py-2.5 pl-4 pr-3 text-body text-bg shadow-pop ' +
       'z-(--ngp-toast-z-index) translate-x-(--ngp-toast-swipe-amount-x) ' +
       'translate-y-[calc(var(--ngp-toast-swipe-amount-y)_-_var(--ngp-toast-offset))] ' +
       'transition-[translate,opacity] duration-200 starting:translate-y-4 starting:opacity-0 ' +
@@ -139,13 +139,8 @@ export class Toasts {
     '[attr.role]': 'toast.tone === "error" ? "alert" : null',
   },
   template: `
-    <app-icon
-      [name]="icon"
-      class="mt-0.5"
-      [class.text-ok-bg]="toast.tone === 'success'"
-      [class.text-err-bg]="toast.tone === 'error'"
-    />
-    <span class="flex flex-1 flex-col gap-0.5">
+    <app-icon [name]="icon" class="mt-[7px]" [size]="18" />
+    <span class="flex flex-1 flex-col gap-0.5 py-1.5">
       <span>{{ toast.message }}</span>
       @if (toast.traceId) {
         <span class="num text-micro opacity-80">{{

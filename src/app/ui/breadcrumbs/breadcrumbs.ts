@@ -19,7 +19,7 @@ export interface Breadcrumb {
 }
 
 /**
- * Migas de pan del lienzo (paso 1.10, ficha de empresa) sobre los primitivos `ngpBreadcrumbs` de Angular Primitives:
+ * Migas de pan (paso 1.10, ficha de empresa) sobre los primitivos `ngpBreadcrumbs` de Angular Primitives:
  * navegación con nombre, lista ordenada, separadores ocultos al lector de pantalla y `aria-current="page"` en la
  * última.
  *
@@ -44,9 +44,11 @@ export interface Breadcrumb {
       @for (item of items(); track $index; let last = $last) {
         <li ngpBreadcrumbItem class="flex min-w-0 items-center">
           @if (last || !item.link) {
-            <span ngpBreadcrumbPage class="truncate text-text">{{ item.label }}</span>
+            <span ngpBreadcrumbPage class="truncate">{{ item.label }}</span>
           } @else {
-            <a ngpBreadcrumbLink [routerLink]="item.link" class="truncate">{{ item.label }}</a>
+            <a ngpBreadcrumbLink [routerLink]="item.link" class="truncate font-medium">{{
+              item.label
+            }}</a>
           }
         </li>
         @if (!last) {
