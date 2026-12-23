@@ -85,7 +85,11 @@
       "saved": "Actividad «{{subject}}» guardada.",
       "deleted": "Actividad borrada.",
       "stale": "Otra persona ha cambiado esta actividad mientras la editabas.",
-      "reload": "Cargar la versión actual"
+      "reload": "Cargar la versión actual",
+      "sections": {
+        "what": "Qué y cuándo",
+        "related": "Relacionada con"
+      }
     }
   }
 }

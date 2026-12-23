@@ -28,7 +28,7 @@ import { Checkbox } from '../../ui/checkbox/checkbox';
 import { DataTable, DataTableCell, type DataTableColumn } from '../../ui/data-table/data-table';
 import { Icon, type IconName } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
-import { Panel } from '../../ui/panel/panel';
+import { Segmented, type SegmentedOption } from '../../ui/segmented/segmented';
 import { Select, type SelectOption } from '../../ui/select/select';
 import { Toasts } from '../../ui/toast/toast';
 import { addDays, formatDay, formatTime, formatWhen, localDate, weekStart } from './activity-time';
@@ -44,7 +44,7 @@ export const KIND_ICONS: Record<Activity['kind'], IconName> = {
 };
 
 /**
- * Actividades (paso 2.7), con el estilo del lienzo: una lista con filtros por estado y responsable, o una agenda de la
+ * Actividades (paso 2.7): una lista con filtros por estado y responsable, o una agenda de la
  * semana con un día por columna. Marcar una como hecha es inmediato y se deshace si el servidor no lo acepta. La vista
  * va en la URL (`?vista=agenda`).
  */
@@ -58,40 +58,21 @@ export const KIND_ICONS: Record<Activity['kind'], IconName> = {
     DataTableCell,
     Icon,
     PageHeader,
-    Panel,
     RouterLink,
+    Segmented,
     Select,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <app-page-header
-      [heading]="'activities.list.title' | translate"
-      [breadcrumb]="'activities.breadcrumb' | translate"
-    >
-      <div class="inline-flex" role="group" [attr.aria-label]="'activities.list.view' | translate">
-        <button
-          appButton
-          type="button"
-          class="rounded-r-none"
-          [attr.aria-pressed]="!isAgenda()"
-          [variant]="isAgenda() ? 'secondary' : 'primary'"
-          (click)="setView(null)"
-        >
-          <app-icon name="lucideList" />{{ 'activities.list.list' | translate }}
-        </button>
-        <button
-          appButton
-          type="button"
-          class="-ml-px rounded-l-none"
-          [attr.aria-pressed]="isAgenda()"
-          [variant]="isAgenda() ? 'primary' : 'secondary'"
-          (click)="setView('agenda')"
-        >
-          <app-icon name="lucideCalendar" />{{ 'activities.list.agenda' | translate }}
-        </button>
-      </div>
+    <app-page-header [heading]="'activities.list.title' | translate">
+      <app-segmented
+        [label]="'activities.list.view' | translate"
+        [options]="viewOptions()"
+        [value]="isAgenda() ? 'agenda' : 'lista'"
+        (valueChange)="setView($event)"
+      />
       <a *appCan="'activity:edit'" appButton variant="primary" routerLink="nueva">
         <app-icon name="lucidePlus" />{{ 'activities.list.new' | translate }}
       </a>
@@ -99,52 +80,51 @@ export const KIND_ICONS: Record<Activity['kind'], IconName> = {
 
     <div class="flex flex-wrap items-center gap-2">
       <app-select
-        class="w-56"
+        class="w-60 max-[700px]:w-full"
         [attr.aria-label]="'activities.list.ownerLabel' | translate"
         [options]="ownerOptions()"
         [value]="ownerId()"
         (valueChange)="ownerId.set($any($event))"
       />
-      @if (isAgenda()) {
-        <div class="ml-auto flex items-center gap-1">
-          <button
-            appButton
-            variant="ghost"
-            iconOnly
-            type="button"
-            [attr.aria-label]="'activities.agenda.previous' | translate"
-            (click)="shiftWeek(-7)"
-          >
-            <app-icon name="lucideChevronLeft" />
-          </button>
-          <button appButton variant="ghost" size="sm" type="button" (click)="week.set(thisWeek)">
-            {{ 'activities.agenda.today' | translate }}
-          </button>
-          <button
-            appButton
-            variant="ghost"
-            iconOnly
-            type="button"
-            [attr.aria-label]="'activities.agenda.next' | translate"
-            (click)="shiftWeek(7)"
-          >
-            <app-icon name="lucideChevronRight" />
-          </button>
-        </div>
-      } @else {
-        <app-select
-          class="w-40"
-          [attr.aria-label]="'activities.list.statusLabel' | translate"
+      @if (!isAgenda()) {
+        <app-segmented
+          [label]="'activities.list.statusLabel' | translate"
           [options]="statusOptions()"
-          [value]="statusFilter()"
-          (valueChange)="statusFilter.set($any($event))"
+          [(value)]="statusFilter"
         />
       }
     </div>
 
     @if (isAgenda()) {
-      <section class="flex flex-col gap-3" [attr.aria-label]="weekLabel()">
-        <h2 class="text-h3">{{ weekLabel() }}</h2>
+      <section class="flex flex-col gap-4" [attr.aria-label]="weekLabel()">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h2 class="wide text-h2">{{ weekLabel() }}</h2>
+          <div class="-mr-2 flex items-center gap-1">
+            <button
+              appButton
+              variant="ghost"
+              iconOnly
+              type="button"
+              [attr.aria-label]="'activities.agenda.previous' | translate"
+              (click)="shiftWeek(-7)"
+            >
+              <app-icon name="lucideChevronLeft" />
+            </button>
+            <button appButton variant="ghost" size="sm" type="button" (click)="week.set(thisWeek)">
+              {{ 'activities.agenda.today' | translate }}
+            </button>
+            <button
+              appButton
+              variant="ghost"
+              iconOnly
+              type="button"
+              [attr.aria-label]="'activities.agenda.next' | translate"
+              (click)="shiftWeek(7)"
+            >
+              <app-icon name="lucideChevronRight" />
+            </button>
+          </div>
+        </div>
         @if (agenda.error()) {
           <div class="flex items-center gap-3" role="alert">
             <span>{{ 'activities.agenda.loadError' | translate }}</span>
@@ -153,23 +133,25 @@ export const KIND_ICONS: Record<Activity['kind'], IconName> = {
             </button>
           </div>
         } @else {
-          <ol class="grid grid-cols-7 gap-2 max-[1100px]:grid-cols-1">
+          <ol
+            class="grid grid-cols-7 gap-x-2 border-t border-text max-[1160px]:grid-cols-1 max-[1160px]:divide-y max-[1160px]:divide-border"
+          >
             @for (day of days(); track day.date) {
               <li
-                class="flex min-h-[160px] flex-col gap-2 rounded-lg border border-border bg-surface p-3"
-                [class.border-accent]="day.date === today"
+                class="flex min-w-0 flex-col gap-2 pb-3 min-[1161px]:min-h-[420px]"
                 [attr.aria-label]="day.label"
               >
                 <h3
-                  class="text-small font-semibold"
-                  [class.text-accent-text]="day.date === today"
+                  class="px-2.5 py-2 text-small font-semibold first-letter:uppercase"
+                  [class.bg-mark]="day.date === today"
+                  [class.text-on-mark]="day.date === today"
                   aria-hidden="true"
                 >
                   {{ day.label }}
                 </h3>
                 @for (activity of day.items; track activity.id) {
                   <a
-                    class="flex flex-col gap-0.5 rounded-r border border-border bg-bg p-2 text-small hover:border-border-strong"
+                    class="flex flex-col gap-1 rounded-r bg-surface-2 p-2.5 text-small text-text no-underline transition-colors duration-100 hover:bg-surface-3"
                     [routerLink]="activity.id"
                   >
                     <span class="flex items-center gap-1.5 text-text-2">
@@ -183,7 +165,7 @@ export const KIND_ICONS: Record<Activity['kind'], IconName> = {
                         <span class="sr-only">{{ 'activities.status.done' | translate }}</span>
                       }
                     </span>
-                    <span class="font-medium text-text" [class.line-through]="activity.done">{{
+                    <span class="font-semibold" [class.line-through]="activity.done">{{
                       activity.subject
                     }}</span>
                     @if (related(activity); as text) {
@@ -191,7 +173,9 @@ export const KIND_ICONS: Record<Activity['kind'], IconName> = {
                     }
                   </a>
                 } @empty {
-                  <p class="text-small text-text-3">{{ 'activities.agenda.empty' | translate }}</p>
+                  <p class="px-2.5 text-small text-text-3">
+                    {{ 'activities.agenda.empty' | translate }}
+                  </p>
                 }
               </li>
             }
@@ -199,53 +183,48 @@ export const KIND_ICONS: Record<Activity['kind'], IconName> = {
         }
       </section>
     } @else {
-      <app-panel flush>
-        <app-data-table
-          [columns]="columns()"
-          [rows]="rows()"
-          [rowId]="rowId"
-          [status]="tableStatus()"
-          [traceId]="tableTraceId()"
-          [caption]="'activities.list.caption' | translate"
-          [hasPrevious]="cursors().length > 1"
-          [hasNext]="!!nextCursor()"
-          [summary]="'activities.list.pageCount' | translate: { count: rows().length }"
-          emptyIcon="lucideCalendar"
-          [emptyTitle]="'activities.list.emptyTitle' | translate"
-          [emptyBody]="'activities.list.emptyBody' | translate"
-          (next)="goNext()"
-          (previous)="goPrevious()"
-          (retry)="table.reload()"
-        >
-          <ng-template appCell="done" let-activity>
-            <app-checkbox
-              [checked]="activity.done"
-              [disabled]="!canEdit"
-              [attr.aria-label]="
-                (activity.done ? 'activities.done.unmark' : 'activities.done.mark')
-                  | translate: { subject: activity.subject }
-              "
-              (checkedChange)="toggle(activity, $event)"
-            />
-          </ng-template>
-          <ng-template appCell="subject" let-activity>
-            <a
-              class="font-medium text-text"
-              [class.line-through]="activity.done"
-              [routerLink]="activity.id"
-              >{{ activity.subject }}</a
-            >
-          </ng-template>
-          <ng-template appCell="when" let-activity>
-            <span class="tabular-nums" [class.text-err]="overdue(activity)"
-              >{{ when(activity) }}
-              @if (overdue(activity)) {
-                <span>· {{ 'activities.overdue' | translate }}</span>
-              }
-            </span>
-          </ng-template>
-        </app-data-table>
-      </app-panel>
+      <app-data-table
+        [columns]="columns()"
+        [rows]="rows()"
+        [rowId]="rowId"
+        [status]="tableStatus()"
+        [traceId]="tableTraceId()"
+        [caption]="'activities.list.caption' | translate"
+        [hasPrevious]="cursors().length > 1"
+        [hasNext]="!!nextCursor()"
+        [summary]="'activities.list.pageCount' | translate: { count: rows().length }"
+        emptyIcon="lucideCalendar"
+        [emptyTitle]="'activities.list.emptyTitle' | translate"
+        [emptyBody]="'activities.list.emptyBody' | translate"
+        (next)="goNext()"
+        (previous)="goPrevious()"
+        (retry)="table.reload()"
+      >
+        <ng-template appCell="done" let-activity>
+          <app-checkbox
+            [checked]="activity.done"
+            [disabled]="!canEdit"
+            [attr.aria-label]="
+              (activity.done ? 'activities.done.unmark' : 'activities.done.mark')
+                | translate: { subject: activity.subject }
+            "
+            (checkedChange)="toggle(activity, $event)"
+          />
+        </ng-template>
+        <ng-template appCell="subject" let-activity>
+          <a class="entity" [class.line-through]="activity.done" [routerLink]="activity.id">{{
+            activity.subject
+          }}</a>
+        </ng-template>
+        <ng-template appCell="when" let-activity>
+          <span class="tabular-nums" [class.text-err]="overdue(activity)"
+            >{{ when(activity) }}
+            @if (overdue(activity)) {
+              <span>· {{ 'activities.overdue' | translate }}</span>
+            }
+          </span>
+        </ng-template>
+      </app-data-table>
     }
   `,
 })
@@ -353,6 +332,22 @@ export class ActivitiesPage {
     }) as string;
   });
 
+  protected readonly viewOptions = computed<SegmentedOption[]>(() => {
+    this.language();
+    return [
+      {
+        value: 'lista',
+        label: this.translate.instant('activities.list.list') as string,
+        icon: 'lucideList',
+      },
+      {
+        value: 'agenda',
+        label: this.translate.instant('activities.list.agenda') as string,
+        icon: 'lucideCalendar',
+      },
+    ];
+  });
+
   protected readonly ownerOptions = computed<SelectOption<string>[]>(() => {
     this.language();
     return [
@@ -361,7 +356,7 @@ export class ActivitiesPage {
     ];
   });
 
-  protected readonly statusOptions = computed<SelectOption<ListActivitiesStatus>[]>(() => {
+  protected readonly statusOptions = computed<SegmentedOption<ListActivitiesStatus>[]>(() => {
     this.language();
     return (['pending', 'done', 'all'] as const).map((value) => ({
       value,
@@ -376,12 +371,23 @@ export class ActivitiesPage {
       { id: 'when', header: 'activities.list.columns.when', value: (a) => this.when(a) },
       {
         id: 'kind',
+        secondary: true,
         header: 'activities.list.columns.kind',
         value: (a) => this.translate.instant(`activities.kinds.${a.kind}`) as string,
       },
       { id: 'subject', header: 'activities.list.columns.subject', value: (a) => a.subject },
-      { id: 'related', header: 'activities.list.columns.related', value: (a) => this.related(a) },
-      { id: 'owner', header: 'activities.list.columns.owner', value: (a) => a.ownerName },
+      {
+        id: 'related',
+        secondary: true,
+        header: 'activities.list.columns.related',
+        value: (a) => this.related(a),
+      },
+      {
+        id: 'owner',
+        secondary: true,
+        header: 'activities.list.columns.owner',
+        value: (a) => a.ownerName,
+      },
     ];
   });
 
@@ -393,8 +399,8 @@ export class ActivitiesPage {
     });
   }
 
-  protected setView(view: string | null): void {
-    void this.router.navigate([], { queryParams: { vista: view } });
+  protected setView(view: string): void {
+    void this.router.navigate([], { queryParams: { vista: view === 'agenda' ? view : null } });
   }
 
   protected shiftWeek(days: number): void {
