@@ -6,7 +6,7 @@ import { Shell } from './core/shell/shell';
 import { Button } from './ui/button/button';
 import { Icon } from './ui/icon/icon';
 import { Logo } from './ui/logo/logo';
-import { Toaster } from './ui/toast/toast';
+import { Toaster } from './ui/toast/toaster';
 
 /**
  * Raíz: decide qué se ve según la sesión. Con sesión, el shell; sin ella, la invitación a entrar
@@ -73,7 +73,9 @@ import { Toaster } from './ui/toast/toast';
         </main>
       }
     }
-    <app-toaster />
+    @defer (on idle) {
+      <app-toaster />
+    }
   `,
 })
 export class App {

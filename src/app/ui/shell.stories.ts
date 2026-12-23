@@ -5,7 +5,8 @@ import { moduleMetadata } from '@storybook/angular';
 import { Button } from './button/button';
 import { Icon } from './icon/icon';
 import { NavGroup, Sidebar } from './sidebar/sidebar';
-import { Toaster, Toasts } from './toast/toast';
+import { Toasts } from './toast/toast';
+import { Toaster } from './toast/toaster';
 import { Topbar } from './topbar/topbar';
 
 const groups: NavGroup[] = [
