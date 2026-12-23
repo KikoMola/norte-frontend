@@ -91,8 +91,12 @@
       "chartTitle": "Open amount by stage",
       "goToFunnel": "See the pipeline",
       "empty": "There are no open opportunities. Once you log the first one, you will see how the pipeline is split here.",
-      "loadError": "The pipeline figures could not be loaded."
-    }
+      "loadError": "The pipeline figures could not be loaded.",
+      "title": "Sales pipeline"
+    },
+    "billing": "Invoicing",
+    "goToInvoices": "See invoices",
+    "todayOverdue": "overdue"
   },
   "ui": {
     "table": {
@@ -138,7 +142,7 @@
       "line": "Line {{n}}",
       "product": "Product",
       "productHelp": "Search for a product to fill in the line, or type the description yourself.",
-      "productPlaceholder": "Search by name or reference",
+      "productPlaceholder": "Search product",
       "noProducts": "No product matches",
       "showProducts": "Show products",
       "description": "Description",
@@ -334,6 +338,7 @@
       "newActivity": "Log activity",
       "newInvoice": "New invoice",
       "newCompany": "New company"
-    }
+    },
+    "search": "Search"
   }
 }

@@ -8,19 +8,19 @@ import {
   Injector,
   signal,
 } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Button } from '../../ui/button/button';
 import { Icon } from '../../ui/icon/icon';
 import { Kbd } from '../../ui/kbd/kbd';
+import { Logo } from '../../ui/logo/logo';
 import { NavGroup, Sidebar } from '../../ui/sidebar/sidebar';
 import { Topbar } from '../../ui/topbar/topbar';
 import { type BusinessModule } from '../../api';
 import { type Permission } from '../auth/permissions';
 import { Session } from '../auth/session';
-import { I18n } from '../i18n/i18n';
-import { Theme } from '../theme/theme';
+import { Account } from './account';
 import type { PaletteAction } from './command-palette-dialog';
 
 const COLLAPSED_KEY = 'norte.sidebar.collapsed';
@@ -134,17 +134,30 @@ const PALETTE_ACTIONS: PaletteAction[] = [
 ];
 
 /**
- * Shell de la aplicación (paso 0.28): barra lateral fija y contraíble, barra superior fija y contenido desplazable.
- * La navegación solo muestra lo que existe: Inicio, Empresas, Productos y Ajustes. Los grupos (CRM, Ventas, Operaciones, Finanzas) se
- * irán llenando con cada hito; el cambio de organización, el periodo, las notificaciones y la paleta de comandos
- * no se pintan hasta que funcionen.
+ * Shell de la aplicación (paso 0.28): un marco de piedra con la navegación y, sobre él, la hoja de trabajo. En
+ * escritorio no hay barra superior: la marca, el buscador (Ctrl K), las secciones y la cuenta están en la barra
+ * lateral, y arriba queda la cabecera de cada página con sus acciones. En el móvil, una barra con el menú y el buscador.
+ *
+ * El contenido define `--gutter`, el margen lateral: 40 px, o lo que haga falta para que no pase de 1400 px centrado.
+ * Lo que va a sangre (la cabecera de página, el tablero) lo compensa con márgenes negativos.
  */
 @Component({
   selector: 'app-shell',
-  imports: [Button, Icon, Kbd, RouterOutlet, Sidebar, Topbar, TranslatePipe],
+  imports: [
+    Account,
+    Button,
+    Icon,
+    Kbd,
+    Logo,
+    RouterLink,
+    RouterOutlet,
+    Sidebar,
+    Topbar,
+    TranslatePipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'flex min-h-dvh flex-wrap content-start items-start',
+    class: 'flex min-h-dvh items-start',
     '(document:keydown)': 'shortcut($event)',
   },
   template: `
@@ -154,9 +167,7 @@ const PALETTE_ACTIONS: PaletteAction[] = [
       >{{ 'shell.skipToContent' | translate }}</a
     >
 
-    <div
-      class="sticky top-0 z-20 h-dvh shrink-0 border-r border-border bg-surface max-[900px]:hidden [@media(max-height:720px)]:overflow-y-auto"
-    >
+    <div class="sticky top-0 z-20 h-dvh shrink-0 max-[900px]:hidden">
       <app-sidebar
         [groups]="nav()"
         [(collapsed)]="collapsed"
@@ -164,102 +175,68 @@ const PALETTE_ACTIONS: PaletteAction[] = [
         [homeLabel]="'shell.homeLink' | translate"
         [collapseLabel]="'shell.collapse' | translate"
         [expandLabel]="'shell.expand' | translate"
-      />
-    </div>
-
-    <div class="flex min-h-dvh min-w-0 flex-[999_1_560px] flex-col max-[900px]:min-h-0">
-      <app-topbar>
-        <!-- En el móvil la navegación es un cajón modal (mobile-nav.ts), que se descarga al abrirlo por primera vez. -->
+      >
+        <!-- Paleta de comandos (paso 2.8); también con Ctrl+K. Se descarga al abrirla. -->
         <button
-          appButton
-          variant="ghost"
-          iconOnly
-          class="min-[901px]:hidden"
-          [attr.aria-label]="'shell.openMenu' | translate"
-          aria-haspopup="dialog"
-          (click)="openMenu()"
-        >
-          <app-icon name="lucideMenu" />
-        </button>
-        <!-- Paleta de comandos (paso 2.8), como en el lienzo; también con Ctrl+K. Se descarga al abrirla. -->
-        <button
+          sidebarTop
           type="button"
-          class="flex h-10 min-w-0 flex-[0_1_420px] cursor-pointer items-center gap-2 rounded-r border border-border bg-bg px-3 text-text-2 hover:border-border-strong"
+          class="flex h-9 shrink-0 cursor-pointer items-center gap-2.5 rounded-r border border-border-strong/60 bg-surface text-left text-text-2 transition-colors duration-100 hover:border-border-strong"
+          [class]="collapsed() ? 'w-10 justify-center' : 'w-full pr-1.5 pl-2.5'"
           aria-haspopup="dialog"
           aria-keyshortcuts="Control+K"
           (click)="openPalette()"
         >
-          <app-icon name="lucideSearch" [size]="18" />
-          <span class="min-w-0 flex-1 truncate text-left">{{
-            'palette.placeholder' | translate
-          }}</span>
-          <kbd appKbd class="max-[700px]:hidden">Ctrl K</kbd>
-        </button>
-        <ng-container topbarEnd>
-          <button
-            appButton
-            variant="ghost"
-            iconOnly
-            [attr.aria-label]="
-              (theme.resolved() === 'dark' ? 'topbar.themeToLight' : 'topbar.themeToDark')
-                | translate
-            "
-            (click)="theme.toggle()"
-          >
-            <app-icon [name]="theme.resolved() === 'dark' ? 'lucideSun' : 'lucideMoon'" />
-          </button>
-
-          @let switchLanguageLabel =
-            'topbar.switchLanguage'
-              | translate: { language: ('languages.' + i18n.next() | translate) };
-          <!-- Solo icono: un texto visible distinto del nombre accesible incumple WCAG 2.5.3. -->
-          <button
-            appButton
-            variant="ghost"
-            iconOnly
-            [attr.aria-label]="switchLanguageLabel"
-            [title]="switchLanguageLabel"
-            (click)="switchLanguage()"
-          >
-            <app-icon name="lucideLanguages" />
-          </button>
-
-          @if (session.user(); as user) {
-            <div
-              class="flex items-center gap-2 pl-1 pr-2"
-              [attr.aria-label]="'topbar.account' | translate: { name: displayName() }"
-              role="group"
-            >
-              <span
-                class="inline-grid size-8 shrink-0 place-items-center rounded-full bg-surface-3 text-micro font-semibold text-text"
-                aria-hidden="true"
-                >{{ session.initials() }}</span
-              >
-              <span class="text-small leading-4 max-[600px]:sr-only">
-                <span class="block font-medium">{{ displayName() }}</span>
-                <span class="num text-text-2" [title]="user.tenantId">
-                  {{ 'topbar.tenant' | translate }} {{ user.tenantId.slice(0, 8) }}
-                </span>
-              </span>
-            </div>
+          <app-icon name="lucideSearch" [size]="17" />
+          <span class="sr-only">{{ 'palette.placeholder' | translate }}</span>
+          @if (!collapsed()) {
+            <span class="flex-1" aria-hidden="true">{{ 'palette.search' | translate }}</span>
+            <kbd appKbd aria-hidden="true">Ctrl K</kbd>
           }
+        </button>
+        <app-account sidebarEnd [compact]="collapsed()" />
+      </app-sidebar>
+    </div>
 
-          <button
-            appButton
-            variant="ghost"
-            iconOnly
-            [attr.aria-label]="'topbar.logout' | translate"
-            (click)="session.logout()"
-          >
-            <app-icon name="lucideLogOut" />
-          </button>
-        </ng-container>
+    <div
+      class="@container/main flex min-h-dvh min-w-0 flex-1 flex-col border-border bg-surface min-[901px]:border-l"
+    >
+      <app-topbar class="min-[901px]:hidden">
+        <!-- La navegación es un cajón modal (mobile-nav.ts), que se descarga al abrirlo por primera vez. -->
+        <button
+          appButton
+          variant="ghost"
+          iconOnly
+          [attr.aria-label]="'shell.openMenu' | translate"
+          aria-haspopup="dialog"
+          (click)="openMenu()"
+        >
+          <app-icon name="lucideMenu" [size]="20" />
+        </button>
+        <a
+          routerLink="/"
+          class="flex items-center gap-2 text-text no-underline"
+          [attr.aria-label]="'shell.homeLink' | translate"
+        >
+          <app-logo [size]="24" />
+          <span class="wide text-brand font-bold">{{ 'app.name' | translate }}</span>
+        </a>
+        <button
+          topbarEnd
+          appButton
+          variant="ghost"
+          iconOnly
+          aria-haspopup="dialog"
+          [attr.aria-label]="'palette.placeholder' | translate"
+          (click)="openPalette()"
+        >
+          <app-icon name="lucideSearch" [size]="20" />
+        </button>
       </app-topbar>
 
       <main
         id="main"
         tabindex="-1"
-        class="flex w-full max-w-[1400px] flex-col gap-6 px-8 pb-12 pt-6 outline-none max-[900px]:p-4"
+        class="flex flex-1 flex-col gap-6 px-(--gutter) pb-16 outline-none [--gutter:max(40px,calc((100cqw-1400px)/2))] max-[900px]:gap-5 max-[900px]:pb-10 max-[900px]:[--gutter:16px] [&>router-outlet]:hidden"
       >
         <router-outlet />
       </main>
@@ -268,18 +245,11 @@ const PALETTE_ACTIONS: PaletteAction[] = [
 })
 export class Shell {
   protected readonly session = inject(Session);
-  protected readonly theme = inject(Theme);
-  protected readonly i18n = inject(I18n);
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private paletteOpen = false;
 
   protected readonly collapsed = signal(this.readCollapsed());
-
-  protected readonly displayName = computed(() => {
-    const user = this.session.user();
-    return user?.name || user?.username || '';
-  });
 
   /**
    * Etiquetas como claves de traducción: la barra lateral las traduce y cambian con el idioma. Solo se ve lo que el
@@ -332,10 +302,6 @@ export class Shell {
       import('../../ui/dialog/dialog'),
     ]);
     this.injector.get(Dialogs).open(MobileNav, this.nav(), this.injector);
-  }
-
-  protected switchLanguage(): void {
-    void this.i18n.use(this.i18n.next());
   }
 
   private readCollapsed(): boolean {
