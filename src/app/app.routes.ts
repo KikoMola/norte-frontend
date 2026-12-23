@@ -45,6 +45,24 @@ export const routes: Routes = [
       import('./features/sales/sales.routes').then((m) => m.DELIVERY_NOTES_ROUTES),
   },
   {
+    path: 'pedidos-a-proveedor',
+    canMatch: [requireModule('purchasing'), requirePermission('purchase-order:read')],
+    loadChildren: () =>
+      import('./features/purchasing/purchasing.routes').then((m) => m.PURCHASE_ORDERS_ROUTES),
+  },
+  {
+    path: 'recepciones',
+    canMatch: [requireModule('purchasing'), requirePermission('purchase-order:read')],
+    loadChildren: () =>
+      import('./features/purchasing/purchasing.routes').then((m) => m.GOODS_RECEIPTS_ROUTES),
+  },
+  {
+    path: 'facturas-recibidas',
+    canMatch: [requireModule('purchasing'), requirePermission('supplier-invoice:read')],
+    loadChildren: () =>
+      import('./features/purchasing/purchasing.routes').then((m) => m.SUPPLIER_INVOICES_ROUTES),
+  },
+  {
     path: 'productos',
     canMatch: [requirePermission('product:read')],
     loadChildren: () =>

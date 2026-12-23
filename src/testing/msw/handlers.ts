@@ -20,6 +20,7 @@ import { invoiceHandlers } from './invoices-mock';
 import { opportunityHandlers } from './opportunities-mock';
 import { productHandlers } from './products-mock';
 import { searchHandlers } from './search-mock';
+import { purchasingHandlers } from './purchasing-mock';
 import { salesHandlers } from './sales-mock';
 import { settingsHandlers } from './settings-handlers';
 
@@ -58,6 +59,7 @@ function decodeCursor(cursor: string, sort: string): number | null {
 
 export const handlers = [
   ...settingsHandlers,
+  ...purchasingHandlers,
   ...salesHandlers,
   ...productHandlers,
   ...invoiceHandlers,
