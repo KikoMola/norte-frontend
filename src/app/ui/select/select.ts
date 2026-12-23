@@ -41,9 +41,9 @@ const normalize = (text: string) =>
     .toLocaleLowerCase();
 
 /**
- * Desplegable del lienzo (paso 1.9) sobre el primitivo `ngpSelect` de Angular Primitives: el disparador es un
+ * Desplegable (paso 1.9) sobre el primitivo `ngpSelect` de Angular Primitives: el disparador es un
  * combobox con `aria-activedescendant`, la lista (`ngpSelectDropdown`) se abre en el body con Floating UI y cada
- * opción es un `ngpSelectOption`. Así la lista lleva el estilo del lienzo en lugar de la del sistema operativo.
+ * opción es un `ngpSelectOption`. Así la lista lleva el estilo de Norte en lugar de la del sistema operativo.
  *
  * Teclado: flechas, Inicio y Fin para moverse; Intro o Espacio para abrir y elegir; Escape o Tab para cerrar; y,
  * como en el `<select>` nativo, escribir las primeras letras salta a la opción (con la lista abierta o cerrada).
@@ -93,13 +93,10 @@ const normalize = (text: string) =>
           ngpSelectOption
           [ngpSelectOptionValue]="option.value"
           [ngpSelectOptionDisabled]="!!option.disabled"
-          class="flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-sm px-2.5 data-active:bg-surface-2 data-selected:font-medium data-selected:text-accent-text data-disabled:cursor-default data-disabled:text-text-3"
+          class="flex min-h-9 shrink-0 cursor-pointer items-center gap-2 rounded-sm px-2.5 data-active:bg-surface-2 data-selected:font-semibold data-disabled:cursor-default data-disabled:text-text-3"
         >
           <span class="min-w-0 flex-1 truncate">{{ option.label }}</span>
-          <app-icon
-            name="lucideCheck"
-            class="invisible text-accent-text in-data-selected:visible"
-          />
+          <app-icon name="lucideCheck" class="invisible in-data-selected:visible" />
         </div>
       }
     </div>

@@ -7,8 +7,8 @@ import {
 } from '@angular/core';
 
 /**
- * Lista de datos «etiqueta: valor» del lienzo (paso 1.10, resumen de la ficha). Es un `<dl>` nativo: los lectores de
- * pantalla anuncian cada término con su valor. No tiene comportamiento, así que no lleva primitivo.
+ * Lista de datos «etiqueta: valor» (paso 1.10, resumen de la ficha), con las etiquetas en columna a la izquierda: se
+ * recorre de arriba abajo sin saltos. Es un `<dl>` nativo: los lectores de pantalla anuncian cada término con su valor. No tiene comportamiento, así que no lleva primitivo.
  *
  *   <dl appDescriptionList>
  *     <div appDescription term="NIF" numeric>B46218734</div>
@@ -27,9 +27,10 @@ export class DescriptionList {}
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'div[appDescription]',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'grid grid-cols-[min(38%,180px)_minmax(0,1fr)] items-baseline gap-x-4' },
   template: `
-    <dt class="text-small text-text-2">{{ term() }}</dt>
-    <dd [class.num]="numeric()">
+    <dt class="text-text-2">{{ term() }}</dt>
+    <dd class="min-w-0 wrap-anywhere" [class.num]="numeric()">
       @if (empty()) {
         <span class="text-text-2">{{ emptyText() }}</span>
       } @else {

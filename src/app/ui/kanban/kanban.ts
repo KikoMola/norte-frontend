@@ -46,9 +46,11 @@ export class KanbanCard {
 }
 
 /**
- * Tablero por columnas (paso 2.6, embudo de oportunidades, como en el lienzo). Las tarjetas se arrastran de una columna
+ * Tablero por columnas (paso 2.6, embudo de oportunidades). Las tarjetas se arrastran de una columna
  * a otra y, sin ratón, cada una tiene un botón «Mover» que con ← y → la lleva a la columna anterior o siguiente: es la
  * alternativa por teclado que pide WCAG 2.1.1 y 2.5.7. Cada movimiento se anuncia en una región viva.
+ *
+ * El botón va en la esquina superior derecha de la tarjeta: la primera línea de la plantilla le deja 20 px libres.
  *
  * El tablero no cambia nada: emite `moved` y quien lo usa actualiza sus columnas (y deshace si el servidor falla).
  *
@@ -65,11 +67,11 @@ export class KanbanCard {
   template: `
     <p class="sr-only" [id]="hintId">{{ hint() }}</p>
     <div
-      class="grid auto-cols-[minmax(260px,1fr)] grid-flow-col gap-4 overflow-x-auto pb-2 max-[700px]:auto-cols-[85%]"
+      class="-mx-(--gutter,0px) grid auto-cols-[minmax(212px,1fr)] grid-flow-col gap-3 overflow-x-auto px-(--gutter,0px) pb-2 max-[700px]:auto-cols-[82%]"
     >
       @for (column of columns(); track column.id) {
         <section
-          class="flex min-h-[200px] flex-col gap-3 rounded-lg bg-surface-2 p-3"
+          class="flex min-h-[420px] flex-col gap-3 rounded-lg bg-surface-2 p-2.5"
           [class.outline-2]="dropTarget() === column.id"
           [class.outline-accent]="dropTarget() === column.id"
           [attr.aria-label]="column.title"
@@ -78,23 +80,22 @@ export class KanbanCard {
           (dragleave)="dropTarget.set(null)"
           (drop)="drop($event, column)"
         >
-          <header
-            class="flex items-baseline justify-between gap-2 border-b-2 pb-2"
-            [class.border-ok]="column.tone === 'ok'"
-            [class.border-border-strong]="column.tone !== 'ok'"
-          >
-            <h2 class="text-body font-semibold text-text">
-              {{ column.title }}
-              <span class="font-normal text-text-2 tabular-nums">{{ column.count }}</span>
+          <header class="flex flex-col px-1.5 pt-1" [class.text-ok]="column.tone === 'ok'">
+            <h2 class="flex items-baseline justify-between gap-2 text-body font-semibold">
+              <span class="truncate">{{ column.title }}</span>
+              <span class="num font-medium">{{ column.count }}</span>
             </h2>
             @if (column.total) {
-              <span class="text-small text-text-2 tabular-nums">{{ column.total }}</span>
+              <span class="num text-small" [class.text-text-2]="column.tone !== 'ok'">{{
+                column.total
+              }}</span>
             }
           </header>
           <ul class="flex flex-col gap-2">
             @for (item of column.items; track itemId()(item)) {
               <li
-                class="relative flex flex-col gap-2 rounded-lg border border-border bg-surface p-3 pr-10 hover:border-border-strong"
+                class="group relative flex flex-col gap-2 rounded-r border border-border bg-surface p-3 transition-colors duration-100 hover:border-border-strong"
+                [class.cursor-grab]="column.droppable !== false"
                 [class.opacity-50]="dragging() === itemId()(item)"
                 [attr.draggable]="column.droppable !== false"
                 [attr.data-item]="itemId()(item)"
@@ -108,7 +109,7 @@ export class KanbanCard {
                 @if (column.droppable !== false) {
                   <button
                     type="button"
-                    class="absolute top-2 right-2 inline-flex size-8 cursor-grab items-center justify-center rounded-r text-text-3 hover:bg-surface-2 hover:text-text focus-visible:outline-2 focus-visible:outline-accent"
+                    class="absolute top-1.5 right-1 inline-flex h-8 w-6 cursor-grab items-center justify-center rounded-r text-text-3 hover:bg-surface-3 hover:text-text"
                     [attr.aria-label]="moveLabel()(item)"
                     [attr.aria-describedby]="hintId"
                     [attr.data-move]="itemId()(item)"
@@ -123,7 +124,7 @@ export class KanbanCard {
           @if (column.more) {
             <button
               type="button"
-              class="self-start rounded-r px-2 py-1 text-small text-accent-text hover:bg-surface-3"
+              class="cursor-pointer self-start rounded-r px-2 py-1.5 text-small font-medium text-text hover:bg-surface-3"
               (click)="showMore.emit(column.id)"
             >
               {{ column.more }}

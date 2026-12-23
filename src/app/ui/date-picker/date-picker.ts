@@ -58,7 +58,7 @@ export function parseDate(text: string): string | null {
 }
 
 /**
- * Fecha del lienzo (paso 1.18, editor de factura). Se escribe en el campo («30/11/2026») o se elige en un calendario
+ * Fecha (paso 1.18, editor de factura). Se escribe en el campo («30/11/2026») o se elige en un calendario
  * con los primitivos `ngpDatePicker` y `ngpPopover` de Angular Primitives: rejilla con flechas, Inicio/Fin y Re Pág/Av
  * Pág, semana que empieza en lunes y nombres en el idioma de la interfaz. El valor es la fecha ISO del contrato.
  *
@@ -162,7 +162,7 @@ export function parseDate(text: string): string | null {
                   <button
                     ngpDatePickerDateButton
                     type="button"
-                    class="num grid size-8 cursor-pointer place-items-center rounded-r data-hover:bg-surface-2 data-today:font-semibold data-today:text-accent-text data-outside-month:text-text-3 data-selected:bg-accent data-selected:text-on-accent data-disabled:cursor-default data-disabled:text-text-3 data-focus-visible:outline-2 data-focus-visible:outline-accent"
+                    class="num grid size-8 cursor-pointer place-items-center rounded-r data-hover:bg-surface-2 data-outside-month:text-text-3 data-today:bg-mark data-today:font-semibold data-today:text-on-mark data-selected:bg-accent data-selected:text-on-accent data-disabled:cursor-default data-disabled:text-text-3 data-focus-visible:outline-2 data-focus-visible:outline-accent"
                   >
                     {{ date.getDate() }}
                   </button>

@@ -18,16 +18,16 @@ export interface TotalsRow {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   template: `
-    <dl class="ml-auto flex w-full max-w-[360px] flex-col gap-1.5 text-body">
+    <dl class="ml-auto flex w-full max-w-[380px] flex-col gap-2 text-body">
       @for (row of rows(); track $index) {
         <div class="flex items-baseline justify-between gap-4">
           <dt class="text-text-2">{{ row.label }}</dt>
           <dd class="num whitespace-nowrap">{{ row.amount }}</dd>
         </div>
       }
-      <div class="mt-1 flex items-baseline justify-between gap-4 border-t border-border pt-2.5">
+      <div class="mt-1 flex items-baseline justify-between gap-4 border-t-2 border-text pt-3">
         <dt class="font-semibold">{{ totalLabel() }}</dt>
-        <dd class="num whitespace-nowrap text-h3 font-semibold">{{ total() }}</dd>
+        <dd class="num wide whitespace-nowrap text-h1 font-semibold">{{ total() }}</dd>
       </div>
     </dl>
   `,

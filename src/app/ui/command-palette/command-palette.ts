@@ -46,7 +46,7 @@ export interface CommandGroup {
       <app-icon name="lucideSearch" class="text-text-2" />
       <input
         #field
-        class="h-14 min-w-0 flex-1 bg-transparent text-body text-text outline-none placeholder:text-text-3"
+        class="h-14 min-w-0 flex-1 bg-transparent text-h3 text-text outline-none placeholder:text-text-3"
         type="text"
         role="combobox"
         autocomplete="off"
@@ -75,7 +75,7 @@ export interface CommandGroup {
         @if (group.items.length) {
           <div role="group" [attr.aria-labelledby]="listId + '-g' + g" class="mb-2 last:mb-0">
             <div
-              class="px-2 py-1 font-condensed text-small font-medium text-text-2"
+              class="px-2.5 py-1.5 text-micro font-semibold text-text-2"
               [id]="listId + '-g' + g"
             >
               {{ group.label }}
@@ -83,7 +83,7 @@ export interface CommandGroup {
             @for (item of group.items; track item.id) {
               <div
                 role="option"
-                class="flex cursor-pointer items-center gap-3 rounded-r px-2 py-2 text-text"
+                class="flex cursor-pointer items-center gap-3 rounded-r px-2.5 py-2.5 text-text"
                 [class.bg-accent-soft]="activeId() === optionId(item)"
                 [id]="optionId(item)"
                 [attr.aria-selected]="activeId() === optionId(item)"

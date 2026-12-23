@@ -7,7 +7,7 @@ import { Button } from '../button/button';
 import { Icon } from '../icon/icon';
 
 /**
- * Buscador de barra de herramientas (input-group del lienzo): icono de lupa, 40 px y foco en todo el grupo.
+ * Buscador de barra de herramientas : icono de lupa, 40 px y foco en todo el grupo.
  * Usa los primitivos `ngpSearch`, `ngpInput` y `ngpSearchClear` de Angular Primitives: Escape vacía el texto y el
  * botón de limpiar solo aparece cuando hay algo escrito (fuera del orden de tabulación, como pide el primitivo).
  *

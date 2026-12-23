@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { moduleMetadata } from '@storybook/angular';
 
-import { Panel } from '../panel/panel';
 import { Search } from '../search/search';
 import { DataTable, DataTableColumn } from './data-table';
 
@@ -26,7 +25,7 @@ const rows: Invoice[] = [
 
 const meta: Meta = {
   title: 'Componentes/Tabla de datos',
-  decorators: [moduleMetadata({ imports: [DataTable, Panel, Search] })],
+  decorators: [moduleMetadata({ imports: [DataTable, Search] })],
   args: {
     columns,
     rows,
@@ -41,17 +40,15 @@ const meta: Meta = {
   render: (args) => ({
     props: args,
     template: `
-      <app-panel flush>
         <app-data-table
           [columns]="columns" [rows]="rows" [rowId]="rowId" [status]="status" [sort]="sort"
           [hasNext]="hasNext" [hasPrevious]="hasPrevious" [summary]="summary" [caption]="caption"
           [emptyTitle]="emptyTitle ?? ''" [emptyBody]="emptyBody ?? ''" [traceId]="traceId"
         >
-          <div tableToolbar class="flex border-b border-border px-5 py-3">
+          <div tableToolbar class="flex pb-4">
             <app-search class="max-w-[360px] flex-1" label="Buscar facturas" placeholder="Buscar en facturas" />
           </div>
-        </app-data-table>
-      </app-panel>`,
+        </app-data-table>`,
   }),
 };
 export default meta;

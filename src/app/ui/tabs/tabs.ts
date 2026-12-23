@@ -18,7 +18,7 @@ export interface TabItem {
 }
 
 /**
- * Pestañas del lienzo (paso 1.10, ficha de empresa) sobre los primitivos `ngpTabset`, `ngpTabList`, `ngpTabButton` y
+ * Pestañas (paso 1.10, ficha de empresa) sobre los primitivos `ngpTabset`, `ngpTabList`, `ngpTabButton` y
  * `ngpTabPanel` de Angular Primitives: roles tablist/tab/tabpanel, flechas, Inicio y Fin para moverse, y activación
  * al enfocar. El contenido proyectado se pinta en el panel de la pestaña activa.
  *
@@ -39,23 +39,19 @@ export interface TabItem {
       outputs: ['ngpTabsetValueChange: valueChange'],
     },
   ],
-  host: { class: 'flex flex-col gap-4' },
+  host: { class: 'flex flex-col gap-6' },
   template: `
-    <div
-      ngpTabList
-      class="flex gap-1 overflow-x-auto border-b border-border"
-      [attr.aria-label]="label()"
-    >
+    <div ngpTabList class="flex gap-6 overflow-x-auto" [attr.aria-label]="label()">
       @for (tab of tabs(); track tab.value) {
         <button
           ngpTabButton
           type="button"
           [ngpTabButtonValue]="tab.value"
-          class="-mb-px cursor-pointer whitespace-nowrap rounded-t-r border-b-2 border-transparent px-3 py-2.5 text-body text-text-2 data-hover:text-text data-active:border-accent data-active:font-medium data-active:text-text"
+          class="relative cursor-pointer whitespace-nowrap py-3 text-body font-medium text-text-2 outline-offset-[-2px] data-hover:text-text data-active:text-text data-active:after:absolute data-active:after:inset-x-0 data-active:after:bottom-0 data-active:after:h-[3px] data-active:after:bg-mark"
         >
           {{ tab.label }}
           @if (tab.count !== null && tab.count !== undefined) {
-            <span class="num ml-1 text-small text-text-2">{{ tab.count }}</span>
+            <span class="num ml-1 text-small font-normal text-text-2">{{ tab.count }}</span>
           }
         </button>
       }

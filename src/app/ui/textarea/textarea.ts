@@ -5,7 +5,7 @@ import { Field } from '../field/field';
 import { CONTROL_CLASSES } from '../input/input';
 
 /**
- * Texto largo del lienzo (catálogo: editor de factura y ajustes): mismo borde, foco y estados que app-input, alto
+ * Texto largo (catálogo: editor de factura y ajustes): mismo borde, foco y estados que app-input, alto
  * mínimo de tres líneas y redimensionable solo en vertical. Es un `ngpTextarea` de Angular Primitives, así que
  * dentro de un app-field toma de él su id y sus atributos ARIA.
  *
@@ -15,7 +15,7 @@ import { CONTROL_CLASSES } from '../input/input';
   selector: 'textarea[appTextarea]',
   hostDirectives: [{ directive: NgpTextarea, inputs: ['id', 'disabled'] }],
   host: {
-    class: `min-h-24 resize-y px-3 py-2 leading-normal ${CONTROL_CLASSES}`,
+    class: `min-h-24 w-full resize-y px-3 py-2 leading-normal ${CONTROL_CLASSES}`,
     '[attr.aria-required]': 'field?.required() ? "true" : null',
   },
 })

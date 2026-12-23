@@ -38,7 +38,7 @@ const ICONS: Record<HistoryEvent['action'], IconName> = {
 };
 
 /**
- * Historial de cambios de un registro (paso 1.4), como en la ficha de empresa del lienzo: una línea por cambio con
+ * Historial de cambios de un registro (paso 1.4): una línea por cambio con
  * quién, qué y cuándo, del más reciente al más antiguo. El valor anterior va tachado.
  *
  * No sabe de la API: la feature traduce los nombres de campo y pasa `subject` («la empresa») para las altas y bajas.
@@ -84,7 +84,7 @@ const ICONS: Record<HistoryEvent['action'], IconName> = {
               ></span>
             }
             <span
-              class="grid size-7 shrink-0 place-items-center rounded-full border border-border bg-surface-2 text-text-2"
+              class="grid size-7 shrink-0 place-items-center rounded-full bg-surface-3 text-text-2"
             >
               <app-icon [name]="icons[event.action]" [size]="14" />
             </span>

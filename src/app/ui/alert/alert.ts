@@ -24,7 +24,7 @@ const ICONS: Record<AlertTone, IconName> = {
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'flex items-start gap-3 rounded-lg border px-4 py-3 text-body',
+    class: 'flex flex-wrap items-start gap-3 rounded-r px-4 py-3 text-body',
     '[class]': 'toneClasses()',
     '[attr.role]': 'tone() === "err" || tone() === "warn" ? "alert" : "status"',
   },
@@ -32,9 +32,9 @@ const ICONS: Record<AlertTone, IconName> = {
     <app-icon [name]="icon()" [size]="18" class="mt-px shrink-0" />
     <div class="flex min-w-0 flex-1 flex-col gap-0.5">
       @if (heading()) {
-        <p class="font-medium">{{ heading() }}</p>
+        <p class="font-semibold">{{ heading() }}</p>
       }
-      <div class="text-text-2"><ng-content /></div>
+      <div class="text-text"><ng-content /></div>
     </div>
     <ng-content select="[alertActions]" />
   `,
@@ -48,10 +48,10 @@ export class Alert {
   protected readonly toneClasses = computed(
     () =>
       ({
-        info: 'border-accent-soft bg-accent-soft text-accent-text',
-        ok: 'border-ok-bg bg-ok-bg text-ok',
-        warn: 'border-warn bg-warn-bg text-warn',
-        err: 'border-err-bg bg-err-bg text-err',
+        info: 'bg-info-bg text-info',
+        ok: 'bg-ok-bg text-ok',
+        warn: 'bg-warn-bg text-warn',
+        err: 'bg-err-bg text-err',
       })[this.tone()],
   );
 }

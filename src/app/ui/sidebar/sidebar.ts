@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { NgpButton } from 'ng-primitives/button';
 
 import { Icon, IconName } from '../icon/icon';
+import { Logo } from '../logo/logo';
 import { Tooltip } from '../tooltip/tooltip';
 
 export interface NavItem {
@@ -23,102 +24,100 @@ export interface NavGroup {
 }
 
 /**
- * Barra lateral del lienzo (paso 0.27): 240 px, contraíble a 64 px solo con iconos (Ctrl B).
+ * Barra lateral (paso 0.27): 232 px, contraíble a 64 px solo con iconos (Ctrl B), sobre la piedra del marco. La sección
+ * actual es un bloque amarillo: la flecha que dice «estás aquí».
  * Contraída, las etiquetas siguen disponibles para lectores de pantalla y aparecen como app-tooltip (primitivo
  * `ngpTooltipTrigger`) al pasar el ratón o enfocar con el teclado. El botón de contraer es un `ngpButton`.
+ *
+ * Huecos: `[sidebarTop]` bajo la marca (el buscador) y `[sidebarEnd]` al pie (la cuenta).
  */
 @Component({
   selector: 'app-sidebar',
-  imports: [Icon, NgpButton, RouterLink, RouterLinkActive, Tooltip, TranslatePipe],
+  imports: [Icon, Logo, NgpButton, RouterLink, RouterLinkActive, Tooltip, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    class: 'block h-full',
     '(document:keydown)': 'onKeydown($event)',
   },
   template: `
     <nav
-      class="flex h-full min-h-dvh flex-col gap-1 bg-surface transition-[width] duration-150 max-[900px]:min-h-0 max-[900px]:w-full"
-      [class]="collapsed() ? 'w-16 items-center px-2.5 pb-4 pt-3' : 'w-60 px-3 pb-4 pt-3'"
+      class="flex h-full flex-col overflow-y-auto bg-bg px-3 py-4 transition-[width] duration-150 max-[900px]:w-full"
+      [class]="collapsed() ? 'w-16 items-center' : 'w-58'"
       [attr.aria-label]="label()"
     >
-      <a
-        routerLink="/"
-        class="flex items-center gap-2.5 pb-3.5 pt-1.5 text-text no-underline hover:text-text"
-        [class.px-2]="!collapsed()"
-        [attr.aria-label]="homeLabel()"
+      <div
+        class="mb-4 flex w-full items-center gap-1"
+        [class]="collapsed() ? 'flex-col gap-3' : 'justify-between pl-2'"
       >
-        <span class="grid size-7 shrink-0 place-items-center rounded-r bg-accent text-on-accent">
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3 6 20l6-4 6 4z" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="text-brand font-semibold tracking-[-0.01em]" [class.sr-only]="collapsed()">{{
-          brand()
-        }}</span>
-      </a>
-
-      @for (group of groups(); track $index) {
-        <div
-          class="flex w-full flex-col gap-px py-2"
-          [class.items-center]="collapsed()"
-          [class.border-t]="collapsed() && group.title"
-          [class.border-border]="collapsed()"
+        <a
+          routerLink="/"
+          class="flex min-w-0 items-center gap-2.5 text-text no-underline"
+          [attr.aria-label]="homeLabel()"
         >
-          @if (group.title) {
-            <span
-              class="px-2.5 pb-1.5 pt-1 text-micro font-medium text-text-3"
-              [class.sr-only]="collapsed()"
-              >{{ group.title | translate }}</span
-            >
-          }
-          @for (item of group.items; track item.route) {
-            <a
-              class="relative flex min-h-9 w-full items-center gap-2.5 rounded-r px-2.5 text-body text-text-2 no-underline hover:bg-surface-2 hover:text-text"
-              [class]="collapsed() ? 'min-h-10 w-11 justify-center px-0' : ''"
-              [routerLink]="item.route"
-              routerLinkActive="bg-accent-soft font-medium !text-accent-text"
-              [routerLinkActiveOptions]="{ exact: !!item.exact }"
-              ariaCurrentWhenActive="page"
-              [appTooltip]="item.label | translate"
-              appTooltipPlacement="right"
-              [appTooltipDisabled]="!collapsed()"
-            >
-              <app-icon [name]="item.icon" />
-              <span class="truncate" [class.sr-only]="collapsed()">{{
-                item.label | translate
-              }}</span>
-            </a>
-          }
-        </div>
-      }
-
-      @if (collapsible()) {
-        <div
-          class="mt-auto flex w-full flex-col gap-px border-t border-border pt-2"
-          [class.items-center]="collapsed()"
-        >
+          <app-logo />
+          <span class="wide text-brand font-bold" [class.sr-only]="collapsed()">{{ brand() }}</span>
+        </a>
+        @if (collapsible()) {
           <button
             ngpButton
             type="button"
-            class="relative flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-r border-0 bg-transparent px-2.5 text-left text-body text-text-2 data-hover:bg-surface-2 data-hover:text-text data-press:bg-surface-3"
-            [class]="collapsed() ? 'min-h-10 w-11 justify-center px-0' : ''"
+            class="grid size-8 shrink-0 cursor-pointer place-items-center rounded-r text-text-2 data-hover:bg-surface-3 data-hover:text-text"
             [attr.aria-expanded]="!collapsed()"
-            [appTooltip]="expandLabel()"
+            [attr.aria-label]="collapsed() ? expandLabel() : collapseLabel()"
+            aria-keyshortcuts="Control+B"
+            [appTooltip]="(collapsed() ? expandLabel() : collapseLabel()) + ' · Ctrl B'"
             appTooltipPlacement="right"
-            [appTooltipDisabled]="!collapsed()"
             (click)="toggle()"
           >
             <app-icon [name]="collapsed() ? 'lucidePanelLeftOpen' : 'lucidePanelLeftClose'" />
-            <span class="truncate" [class.sr-only]="collapsed()">{{
-              collapsed() ? expandLabel() : collapseLabel()
-            }}</span>
-            <kbd
-              class="ml-auto rounded-sm border border-b-2 border-border bg-surface px-1.5 py-px font-sans text-micro text-text-2"
-              [class.sr-only]="collapsed()"
-              >Ctrl B</kbd
-            >
           </button>
-        </div>
-      }
+        }
+      </div>
+
+      <ng-content select="[sidebarTop]" />
+
+      <div class="flex w-full flex-col gap-5 pt-5" [class.items-center]="collapsed()">
+        @for (group of groups(); track $index) {
+          <div
+            class="flex w-full flex-col gap-0.5"
+            [class]="
+              collapsed()
+                ? 'items-center ' + ($first ? '' : 'border-t border-border-strong/40 pt-5')
+                : ''
+            "
+          >
+            @if (group.title) {
+              <span
+                class="px-2.5 pb-1 text-micro font-medium text-text-2"
+                [class.sr-only]="collapsed()"
+                >{{ group.title | translate }}</span
+              >
+            }
+            @for (item of group.items; track item.route) {
+              <a
+                class="relative flex h-9 items-center gap-2.5 rounded-r px-2.5 text-body font-medium text-text no-underline transition-colors duration-100 hover:bg-surface-3 max-[900px]:h-11"
+                [class]="collapsed() ? 'w-10 justify-center px-0' : 'w-full'"
+                [routerLink]="item.route"
+                routerLinkActive="!bg-mark font-semibold !text-on-mark"
+                [routerLinkActiveOptions]="{ exact: !!item.exact }"
+                ariaCurrentWhenActive="page"
+                [appTooltip]="item.label | translate"
+                appTooltipPlacement="right"
+                [appTooltipDisabled]="!collapsed()"
+              >
+                <app-icon [name]="item.icon" [size]="17" />
+                <span class="truncate" [class.sr-only]="collapsed()">{{
+                  item.label | translate
+                }}</span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="mt-auto w-full pt-6 empty:hidden">
+        <ng-content select="[sidebarEnd]" />
+      </div>
     </nav>
   `,
 })

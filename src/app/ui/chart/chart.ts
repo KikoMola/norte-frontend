@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  input,
+} from '@angular/core';
 import { barY, defineChart } from '@tanstack/charts';
 import { Chart as TanstackChart } from '@tanstack/charts/angular';
 import { scaleBand } from '@tanstack/charts/scales/band';
@@ -11,9 +17,10 @@ export interface ChartBar {
 }
 
 /**
- * Gráfico de barras del lienzo (paso 1.21, facturación de los últimos seis meses) con TanStack Charts. Barras en el
- * color de acento con esquinas redondeadas y el eje vertical formateado como quien lo usa diga. Para lectores de
- * pantalla lleva un nombre y, debajo, la tabla con los mismos datos (los gráficos no son la única vía al dato).
+ * Gráfico de barras (paso 1.21, facturación de los últimos seis meses) con TanStack Charts. Barras en tinta y, con
+ * `markLast`, la última (el mes en curso) en el amarillo de «estás aquí», con borde de tinta para que se distinga del
+ * papel. Alto fijo: seis barras no necesitan media pantalla. Para lectores de pantalla lleva un nombre y, debajo, la
+ * tabla con los mismos datos (los gráficos no son la única vía al dato).
  *
  *   <app-chart [bars]="bars()" [label]="'Facturado por mes' | translate" [format]="euros" />
  */
@@ -45,23 +52,27 @@ export class Chart {
   readonly bars = input.required<readonly ChartBar[]>();
   /** Nombre accesible del gráfico, ya traducido. */
   readonly label = input.required<string>();
+  /** Destaca la última barra: el periodo en curso. */
+  readonly markLast = input(false, { transform: booleanAttribute });
   /** Formato de los valores del eje y de la tabla. */
   readonly format = input<(value: number) => string>((value) => String(value));
 
   protected readonly options = computed(() => {
-    const bars = [...this.bars()];
+    const last = this.markLast() ? this.bars().length - 1 : -1;
+    const bars = this.bars().map((bar, index) => ({ ...bar, current: index === last }));
     const format = this.format();
     return {
       ariaLabel: this.label(),
-      aspectRatio: 16 / 7,
-      definition: defineChart(({ width }: { width: number }) => ({
+      height: 220,
+      definition: defineChart(() => ({
         marks: [
           barY(bars, {
             x: 'label',
             y: 'value',
-            fill: 'var(--accent)',
-            radius: 3,
-            maxThickness: 48,
+            fill: (bar) => (bar.current ? 'var(--mark)' : 'var(--accent)'),
+            stroke: (bar) => (bar.current ? 'var(--text)' : 'transparent'),
+            strokeWidth: 1.5,
+            maxThickness: 56,
           }),
         ],
         scales: {
@@ -70,7 +81,7 @@ export class Chart {
             scale: scaleLinear,
             nice: true,
             grid: true,
-            axis: { ticks: { count: width < 480 ? 3 : 5, format } },
+            axis: { ticks: { count: 3, format } },
           },
         },
       })),
