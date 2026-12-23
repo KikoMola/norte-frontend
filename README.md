@@ -52,8 +52,8 @@ orval genera el cliente de Angular y los mocks MSW en `src/app/api/generated` an
 
 ## Diseño
 
-Tokens y componentes siguen el lienzo de diseño del proyecto (ver `design/README.md`). Todos los valores están en
-`src/styles/tokens.css`.
+La idea, las reglas y los patrones de pantalla están en `design/README.md`. Todos los valores están en
+`src/styles/tokens.css` y los componentes, en Storybook (`npm run storybook`).
 
 ## Integración continua y despliegue
 

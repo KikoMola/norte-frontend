@@ -1,32 +1,47 @@
 # Diseño
 
-El diseño de Norte vive en un lienzo privado del autor; no se publica en este repositorio.
+Norte se dibuja como una señal del Camino del Norte: tinta sobre piedra y una sola flecha amarilla que dice «estás aquí».
 
-## Qué se ha trasladado al código
+## La idea en tres reglas
 
-**Tokens** (`src/styles/tokens.css`, con los nombres del lienzo):
+1. **La interfaz es neutra.** Marco de piedra, hoja blanca continua, texto y acción principal en tinta. Los colores
+   verde, ámbar, rojo y azul hablan solo del estado de los datos (cobrada, vencida…), siempre junto a un texto.
+2. **El amarillo (`mark`) significa «estás aquí» y nada más**: la sección abierta, la pestaña activa, el día de hoy, el
+   mes en curso, la etapa de una oportunidad. No es un color de botones ni de adorno. Fuera de la aplicación (logo,
+   icono y pantalla de acceso) es la marca.
+3. **La jerarquía la dan la tipografía y los filetes, no las cajas.** Cada sección empieza con un filete de tinta y un
+   título. Solo llevan caja los documentos (la factura emitida), las tarjetas que se arrastran y lo que flota.
 
-- Color en claro y oscuro (`data-theme`): `bg`, `surface`, `surface-2`, `surface-3`, `text`, `text-2`, `text-3`,
-  `border`, `border-strong`, un único acento petróleo (`accent`, `accent-hover`, `on-accent`, `accent-soft`,
-  `accent-text`) y estados `ok`, `warn`, `err`, `neu` con sus fondos. Todos cumplen contraste WCAG AA.
-- Radios de 3, 4 y 6 px.
-- IBM Plex Sans 400/500/600 y Plex Sans Condensed 500/600, autoalojadas con @fontsource.
-- Escala tipográfica 32/40, 24/32, 20/28, 16/24, 14/20, 13/18, 12/16 y condensada 13/16 (solo cabeceras de tabla).
-- Sombra solo en superficies flotantes; el resto usa bordes.
+## Tokens (`src/styles/tokens.css`)
 
-**Principios aplicados:** cifras tabulares alineadas a la derecha, estados siempre con texto (nunca solo color),
-controles de 40 px, 32 px en tablas y barras de herramientas, filas de 44 px.
+- **Color**, en claro y oscuro (`data-theme`): superficies `bg` (marco), `surface` (hoja), `surface-2`, `surface-3`;
+  tinta `text`, `text-2`, `text-3`; `border` y `border-strong`; acción `accent`, `accent-hover`, `on-accent`,
+  `accent-soft`, `accent-text`; marca `mark`, `mark-soft`, `on-mark`; estados `ok`, `warn`, `err`, `info`, `neu` con su
+  fondo `-bg`. Las combinaciones en uso cumplen contraste WCAG AA.
+- **Tipografía**: Archivo Variable, autoalojada con @fontsource. El texto va a su anchura normal; títulos y cifras
+  importantes se ensanchan con la utilidad `wide`, como la rotulación de una señal. Cifras tabulares con `num`.
+- **Escala**: `display` 40/44, `figure` 28/34, `h1` 24/30, `h2` 19/26, `h3` 15/22, `body` 14/20, `small` 13/18,
+  `micro` 12/16.
+- **Radios**: 3 px en insignias y casillas, 6 px en controles, 10 px en superficies flotantes y documentos.
+- **Sombra** solo en lo que flota (diálogos, listas, avisos).
+- **Medidas**: controles de 40 px y 32 px dentro de tablas; filas de 48 px; barra lateral de 232 px y 64 px contraída.
 
-**Componentes del hito 0** (`src/app/ui`): botón, campo, input, panel, cabecera de página, buscador, tabla de datos,
-aviso, barra lateral (240 px y contraída a 64 px) y barra superior (60 px).
+## Patrones de pantalla
 
-**Pantallas:** shell (barra lateral y superior), listado de empresas limitado a los campos del contrato y alta de
-empresa. El inicio, la ficha de empresa y el resto llegan con sus hitos. La pantalla de acceso no es de Angular:
-la sirve Keycloak con su propio tema.
+- **Marco**: en escritorio no hay barra superior; marca, buscador (Ctrl K), secciones y cuenta van en la barra lateral.
+  Por debajo de 900 px hay una barra superior y la navegación pasa a un cajón.
+- **Cabecera de página** (`app-page-header`): se queda fija al desplazar, con las acciones a mano. Una sola acción
+  principal por pantalla.
+- **Listados** (`app-data-table`): sin caja, con las cifras a la derecha. Hasta cuatro filtros excluyentes van en un
+  control segmentado (`app-segmented`), a la vista; con más, `app-select`. Por debajo de 700 px las columnas `secondary`
+  se pliegan como segunda línea de la anterior: no se oculta ningún dato.
+- **Formularios**: secciones `app-panel split`, con el título a la izquierda y los campos a la derecha. Las acciones
+  (`app-form-actions`) quedan fijas abajo, a la izquierda y con la principal primero.
+- **Factura emitida**: el documento a la izquierda; el cobro, sus movimientos y el registro a la derecha.
+- **Oportunidad**: el recorrido por etapas (`app-steps`), las cifras clave (`app-figures`) y después los datos.
+- **Comparar categorías**: barras horizontales con la cifra escrita (`app-bar-list`). El gráfico de columnas se reserva
+  para la evolución en el tiempo.
 
-**Hito 2 (CRM):** el embudo de oportunidades sigue el tablero del lienzo (columnas con total, tarjetas con título,
-empresa, importe, cierre previsto y responsable, «Ganadas este mes»). Lo que el lienzo no dibujaba (ficha y formulario
-de oportunidad, tabla, ajustes de etapas, diálogos de ganar y perder, actividades con su agenda semanal, «Tus tareas
-de hoy» y el inicio comercial) se ha resuelto en código con los mismos componentes, tokens y patrones. La barra
-superior lleva el buscador con «Ctrl K» del lienzo, que abre la paleta de comandos. Componentes nuevos: `app-kanban`
-(con alternativa por teclado para mover entre columnas), `app-command-palette` y `app-kbd`.
+## Fuera de este repositorio
+
+La página donde se escribe la contraseña no es de Angular: la sirve Keycloak con su propio tema, en norte-backend.
