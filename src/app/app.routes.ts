@@ -29,6 +29,22 @@ export const routes: Routes = [
       import('./features/activities/activities.routes').then((m) => m.ACTIVITIES_ROUTES),
   },
   {
+    path: 'presupuestos',
+    canMatch: [requireModule('sales'), requirePermission('quote:read')],
+    loadChildren: () => import('./features/sales/sales.routes').then((m) => m.QUOTES_ROUTES),
+  },
+  {
+    path: 'pedidos',
+    canMatch: [requireModule('sales'), requirePermission('sales-order:read')],
+    loadChildren: () => import('./features/sales/sales.routes').then((m) => m.SALES_ORDERS_ROUTES),
+  },
+  {
+    path: 'albaranes',
+    canMatch: [requireModule('sales'), requirePermission('sales-order:read')],
+    loadChildren: () =>
+      import('./features/sales/sales.routes').then((m) => m.DELIVERY_NOTES_ROUTES),
+  },
+  {
     path: 'productos',
     canMatch: [requirePermission('product:read')],
     loadChildren: () =>

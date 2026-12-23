@@ -84,7 +84,8 @@
       "activities": "Actividades",
       "activitiesEmpty": "Aún no hay actividades.",
       "logActivity": "Registrar actividad",
-      "path": "Recorrido por el embudo"
+      "path": "Recorrido por el embudo",
+      "quote": "Crear presupuesto"
     },
     "win": {
       "title": "Dar por ganada «{{title}}»",

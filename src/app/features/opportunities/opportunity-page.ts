@@ -96,6 +96,15 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
             <a appButton [routerLink]="['/oportunidades', deal.id, 'editar']">
               <app-icon name="lucidePencil" />{{ 'opportunities.detail.edit' | translate }}
             </a>
+            @if (canQuote()) {
+              <a
+                appButton
+                routerLink="/presupuestos/nuevo"
+                [queryParams]="{ oportunidad: deal.id, cliente: deal.companyId }"
+              >
+                <app-icon name="lucideFileText" />{{ 'opportunities.detail.quote' | translate }}
+              </a>
+            }
             <button appButton type="button" (click)="lose()">
               <app-icon name="lucideCircleX" />{{ 'opportunities.detail.lose' | translate }}
             </button>
@@ -180,6 +189,9 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
 })
 export class OpportunityPage {
   protected readonly session = inject(Session);
+  protected readonly canQuote = computed(
+    () => this.session.hasModule('sales') && this.session.can('quote:edit'),
+  );
   private readonly api = inject(OpportunitiesService);
   private readonly dialogs = inject(Dialogs);
   private readonly toasts = inject(Toasts);

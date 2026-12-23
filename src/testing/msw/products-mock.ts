@@ -51,6 +51,30 @@ export function seedProducts(): Product[] {
       'month',
       '120.00',
     ),
+    product(
+      '5e0c0000-0000-4000-8000-000000000004',
+      'CEM-25',
+      'Saco de cemento de 25 kg',
+      'product',
+      'unit',
+      '6.80',
+    ),
+    product(
+      '5e0c0000-0000-4000-8000-000000000005',
+      'TUB-40',
+      'Tubo de PVC de 40 mm',
+      'product',
+      'm',
+      '3.25',
+    ),
+    product(
+      '5e0c0000-0000-4000-8000-000000000006',
+      'PIN-15',
+      'Pintura plástica blanca de 15 l',
+      'product',
+      'unit',
+      '54.90',
+    ),
   ];
 }
 

@@ -5,7 +5,7 @@ import type {
   InvoiceDraftInput,
   InvoicePaymentInput,
   InvoiceSummary,
-  InvoiceTaxLine,
+  DocumentTaxLine,
   Problem,
   ValidationError,
 } from '../../app/api';
@@ -62,7 +62,7 @@ function rateOn(taxTypeId: string | null | undefined, date: string) {
 }
 
 /** Calcula líneas, desglose y totales con los porcentajes vigentes en la fecha (ADR 0010). */
-function price(input: InvoiceDraftInput) {
+export function price(input: InvoiceDraftInput) {
   const groups = new Map<string, { vat: string; surcharge: string; base: bigint }>();
   const lines = input.lines.map((line) => {
     const rate = rateOn(line.taxTypeId, input.issueDate);
@@ -85,7 +85,7 @@ function price(input: InvoiceDraftInput) {
       base: money(base),
     };
   });
-  const taxes: InvoiceTaxLine[] = [];
+  const taxes: DocumentTaxLine[] = [];
   let base = 0n;
   let vat = 0n;
   let surcharge = 0n;
@@ -271,6 +271,13 @@ function save(invoice: Invoice) {
   return withPaymentState(invoice);
 }
 
+/** Un borrador nuevo; también lo usan los pedidos de venta al facturarse. */
+export function createDraft(input: InvoiceDraftInput): Invoice {
+  const invoice = save(draftFrom(crypto.randomUUID(), input));
+  db.invoiceVersions[invoice.id] = 0;
+  return invoice;
+}
+
 const notFound = () => problem(404, 'invoice.not_found', 'No existe la factura');
 const notDraft = () =>
   problem(409, 'invoice.not_draft', 'La factura ya está emitida y no se puede cambiar');
@@ -346,8 +353,7 @@ export const invoiceHandlers = [
     if (errors.length) {
       return problem(422, 'validation', 'Datos no válidos', errors);
     }
-    const invoice = save(draftFrom(crypto.randomUUID(), body));
-    db.invoiceVersions[invoice.id] = 0;
+    const invoice = createDraft(body);
     return HttpResponse.json(invoice, {
       status: 201,
       headers: { ETag: etag(invoice), Location: `${API}/${invoice.id}` },
