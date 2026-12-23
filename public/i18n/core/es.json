@@ -91,8 +91,12 @@
       "chartTitle": "Importe abierto por etapa",
       "goToFunnel": "Ver el embudo",
       "empty": "No hay oportunidades abiertas. Cuando registres la primera, verás aquí cómo se reparte el embudo.",
-      "loadError": "No se han podido cargar las cifras del embudo."
-    }
+      "loadError": "No se han podido cargar las cifras del embudo.",
+      "title": "Embudo de ventas"
+    },
+    "billing": "Facturación",
+    "goToInvoices": "Ver las facturas",
+    "todayOverdue": "atrasada"
   },
   "ui": {
     "table": {
@@ -138,7 +142,7 @@
       "line": "Línea {{n}}",
       "product": "Producto",
       "productHelp": "Busca un producto para rellenar la línea, o escribe la descripción a mano.",
-      "productPlaceholder": "Buscar por nombre o referencia",
+      "productPlaceholder": "Buscar producto",
       "noProducts": "Ningún producto coincide",
       "showProducts": "Ver productos",
       "description": "Descripción",
@@ -334,6 +338,7 @@
       "newActivity": "Registrar actividad",
       "newInvoice": "Nueva factura",
       "newCompany": "Nueva empresa"
-    }
+    },
+    "search": "Buscar"
   }
 }

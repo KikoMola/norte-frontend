@@ -7,6 +7,7 @@ import { filter } from 'rxjs';
 
 import { injectDialogClose, injectDialogData } from '../../ui/dialog/dialog';
 import { type NavGroup, Sidebar } from '../../ui/sidebar/sidebar';
+import { Account } from './account';
 
 /**
  * Navegación del móvil (por debajo de 900 px): la barra lateral en un cajón modal de Angular Primitives (`ngpDialog`),
@@ -15,7 +16,7 @@ import { type NavGroup, Sidebar } from '../../ui/sidebar/sidebar';
  */
 @Component({
   selector: 'app-mobile-nav',
-  imports: [NgpDialog, NgpDialogOverlay, Sidebar, TranslatePipe],
+  imports: [Account, NgpDialog, NgpDialogOverlay, Sidebar, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
@@ -24,7 +25,7 @@ import { type NavGroup, Sidebar } from '../../ui/sidebar/sidebar';
     >
       <div
         ngpDialog
-        class="fixed inset-y-0 left-0 flex w-60 max-w-[85vw] flex-col overflow-y-auto border-r border-border bg-surface shadow-pop outline-none data-enter:animate-drawer-in data-exit:animate-drawer-out"
+        class="fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-bg shadow-pop outline-none data-enter:animate-drawer-in data-exit:animate-drawer-out"
         [attr.aria-label]="'shell.nav.label' | translate"
       >
         <app-sidebar
@@ -34,7 +35,9 @@ import { type NavGroup, Sidebar } from '../../ui/sidebar/sidebar';
           [homeLabel]="'shell.homeLink' | translate"
           [collapseLabel]="'shell.collapse' | translate"
           [expandLabel]="'shell.expand' | translate"
-        />
+        >
+          <app-account sidebarEnd />
+        </app-sidebar>
       </div>
     </div>
   `,
