@@ -7,41 +7,44 @@ import { OpportunitiesService } from '../../api';
 import { I18n } from '../../core/i18n/i18n';
 import { formatMoney } from '../../core/i18n/format';
 import { Alert } from '../../ui/alert/alert';
-import { Chart, type ChartBar } from '../../ui/chart/chart';
+import { BarList, type BarListItem } from '../../ui/bar-list/bar-list';
 import { type Figure, Figures } from '../../ui/figures/figures';
 import { Panel } from '../../ui/panel/panel';
 
 /**
  * Inicio comercial (paso 2.9): el embudo abierto, su ponderado por probabilidad y lo ganado este mes, y el importe
- * abierto de cada etapa. El inicio solo lo pinta con el CRM contratado y permiso para ver oportunidades.
+ * abierto de cada etapa, en su orden. El inicio solo lo pinta con el CRM contratado y permiso para ver oportunidades.
  */
 @Component({
   selector: 'app-crm-summary',
-  imports: [Alert, Chart, Figures, Panel, RouterLink, TranslatePipe],
+  imports: [Alert, BarList, Figures, Panel, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex flex-col gap-6' },
+  host: { class: 'block' },
   template: `
-    @if (summary.error()) {
-      <app-alert tone="err">{{ 'home.crm.loadError' | translate }}</app-alert>
-    } @else if (summary.hasValue()) {
-      <section [attr.aria-label]="'home.crm.figuresLabel' | translate">
-        <app-figures [figures]="figures()" />
-      </section>
-      <app-panel [heading]="'home.crm.chartTitle' | translate">
-        <a panelActions class="text-small" routerLink="/oportunidades">{{
-          'home.crm.goToFunnel' | translate
-        }}</a>
-        @if (hasOpen()) {
-          <app-chart
-            [bars]="bars()"
-            [label]="'home.crm.chartTitle' | translate"
-            [format]="axisMoney()"
-          />
-        } @else {
-          <p class="text-text-2">{{ 'home.crm.empty' | translate }}</p>
-        }
-      </app-panel>
-    }
+    <app-panel [heading]="'home.crm.title' | translate">
+      <a panelActions class="text-small font-medium" routerLink="/oportunidades">{{
+        'home.crm.goToFunnel' | translate
+      }}</a>
+      @if (summary.error()) {
+        <app-alert tone="err">{{ 'home.crm.loadError' | translate }}</app-alert>
+      } @else if (summary.hasValue()) {
+        <div class="flex flex-col gap-7 pt-2">
+          <section [attr.aria-label]="'home.crm.figuresLabel' | translate">
+            <app-figures [figures]="figures()" />
+          </section>
+          @if (hasOpen()) {
+            <div class="flex flex-col gap-1">
+              <h3 class="text-small font-medium text-text-2">
+                {{ 'home.crm.chartTitle' | translate }}
+              </h3>
+              <app-bar-list [items]="stages()" />
+            </div>
+          } @else {
+            <p class="max-w-[60ch] text-text-2">{{ 'home.crm.empty' | translate }}</p>
+          }
+        </div>
+      }
+    </app-panel>
   `,
 })
 export class CrmSummary {
@@ -77,21 +80,16 @@ export class CrmSummary {
     ];
   });
 
-  protected readonly bars = computed<ChartBar[]>(() =>
-    (this.summary.value()?.stages ?? []).map((stage) => ({
+  protected readonly stages = computed<BarListItem[]>(() => {
+    const language = this.i18n.current();
+    return (this.summary.value()?.stages ?? []).map((stage) => ({
+      id: stage.stageId,
       label: stage.stageName,
+      detail: String(stage.count),
       value: Number(stage.amount.amount),
-    })),
-  );
-
-  protected readonly hasOpen = computed(() => this.bars().some((bar) => bar.value > 0));
-
-  protected readonly axisMoney = computed(() => {
-    const format = new Intl.NumberFormat(this.i18n.current(), {
-      style: 'currency',
-      currency: 'EUR',
-      maximumFractionDigits: 0,
-    });
-    return (value: number) => format.format(value);
+      text: formatMoney(stage.amount, language),
+    }));
   });
+
+  protected readonly hasOpen = computed(() => this.stages().some((stage) => stage.value > 0));
 }
