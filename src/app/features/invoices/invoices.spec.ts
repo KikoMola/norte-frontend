@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseDate } from '../../ui/date-picker/date-picker';
-import { invoiceState, toContractNumber, toFieldNumber, totalsRows } from './invoice-format';
+import { totalsRows } from '../../core/documents/document-format';
+import { toContractNumber, toFieldNumber, toFieldQuantity } from '../../core/i18n/formatter';
+import { invoiceState } from './invoice-format';
 
 const eur = (amount: string) => ({ amount, currency: 'EUR' });
 
@@ -50,15 +52,7 @@ describe('totalsRows', () => {
           { kind: 'vat', rate: '21', base: eur('554.25'), amount: eur('116.39') },
           { kind: 'withholding', rate: '15', base: eur('554.25'), amount: eur('83.14') },
         ],
-        totals: {
-          base: eur('554.25'),
-          vat: eur('116.39'),
-          surcharge: eur('0.00'),
-          withholding: eur('83.14'),
-          total: eur('587.50'),
-          paid: eur('0.00'),
-          outstanding: eur('587.50'),
-        },
+        totals: { base: eur('554.25') },
       },
       translate,
       'es',
@@ -68,7 +62,7 @@ describe('totalsRows', () => {
       '116,39 €',
       '-83,14 €',
     ]);
-    expect(rows[1].label).toContain('invoices.totals.vat');
+    expect(rows[1].label).toContain('documents.totals.vat');
     expect(rows[1].label).toContain('554,25');
   });
 });
@@ -79,5 +73,7 @@ describe('números de los campos', () => {
     expect(toContractNumber('45.00')).toBe('45.00');
     expect(toFieldNumber('18.50', 'es')).toBe('18,50');
     expect(toFieldNumber('18.50', 'en')).toBe('18.50');
+    expect(toFieldQuantity('10.5000', 'es')).toBe('10,5');
+    expect(toFieldQuantity('120', 'es')).toBe('120');
   });
 });

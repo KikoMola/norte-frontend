@@ -17,7 +17,34 @@
     "newOpportunity": "Nueva oportunidad",
     "opportunityStages": "Etapas del embudo",
     "activities": "Actividades",
-    "newActivity": "Registrar actividad"
+    "newActivity": "Registrar actividad",
+    "quotes": "Presupuestos",
+    "newQuote": "Nuevo presupuesto",
+    "salesOrders": "Pedidos de venta",
+    "newSalesOrder": "Nuevo pedido",
+    "deliveryNotes": "Albaranes",
+    "priceLists": "Tarifas",
+    "newPriceList": "Nueva tarifa",
+    "productFamilies": "Familias",
+    "purchaseOrders": "Pedidos a proveedor",
+    "newPurchaseOrder": "Nuevo pedido a proveedor",
+    "goodsReceipts": "Recepciones",
+    "supplierInvoices": "Facturas recibidas",
+    "newSupplierInvoice": "Nueva factura recibida",
+    "treasury": "Tesorería",
+    "dueItems": "Vencimientos",
+    "bankAccounts": "Bancos",
+    "batches": "Remesas",
+    "mandates": "Mandatos",
+    "journal": "Libro diario",
+    "newJournalEntry": "Nuevo asiento",
+    "accounts": "Plan de cuentas",
+    "ledger": "Libro mayor",
+    "trialBalance": "Sumas y saldos",
+    "fiscalYears": "Ejercicios",
+    "stock": "Existencias",
+    "stockMovements": "Movimientos de almacén",
+    "warehouses": "Almacenes"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -28,13 +55,25 @@
       "companies": "Empresas",
       "groups": {
         "crm": "CRM",
-        "sales": "Ventas"
+        "sales": "Ventas",
+        "purchasing": "Compras",
+        "catalog": "Catálogo",
+        "finance": "Finanzas"
       },
       "settings": "Ajustes",
       "products": "Productos",
       "invoices": "Facturas",
       "opportunities": "Oportunidades",
-      "activities": "Actividades"
+      "activities": "Actividades",
+      "quotes": "Presupuestos",
+      "salesOrders": "Pedidos",
+      "deliveryNotes": "Albaranes",
+      "purchaseOrders": "Pedidos a proveedor",
+      "goodsReceipts": "Recepciones",
+      "supplierInvoices": "Facturas recibidas",
+      "inventory": "Inventario",
+      "treasury": "Tesorería",
+      "accounting": "Contabilidad"
     },
     "collapse": "Contraer menú",
     "expand": "Expandir menú",
@@ -136,7 +175,8 @@
     },
     "breadcrumb": "Migas de pan",
     "dialog": {
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "cancel": "Cancelar"
     },
     "lines": {
       "line": "Línea {{n}}",
@@ -154,7 +194,7 @@
       "base": "Base",
       "remove": "Quitar la línea {{n}}",
       "add": "Añadir línea",
-      "empty": "La factura todavía no tiene líneas."
+      "empty": "El documento todavía no tiene líneas."
     }
   },
   "errors": {
@@ -238,6 +278,177 @@
     },
     "mail": {
       "delivery_failed": "El servidor de correo no ha aceptado el mensaje. Vuelve a intentarlo en unos minutos."
+    },
+    "quote": {
+      "closed": "El presupuesto ya está aceptado o rechazado y no se puede cambiar.",
+      "not_draft": "El presupuesto ya se ha enviado y no se puede borrar.",
+      "not_found": "El presupuesto no existe.",
+      "valid_until": {
+        "before_date": "La validez no puede acabar antes de la fecha del presupuesto."
+      }
+    },
+    "sales_order": {
+      "not_found": "El pedido no existe.",
+      "in_progress": "El pedido ya tiene algo entregado o facturado.",
+      "cancelled": "El pedido está cancelado.",
+      "nothing_to_invoice": "No hay nada pendiente de facturar: entrega antes la mercancía."
+    },
+    "delivery_note": {
+      "invoiced": "El albarán ya está facturado y no se puede anular.",
+      "voided": "El albarán ya está anulado."
+    },
+    "delivery": {
+      "before_order": "No puede ser anterior a la fecha del pedido."
+    },
+    "order_line": {
+      "exceeds": "No puede pasar de lo pendiente.",
+      "unknown": "Esa línea no es de este pedido."
+    },
+    "price_list": {
+      "not_found": "La tarifa no existe.",
+      "name": {
+        "duplicate": "Ya hay una tarifa con ese nombre."
+      },
+      "rule": {
+        "target": "Elige un producto o una familia.",
+        "value": "Pon un precio o un descuento.",
+        "duplicate": "Ya hay una regla para lo mismo."
+      }
+    },
+    "product_family": {
+      "in_use": "Hay productos o tarifas que usan una de las familias que has quitado.",
+      "name": {
+        "duplicate": "Ya hay una familia con ese nombre."
+      },
+      "unknown": "Esa familia no existe."
+    },
+    "purchase": {
+      "supplier": {
+        "invalid": "Elige un proveedor de la lista."
+      }
+    },
+    "purchase_order": {
+      "not_draft": "El pedido ya se ha enviado y no se puede borrar.",
+      "not_sent": "Envía el pedido antes de recibirlo.",
+      "in_progress": "El pedido ya tiene algo recibido o facturado.",
+      "cancelled": "El pedido está cancelado.",
+      "not_found": "El pedido no existe."
+    },
+    "goods_receipt": {
+      "voided": "La recepción ya está anulada."
+    },
+    "supplier_invoice": {
+      "number": {
+        "duplicate": "Ya hay una factura de este proveedor con ese número."
+      },
+      "order": {
+        "invalid": "Ese pedido no es de este proveedor."
+      },
+      "not_draft": "La factura ya está registrada y no se puede cambiar.",
+      "not_registered": "La factura no está registrada.",
+      "paid": "La factura tiene pagos: deshazlos antes de anularla.",
+      "not_found": "La factura no existe."
+    },
+    "due_item": {
+      "in_batch": "Está en una remesa sin cobrar.",
+      "not_found": "El vencimiento no existe."
+    },
+    "bank_account": {
+      "iban": {
+        "duplicate": "Ya hay una cuenta con ese IBAN."
+      }
+    },
+    "bank_statement": {
+      "invalid": "El fichero no es un extracto Norma 43 válido.",
+      "other_account": "El extracto es de otra cuenta."
+    },
+    "bank_transaction": {
+      "not_pending": "El movimiento ya está conciliado o apartado.",
+      "pending": "El movimiento ya está pendiente."
+    },
+    "iban": {
+      "invalid": "El IBAN no es válido. Revisa los dígitos."
+    },
+    "bic": {
+      "invalid": "El BIC no es válido."
+    },
+    "mandate": {
+      "reference": {
+        "duplicate": "Ya hay un mandato con esa referencia.",
+        "invalid": "Hasta 35 letras, números y guiones."
+      },
+      "revoked": "El mandato ya está revocado."
+    },
+    "batch": {
+      "settled": "La remesa ya está cobrada.",
+      "item": {
+        "changed": "Una factura de la remesa ya se ha cobrado por otro lado.",
+        "not_collected": "Ese recibo no está cobrado o ya se devolvió.",
+        "invalid": "Alguno de los recibos ya no se puede remesar.",
+        "no_mandate": "Uno de los clientes no tiene mandato en vigor."
+      },
+      "reconciled": "La remesa ya está conciliada con otro movimiento.",
+      "returned": "No se puede deshacer: la remesa tiene recibos devueltos.",
+      "creditor_id": {
+        "missing": "A la cuenta le falta el identificador de acreedor."
+      },
+      "charge_date": {
+        "past": "La fecha de cargo no puede haber pasado."
+      }
+    },
+    "account": {
+      "code": {
+        "duplicate": "Ya hay una cuenta con ese código.",
+        "invalid": "El código tiene que ser numérico, de 3 a 10 cifras, y empezar por 1 a 7."
+      },
+      "automatic": "Es una cuenta que usa el sistema y no se puede archivar.",
+      "not_found": "La cuenta no existe."
+    },
+    "journal_entry": {
+      "unbalanced": "El debe y el haber no suman lo mismo.",
+      "date": {
+        "locked": "El periodo está cerrado en esa fecha."
+      },
+      "lines": {
+        "count": "Un asiento necesita al menos dos líneas."
+      },
+      "amount": {
+        "invalid": "Pon un importe en el debe o en el haber."
+      },
+      "account": {
+        "invalid": "Elige una cuenta de la lista."
+      },
+      "not_manual": "Los asientos automáticos se corrigen en su factura.",
+      "reversed": "El asiento ya está anulado."
+    },
+    "fiscal_year": {
+      "closed": "El ejercicio ya está cerrado.",
+      "not_finished": "El ejercicio todavía no ha terminado.",
+      "previous_open": "Cierra antes el ejercicio anterior."
+    },
+    "accounting_lock": {
+      "year_closed": "No se puede reabrir un ejercicio cerrado.",
+      "invalid": "Tiene que ser el último día de un mes ya pasado."
+    },
+    "period": {
+      "invalid": "La fecha final no puede ser anterior a la inicial."
+    },
+    "warehouse": {
+      "name": {
+        "duplicate": "Ya hay un almacén con ese nombre."
+      },
+      "default": "Tiene que haber un almacén principal: marca otro antes.",
+      "not_empty": "El almacén todavía tiene existencias.",
+      "invalid": "Elige un almacén de la lista."
+    },
+    "stock": {
+      "insufficient": "No hay bastantes existencias en ese almacén.",
+      "product": {
+        "invalid": "Elige un producto que se almacene."
+      }
+    },
+    "stock_transfer": {
+      "same_warehouse": "Elige dos almacenes distintos."
     }
   },
   "validation": {
@@ -320,7 +531,8 @@
     },
     "currency": {
       "unsupported": "El importe va en euros."
-    }
+    },
+    "exceeds": "No puede pasar de lo pendiente."
   },
   "palette": {
     "label": "Buscar o ejecutar una acción",
@@ -331,14 +543,129 @@
       "company": "Empresas",
       "contact": "Contactos",
       "opportunity": "Oportunidades",
-      "invoice": "Facturas"
+      "invoice": "Facturas",
+      "quote": "Presupuestos",
+      "sales_order": "Pedidos de venta",
+      "purchase_order": "Pedidos a proveedor",
+      "supplier_invoice": "Facturas recibidas"
     },
     "actions": {
       "newOpportunity": "Nueva oportunidad",
       "newActivity": "Registrar actividad",
       "newInvoice": "Nueva factura",
-      "newCompany": "Nueva empresa"
+      "newCompany": "Nueva empresa",
+      "newQuote": "Nuevo presupuesto",
+      "newSalesOrder": "Nuevo pedido de venta",
+      "newPurchaseOrder": "Nuevo pedido a proveedor",
+      "newSupplierInvoice": "Registrar factura recibida"
     },
     "search": "Buscar"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "edit": "Editar",
+    "delete": "Borrar",
+    "back": "Volver",
+    "reload": "Recargar",
+    "retry": "Reintentar",
+    "pdf": "Descargar PDF",
+    "more": "Más acciones",
+    "loading": "Cargando…",
+    "stale": "Otra persona ha cambiado estos datos mientras los editabas. Recarga para ver la versión actual.",
+    "notFoundTitle": "No existe",
+    "notFound": "Se ha borrado o el enlace no es correcto.",
+    "loadErrorTitle": "No se ha podido cargar",
+    "loadError": "Vuelve a intentarlo en unos minutos.",
+    "pageCount": "{{count}} en esta página",
+    "status": "Mostrar",
+    "noResultsTitle": "Nada coincide con «{{q}}»",
+    "noResultsBody": "Prueba con otra parte del nombre o del número.",
+    "emptyFilterTitle": "Nada en este filtro",
+    "calendar": {
+      "open": "Abrir el calendario",
+      "previous": "Mes anterior",
+      "next": "Mes siguiente"
+    },
+    "company": {
+      "placeholder": "Buscar por nombre o NIF",
+      "empty": "Ninguna empresa coincide",
+      "toggle": "Ver empresas"
+    }
+  },
+  "documents": {
+    "data": "Datos",
+    "lines": "Líneas",
+    "notes": "Observaciones",
+    "notesHelp": "Aparecen al pie del documento.",
+    "noWithholding": "Sin retención",
+    "totalsOnSave": "Los totales se calculan al guardar.",
+    "equivalenceSurcharge": "Aplicar recargo de equivalencia",
+    "units": {
+      "unit": "ud.",
+      "hour": "h",
+      "day": "días",
+      "month": "meses",
+      "kg": "kg",
+      "km": "km",
+      "m": "m",
+      "m2": "m²",
+      "l": "l"
+    },
+    "totals": {
+      "base": "Base imponible",
+      "vat": "IVA {{rate}} s/ {{base}}",
+      "surcharge": "Recargo de equivalencia {{rate}} s/ {{base}}",
+      "withholding": "Retención IRPF {{rate}}",
+      "total": "Total"
+    },
+    "fulfilment": {
+      "pending": "Pendiente",
+      "partial": "En parte",
+      "done": "Completo",
+      "not_needed": "No aplica"
+    },
+    "payment": {
+      "receivable": {
+        "title": "Registrar cobro",
+        "description": "Quedan {{outstanding}} por cobrar.",
+        "date": "Fecha del cobro"
+      },
+      "payable": {
+        "title": "Registrar pago",
+        "description": "Quedan {{outstanding}} por pagar.",
+        "date": "Fecha del pago"
+      },
+      "amount": "Importe (€)",
+      "method": "Forma de pago",
+      "noMethod": "Sin indicar",
+      "note": "Nota (opcional)",
+      "submit": "Registrar"
+    },
+    "send": {
+      "byEmail": "Enviar por correo con el PDF adjunto",
+      "byHand": "Se dará por enviado sin mandar ningún correo: para cuando lo entregas por otra vía.",
+      "to": "Para",
+      "message": "Mensaje (opcional)",
+      "submit": "Enviar",
+      "mark": "Marcar como enviado"
+    },
+    "fulfil": {
+      "description": "Baja la cantidad de lo que no va; con cero, la línea se queda fuera.",
+      "pending": "Pendiente: {{quantity}} {{unit}}",
+      "quantityOf": "Cantidad de {{name}}",
+      "notes": "Observaciones (opcional)",
+      "supplierReference": "Albarán del proveedor (opcional)",
+      "delivery": {
+        "title": "Entregar el pedido {{number}}",
+        "date": "Fecha de entrega",
+        "submit": "Crear albarán"
+      },
+      "receipt": {
+        "title": "Recibir el pedido {{number}}",
+        "date": "Fecha de recepción",
+        "submit": "Registrar recepción"
+      }
+    }
   }
 }

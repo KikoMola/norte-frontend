@@ -17,7 +17,34 @@
     "newOpportunity": "New opportunity",
     "opportunityStages": "Pipeline stages",
     "activities": "Activities",
-    "newActivity": "Log activity"
+    "newActivity": "Log activity",
+    "quotes": "Quotes",
+    "newQuote": "New quote",
+    "salesOrders": "Sales orders",
+    "newSalesOrder": "New order",
+    "deliveryNotes": "Delivery notes",
+    "priceLists": "Price lists",
+    "newPriceList": "New price list",
+    "productFamilies": "Families",
+    "purchaseOrders": "Purchase orders",
+    "newPurchaseOrder": "New purchase order",
+    "goodsReceipts": "Goods receipts",
+    "supplierInvoices": "Supplier invoices",
+    "newSupplierInvoice": "New supplier invoice",
+    "treasury": "Treasury",
+    "dueItems": "Due items",
+    "bankAccounts": "Banks",
+    "batches": "Direct debit batches",
+    "mandates": "Mandates",
+    "journal": "Journal",
+    "newJournalEntry": "New journal entry",
+    "accounts": "Chart of accounts",
+    "ledger": "Ledger",
+    "trialBalance": "Trial balance",
+    "fiscalYears": "Fiscal years",
+    "stock": "Stock",
+    "stockMovements": "Stock movements",
+    "warehouses": "Warehouses"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -28,13 +55,25 @@
       "companies": "Companies",
       "groups": {
         "crm": "CRM",
-        "sales": "Sales"
+        "sales": "Sales",
+        "purchasing": "Purchasing",
+        "catalog": "Catalogue",
+        "finance": "Finance"
       },
       "settings": "Settings",
       "products": "Products",
       "invoices": "Invoices",
       "opportunities": "Opportunities",
-      "activities": "Activities"
+      "activities": "Activities",
+      "quotes": "Quotes",
+      "salesOrders": "Orders",
+      "deliveryNotes": "Delivery notes",
+      "purchaseOrders": "Purchase orders",
+      "goodsReceipts": "Goods receipts",
+      "supplierInvoices": "Supplier invoices",
+      "inventory": "Inventory",
+      "treasury": "Treasury",
+      "accounting": "Accounting"
     },
     "collapse": "Collapse menu",
     "expand": "Expand menu",
@@ -136,7 +175,8 @@
     },
     "breadcrumb": "Breadcrumb",
     "dialog": {
-      "close": "Close"
+      "close": "Close",
+      "cancel": "Cancel"
     },
     "lines": {
       "line": "Line {{n}}",
@@ -154,7 +194,7 @@
       "base": "Base",
       "remove": "Remove line {{n}}",
       "add": "Add line",
-      "empty": "The invoice has no lines yet."
+      "empty": "The document has no lines yet."
     }
   },
   "errors": {
@@ -238,6 +278,177 @@
     },
     "mail": {
       "delivery_failed": "The mail server did not accept the message. Try again in a few minutes."
+    },
+    "quote": {
+      "closed": "The quote is already accepted or rejected and cannot be changed.",
+      "not_draft": "The quote has been sent and cannot be deleted.",
+      "not_found": "The quote does not exist.",
+      "valid_until": {
+        "before_date": "It cannot expire before the quote date."
+      }
+    },
+    "sales_order": {
+      "not_found": "The order does not exist.",
+      "in_progress": "Part of the order has already been delivered or invoiced.",
+      "cancelled": "The order is cancelled.",
+      "nothing_to_invoice": "There is nothing to invoice: deliver the goods first."
+    },
+    "delivery_note": {
+      "invoiced": "The delivery note has been invoiced and cannot be voided.",
+      "voided": "The delivery note is already void."
+    },
+    "delivery": {
+      "before_order": "It cannot be earlier than the order date."
+    },
+    "order_line": {
+      "exceeds": "It cannot exceed what is pending.",
+      "unknown": "That line does not belong to this order."
+    },
+    "price_list": {
+      "not_found": "The price list does not exist.",
+      "name": {
+        "duplicate": "There is already a price list with that name."
+      },
+      "rule": {
+        "target": "Choose a product or a family.",
+        "value": "Set a price or a discount.",
+        "duplicate": "There is already a rule for this."
+      }
+    },
+    "product_family": {
+      "in_use": "Some products or price lists use a family you removed.",
+      "name": {
+        "duplicate": "There is already a family with that name."
+      },
+      "unknown": "That family does not exist."
+    },
+    "purchase": {
+      "supplier": {
+        "invalid": "Choose a supplier from the list."
+      }
+    },
+    "purchase_order": {
+      "not_draft": "The order has been sent and cannot be deleted.",
+      "not_sent": "Send the order before receiving it.",
+      "in_progress": "Part of the order has already been received or invoiced.",
+      "cancelled": "The order is cancelled.",
+      "not_found": "The order does not exist."
+    },
+    "goods_receipt": {
+      "voided": "The receipt is already void."
+    },
+    "supplier_invoice": {
+      "number": {
+        "duplicate": "There is already an invoice from this supplier with that number."
+      },
+      "order": {
+        "invalid": "That order is not from this supplier."
+      },
+      "not_draft": "The invoice is already recorded and cannot be changed.",
+      "not_registered": "The invoice is not recorded.",
+      "paid": "The invoice has payments: undo them before voiding it.",
+      "not_found": "The invoice does not exist."
+    },
+    "due_item": {
+      "in_batch": "It is in a batch that has not been collected yet.",
+      "not_found": "The due item does not exist."
+    },
+    "bank_account": {
+      "iban": {
+        "duplicate": "There is already an account with that IBAN."
+      }
+    },
+    "bank_statement": {
+      "invalid": "The file is not a valid Norma 43 statement.",
+      "other_account": "The statement is for a different account."
+    },
+    "bank_transaction": {
+      "not_pending": "The transaction is already reconciled or set aside.",
+      "pending": "The transaction is already pending."
+    },
+    "iban": {
+      "invalid": "The IBAN is not valid. Check the digits."
+    },
+    "bic": {
+      "invalid": "The BIC is not valid."
+    },
+    "mandate": {
+      "reference": {
+        "duplicate": "There is already a mandate with that reference.",
+        "invalid": "Up to 35 letters, numbers and hyphens."
+      },
+      "revoked": "The mandate is already revoked."
+    },
+    "batch": {
+      "settled": "The batch has already been collected.",
+      "item": {
+        "changed": "An invoice in the batch was collected some other way.",
+        "not_collected": "That debit has not been collected or was already returned.",
+        "invalid": "One of the debits can no longer be batched.",
+        "no_mandate": "One of the customers has no active mandate."
+      },
+      "reconciled": "The batch is already reconciled with another transaction.",
+      "returned": "It cannot be undone: the batch has returned debits.",
+      "creditor_id": {
+        "missing": "The account has no creditor identifier."
+      },
+      "charge_date": {
+        "past": "The charge date cannot be in the past."
+      }
+    },
+    "account": {
+      "code": {
+        "duplicate": "There is already an account with that code.",
+        "invalid": "The code must have 3 to 10 digits and start with 1 to 7."
+      },
+      "automatic": "The system uses this account and it cannot be archived.",
+      "not_found": "The account does not exist."
+    },
+    "journal_entry": {
+      "unbalanced": "Debits and credits do not match.",
+      "date": {
+        "locked": "The period is locked on that date."
+      },
+      "lines": {
+        "count": "An entry needs at least two lines."
+      },
+      "amount": {
+        "invalid": "Enter an amount as debit or credit."
+      },
+      "account": {
+        "invalid": "Choose an account from the list."
+      },
+      "not_manual": "Automatic entries are corrected on their invoice.",
+      "reversed": "The entry is already reversed."
+    },
+    "fiscal_year": {
+      "closed": "The fiscal year is already closed.",
+      "not_finished": "The fiscal year has not ended yet.",
+      "previous_open": "Close the previous fiscal year first."
+    },
+    "accounting_lock": {
+      "year_closed": "A closed fiscal year cannot be reopened.",
+      "invalid": "It must be the last day of a past month."
+    },
+    "period": {
+      "invalid": "The end date cannot be earlier than the start date."
+    },
+    "warehouse": {
+      "name": {
+        "duplicate": "There is already a warehouse with that name."
+      },
+      "default": "There must be a main warehouse: choose another one first.",
+      "not_empty": "The warehouse still holds stock.",
+      "invalid": "Choose a warehouse from the list."
+    },
+    "stock": {
+      "insufficient": "There is not enough stock in that warehouse.",
+      "product": {
+        "invalid": "Choose a product that is kept in stock."
+      }
+    },
+    "stock_transfer": {
+      "same_warehouse": "Choose two different warehouses."
     }
   },
   "validation": {
@@ -320,7 +531,8 @@
     },
     "currency": {
       "unsupported": "The amount must be in euros."
-    }
+    },
+    "exceeds": "It cannot exceed what is pending."
   },
   "palette": {
     "label": "Search or run an action",
@@ -331,14 +543,129 @@
       "company": "Companies",
       "contact": "Contacts",
       "opportunity": "Opportunities",
-      "invoice": "Invoices"
+      "invoice": "Invoices",
+      "quote": "Quotes",
+      "sales_order": "Sales orders",
+      "purchase_order": "Purchase orders",
+      "supplier_invoice": "Supplier invoices"
     },
     "actions": {
       "newOpportunity": "New opportunity",
       "newActivity": "Log activity",
       "newInvoice": "New invoice",
-      "newCompany": "New company"
+      "newCompany": "New company",
+      "newQuote": "New quote",
+      "newSalesOrder": "New sales order",
+      "newPurchaseOrder": "New purchase order",
+      "newSupplierInvoice": "Record supplier invoice"
     },
     "search": "Search"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Go back",
+    "reload": "Reload",
+    "retry": "Try again",
+    "pdf": "Download PDF",
+    "more": "More actions",
+    "loading": "Loading…",
+    "stale": "Someone else changed this while you were editing. Reload to see the current version.",
+    "notFoundTitle": "Not found",
+    "notFound": "It was deleted, or the link is wrong.",
+    "loadErrorTitle": "Could not load",
+    "loadError": "Try again in a few minutes.",
+    "pageCount": "{{count}} on this page",
+    "status": "Show",
+    "noResultsTitle": "Nothing matches “{{q}}”",
+    "noResultsBody": "Try another part of the name or number.",
+    "emptyFilterTitle": "Nothing in this filter",
+    "calendar": {
+      "open": "Open calendar",
+      "previous": "Previous month",
+      "next": "Next month"
+    },
+    "company": {
+      "placeholder": "Search by name or tax ID",
+      "empty": "No company matches",
+      "toggle": "Show companies"
+    }
+  },
+  "documents": {
+    "data": "Details",
+    "lines": "Lines",
+    "notes": "Notes",
+    "notesHelp": "Shown at the bottom of the document.",
+    "noWithholding": "No withholding",
+    "totalsOnSave": "Totals are calculated when you save.",
+    "equivalenceSurcharge": "Apply equivalence surcharge",
+    "units": {
+      "unit": "unit",
+      "hour": "h",
+      "day": "days",
+      "month": "months",
+      "kg": "kg",
+      "km": "km",
+      "m": "m",
+      "m2": "m²",
+      "l": "l"
+    },
+    "totals": {
+      "base": "Taxable base",
+      "vat": "VAT {{rate}} on {{base}}",
+      "surcharge": "Equivalence surcharge {{rate}} on {{base}}",
+      "withholding": "Withholding tax {{rate}}",
+      "total": "Total"
+    },
+    "fulfilment": {
+      "pending": "Pending",
+      "partial": "Partly",
+      "done": "Complete",
+      "not_needed": "Not needed"
+    },
+    "payment": {
+      "receivable": {
+        "title": "Record payment received",
+        "description": "{{outstanding}} still to be collected.",
+        "date": "Payment date"
+      },
+      "payable": {
+        "title": "Record payment made",
+        "description": "{{outstanding}} still to be paid.",
+        "date": "Payment date"
+      },
+      "amount": "Amount (€)",
+      "method": "Payment method",
+      "noMethod": "Not specified",
+      "note": "Note (optional)",
+      "submit": "Record"
+    },
+    "send": {
+      "byEmail": "Email it with the PDF attached",
+      "byHand": "It will be marked as sent without emailing anyone: for when you deliver it some other way.",
+      "to": "To",
+      "message": "Message (optional)",
+      "submit": "Send",
+      "mark": "Mark as sent"
+    },
+    "fulfil": {
+      "description": "Lower the quantity of anything missing; a line at zero is left out.",
+      "pending": "Pending: {{quantity}} {{unit}}",
+      "quantityOf": "Quantity of {{name}}",
+      "notes": "Notes (optional)",
+      "supplierReference": "Supplier delivery note (optional)",
+      "delivery": {
+        "title": "Deliver order {{number}}",
+        "date": "Delivery date",
+        "submit": "Create delivery note"
+      },
+      "receipt": {
+        "title": "Receive order {{number}}",
+        "date": "Receipt date",
+        "submit": "Record receipt"
+      }
+    }
   }
 }

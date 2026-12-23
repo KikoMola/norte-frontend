@@ -10,7 +10,7 @@ import {
   linkedSignal,
   signal,
 } from '@angular/core';
-import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
@@ -18,23 +18,24 @@ import { map } from 'rxjs';
 import { type InvoicePayment, InvoicesService } from '../../api';
 import { Can } from '../../core/auth/can';
 import { Session } from '../../core/auth/session';
+import { DocumentSheet } from '../../core/documents/document-sheet';
+import { PaymentDialog, type PaymentRequest } from '../../core/documents/payment-dialog';
 import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
-import { formatDate, formatMoney, formatPercent } from '../../core/i18n/format';
+import { formatDate, formatMoney } from '../../core/i18n/format';
 import { Alert } from '../../ui/alert/alert';
 import { Badge } from '../../ui/badge/badge';
 import { Button } from '../../ui/button/button';
-import { Description, DescriptionList } from '../../ui/description-list/description-list';
+import { Description } from '../../ui/description-list/description-list';
 import { Dialogs } from '../../ui/dialog/dialog';
 import { Icon } from '../../ui/icon/icon';
 import { Menu, MenuItem, MenuTrigger } from '../../ui/menu/menu';
 import { PageHeader } from '../../ui/page-header/page-header';
 import { Panel } from '../../ui/panel/panel';
 import { Toasts } from '../../ui/toast/toast';
-import { Totals } from '../../ui/totals/totals';
 import { InvoiceEditor } from './invoice-editor';
-import { type InvoiceUpdate, PaymentDialog, SendInvoiceDialog } from './invoice-dialogs';
-import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
+import { type InvoiceUpdate, SendInvoiceDialog, toUpdate } from './invoice-dialogs';
+import { STATE_TONES, invoiceState } from './invoice-format';
 
 /**
  * Una factura (paso 1.19). Si es un borrador, abre el editor. Si está emitida, enseña a la izquierda el documento,
@@ -49,7 +50,7 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
     Button,
     Can,
     Description,
-    DescriptionList,
+    DocumentSheet,
     Icon,
     InvoiceEditor,
     Menu,
@@ -58,7 +59,6 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
     PageHeader,
     Panel,
     RouterLink,
-    Totals,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -110,110 +110,31 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
         <div
           class="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-x-12 gap-y-10 max-[1160px]:grid-cols-1"
         >
-          <!-- El documento, con el mismo orden que el PDF: a quién, cuándo, qué y cuánto. -->
-          <article
-            class="flex min-w-0 flex-col gap-10 rounded-lg border border-border p-10 max-[700px]:gap-8 max-[700px]:p-5"
+          <app-document-sheet
+            [partyLabel]="'invoices.view.customer' | translate"
+            [party]="invoice.customer"
+            [lines]="invoice.lines"
+            [taxes]="invoice.taxes"
+            [totals]="invoice.totals"
+            [notes]="invoice.notes"
           >
-            <div class="flex flex-wrap justify-between gap-x-12 gap-y-6">
-              <section class="flex min-w-0 flex-col">
-                <h2 class="mb-1.5 text-small font-medium text-text-2">
-                  {{ 'invoices.view.customer' | translate }}
-                </h2>
-                <p class="wide text-h2 font-semibold">{{ invoice.customer.name }}</p>
-                <p class="num text-text-2">
-                  {{ 'invoices.view.taxId' | translate }} {{ invoice.customer.taxId }}
-                </p>
-                @if (invoice.customer.email) {
-                  <p class="wrap-anywhere text-text-2">{{ invoice.customer.email }}</p>
-                }
-              </section>
-              <section class="w-[300px] max-w-full">
-                <h2 class="sr-only">{{ 'invoices.view.data' | translate }}</h2>
-                <dl appDescriptionList>
-                  <div appDescription [term]="'invoices.view.issueDate' | translate" numeric>
-                    {{ date(invoice.issueDate) }}
-                  </div>
-                  <div
-                    appDescription
-                    [term]="'invoices.view.paymentMethod' | translate"
-                    [empty]="!invoice.paymentMethodName"
-                  >
-                    {{ invoice.paymentMethodName }}
-                  </div>
-                </dl>
-              </section>
+            <p sheetParty class="num text-text-2">
+              {{ 'invoices.view.taxId' | translate }} {{ invoice.customer.taxId }}
+            </p>
+            @if (invoice.customer.email; as email) {
+              <p sheetParty class="wrap-anywhere text-text-2">{{ email }}</p>
+            }
+            <div appDescription [term]="'invoices.view.issueDate' | translate" numeric>
+              {{ date(invoice.issueDate) }}
             </div>
-
-            <section>
-              <h2 class="sr-only">{{ 'invoices.view.lines' | translate }}</h2>
-              <!-- En el móvil la tabla se desplaza: la zona se alcanza con el teclado para moverla con las flechas. -->
-              <div
-                class="overflow-x-auto focus-visible:-outline-offset-2"
-                tabindex="0"
-                role="region"
-                [attr.aria-label]="'invoices.view.lines' | translate"
-              >
-                <table class="w-full text-body">
-                  <caption class="sr-only">
-                    {{
-                      'invoices.view.lines' | translate
-                    }}
-                  </caption>
-                  <thead class="text-left text-small text-text-2">
-                    <tr class="border-b border-text">
-                      <th scope="col" class="min-w-44 py-2.5 pr-3 font-medium">
-                        {{ 'ui.lines.description' | translate }}
-                      </th>
-                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                        {{ 'ui.lines.quantity' | translate }}
-                      </th>
-                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                        {{ 'ui.lines.unitPrice' | translate }}
-                      </th>
-                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                        {{ 'ui.lines.discount' | translate }}
-                      </th>
-                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                        {{ 'ui.lines.vat' | translate }}
-                      </th>
-                      <th scope="col" class="py-2.5 pl-3 text-right font-medium">
-                        {{ 'ui.lines.base' | translate }}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @for (line of invoice.lines; track $index) {
-                      <tr class="border-b border-border align-baseline">
-                        <td class="py-3 pr-3 whitespace-pre-line">{{ line.description }}</td>
-                        <td class="num px-3 py-3 text-right whitespace-nowrap">
-                          {{ number(line.quantity) }}
-                          {{ 'invoices.units.' + line.unit | translate }}
-                        </td>
-                        <td class="num px-3 py-3 text-right whitespace-nowrap">
-                          {{ money(line.unitPrice) }}
-                        </td>
-                        <td class="num px-3 py-3 text-right whitespace-nowrap">
-                          {{ line.discount ? percent(line.discount) : '—' }}
-                        </td>
-                        <td class="num px-3 py-3 text-right whitespace-nowrap">
-                          {{ percent(line.vatRate) }}
-                        </td>
-                        <td class="num py-3 pl-3 text-right font-semibold whitespace-nowrap">
-                          {{ money(line.base) }}
-                        </td>
-                      </tr>
-                    }
-                  </tbody>
-                </table>
-              </div>
-              <app-totals
-                class="mt-6"
-                [rows]="totals()"
-                [totalLabel]="'invoices.totals.total' | translate"
-                [total]="money(invoice.totals.total)"
-              />
-            </section>
-          </article>
+            <div
+              appDescription
+              [term]="'invoices.view.paymentMethod' | translate"
+              [empty]="!invoice.paymentMethodName"
+            >
+              {{ invoice.paymentMethodName }}
+            </div>
+          </app-document-sheet>
 
           <div class="flex min-w-0 flex-col gap-10">
             <app-panel [heading]="'invoices.view.collection' | translate">
@@ -345,19 +266,15 @@ export class InvoicePage {
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
-  private readonly language = toSignal(this.translate.stream('invoices.view.pdf'));
   protected readonly tones = STATE_TONES;
   protected readonly stateOf = invoiceState;
 
   protected readonly resource = rxResource({
     params: () => this.invoiceId(),
     stream: ({ params }) =>
-      this.api.getInvoice(params, { observe: 'response', context: handles(404) }).pipe(
-        map((response): InvoiceUpdate => ({
-          invoice: response.body!,
-          etag: response.headers.get('ETag') ?? '',
-        })),
-      ),
+      this.api
+        .getInvoice(params, { observe: 'response', context: handles(404) })
+        .pipe(map(toUpdate)),
   });
   /** Lo cargado, sustituido por lo que devuelve cada acción (enviar, cobrar…) sin volver a pedirlo. */
   protected readonly loaded = linkedSignal(() =>
@@ -366,17 +283,6 @@ export class InvoicePage {
   protected readonly notFound = computed(() => toProblem(this.resource.error())?.status === 404);
   protected readonly downloading = signal(false);
 
-  protected readonly totals = computed(() => {
-    this.language();
-    const current = this.loaded();
-    return current
-      ? totalsRows(
-          current.invoice,
-          (key, params) => this.translate.instant(key, params),
-          this.i18n.current(),
-        )
-      : [];
-  });
   /** Parte cobrada, de 0 a 100, para la barra. Solo se pinta: los importes los calcula el servidor. */
   protected readonly collected = computed(() => {
     const totals = this.loaded()?.invoice.totals;
@@ -397,14 +303,6 @@ export class InvoicePage {
       dateStyle: 'medium',
       timeStyle: 'short',
     }).format(new Date(value));
-  }
-  protected percent(value: string): string {
-    return formatPercent(value, this.i18n.current());
-  }
-  protected number(value: string): string {
-    return new Intl.NumberFormat(this.i18n.current(), { maximumFractionDigits: 4 }).format(
-      Number(value),
-    );
   }
   protected eventDetail(kind: string, detail: string | null | undefined): string {
     if (!detail) {
@@ -456,8 +354,23 @@ export class InvoicePage {
     if (!current) {
       return;
     }
+    const { id, totals, paymentMethodId } = current.invoice;
+    const request: PaymentRequest<InvoiceUpdate> = {
+      direction: 'receivable',
+      outstanding: totals.outstanding,
+      paymentMethodId,
+      submit: (input, key) =>
+        this.api
+          .collectInvoice(
+            id,
+            input,
+            { 'Idempotency-Key': key },
+            { observe: 'response', context: handles(409, 422) },
+          )
+          .pipe(map(toUpdate)),
+    };
     this.dialogs
-      .open<unknown, InvoiceUpdate>(PaymentDialog, current.invoice, this.injector)
+      .open<unknown, InvoiceUpdate>(PaymentDialog, request, this.injector)
       .subscribe((update) => {
         if (update) {
           this.loaded.set(update);

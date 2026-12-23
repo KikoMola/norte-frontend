@@ -35,24 +35,6 @@
       "unpaid": "Pendiente",
       "overdue": "Vencida"
     },
-    "units": {
-      "unit": "ud.",
-      "hour": "h",
-      "day": "días",
-      "month": "meses",
-      "kg": "kg",
-      "km": "km",
-      "m": "m",
-      "m2": "m²",
-      "l": "l"
-    },
-    "totals": {
-      "base": "Base imponible",
-      "vat": "IVA {{rate}} s/ {{base}}",
-      "surcharge": "Recargo de equivalencia {{rate}} s/ {{base}}",
-      "withholding": "Retención IRPF {{rate}}",
-      "total": "Total"
-    },
     "editor": {
       "newTitle": "Nueva factura",
       "editTitle": "Borrador de factura",
@@ -70,9 +52,7 @@
       "paymentMethodHelp": "Si no eliges ninguna, se usa la del cliente o la predeterminada.",
       "paymentMethodDefault": "La del cliente",
       "withholding": "Retención",
-      "noWithholding": "Sin retención",
       "equivalenceSurcharge": "Aplicar recargo de equivalencia",
-      "lines": "Líneas",
       "notes": "Observaciones",
       "notesLabel": "Texto que aparece al pie de la factura",
       "totals": "Totales",
@@ -99,11 +79,9 @@
       "name": "Nombre",
       "taxId": "NIF",
       "email": "Correo",
-      "data": "Datos",
       "issueDate": "Fecha de emisión",
       "paymentMethod": "Forma de pago",
       "dueDates": "Vencimientos",
-      "lines": "Líneas",
       "payments": "Cobros",
       "paid": "Cobrado",
       "outstanding": "Pendiente",
@@ -140,15 +118,6 @@
       "done": "Factura {{number}} enviada"
     },
     "payment": {
-      "title": "Registrar cobro",
-      "description": "Quedan {{outstanding}} por cobrar.",
-      "paidOn": "Fecha del cobro",
-      "amount": "Importe (€)",
-      "method": "Forma de pago",
-      "noMethod": "Sin indicar",
-      "note": "Nota (opcional)",
-      "cancel": "Cancelar",
-      "submit": "Registrar",
       "done": "Cobro registrado"
     }
   }
