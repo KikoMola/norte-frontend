@@ -87,9 +87,17 @@
     "@storybook/builder-webpack5": {
       "webpack-dev-middleware": "7.4.6"
     },
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
     "fork-ts-checker-webpack-plugin": {
-      "minimatch": "11.0.9"
-    }
+      "minimatch": "11.0.22"
+    },
+    "http-proxy-middleware": "4.2.2",
+    "renderkid": {
+      "css-select": "7.0.0",
+      "htmlparser2": "12.0.0"
+    },
+    "terser": "5.51.4"
   },
   "msw": {
     "workerDirectory": [
