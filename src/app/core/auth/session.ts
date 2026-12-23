@@ -15,6 +15,12 @@ export type SessionStatus = 'loading' | 'authenticated' | 'anonymous' | 'error';
 export const LOGIN_URL = '/oauth2/authorization/keycloak';
 
 /**
+ * Lo que gestiona la carga: sin sesión (401) se pinta el acceso y, sin servidor, la pantalla de error de `App`. Un
+ * aviso encima sobraría, y aquí puede que aún no estén los textos.
+ */
+const LOAD_ERRORS = [401, 0, 500, 502, 503, 504] as const;
+
+/**
  * Sesión contra el BFF (paso 0.28). El navegador nunca ve tokens: solo la cookie HttpOnly de sesión y la cookie
  * XSRF-TOKEN, que HttpClient reenvía como cabecera X-XSRF-TOKEN en las peticiones que modifican datos.
  */
@@ -57,7 +63,7 @@ export class Session {
 
   async load(): Promise<void> {
     try {
-      const user = await firstValueFrom(this.api.getMe({ context: handles(401) }));
+      const user = await firstValueFrom(this.api.getMe({ context: handles(...LOAD_ERRORS) }));
       this.state.set({ status: 'authenticated', user });
     } catch (error) {
       const anonymous = error instanceof HttpErrorResponse && error.status === 401;
