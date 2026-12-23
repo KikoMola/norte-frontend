@@ -18,6 +18,7 @@ import { map } from 'rxjs';
 import { type InvoicePayment, InvoicesService } from '../../api';
 import { Can } from '../../core/auth/can';
 import { Session } from '../../core/auth/session';
+import { Settlement } from '../../core/documents/settlement';
 import { DocumentSheet } from '../../core/documents/document-sheet';
 import { PaymentDialog, type PaymentRequest } from '../../core/documents/payment-dialog';
 import { handles, toProblem } from '../../core/http/http-context';
@@ -29,7 +30,6 @@ import { Button } from '../../ui/button/button';
 import { Description } from '../../ui/description-list/description-list';
 import { Dialogs } from '../../ui/dialog/dialog';
 import { Icon } from '../../ui/icon/icon';
-import { Menu, MenuItem, MenuTrigger } from '../../ui/menu/menu';
 import { PageHeader } from '../../ui/page-header/page-header';
 import { Panel } from '../../ui/panel/panel';
 import { Toasts } from '../../ui/toast/toast';
@@ -53,12 +53,10 @@ import { STATE_TONES, invoiceState } from './invoice-format';
     DocumentSheet,
     Icon,
     InvoiceEditor,
-    Menu,
-    MenuItem,
-    MenuTrigger,
     PageHeader,
     Panel,
     RouterLink,
+    Settlement,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -137,81 +135,15 @@ import { STATE_TONES, invoiceState } from './invoice-format';
           </app-document-sheet>
 
           <div class="flex min-w-0 flex-col gap-10">
-            <app-panel [heading]="'invoices.view.collection' | translate">
-              <p class="text-small text-text-2">{{ 'invoices.view.outstanding' | translate }}</p>
-              <p class="num wide text-figure font-semibold" [class.text-err]="invoice.overdue">
-                {{ money(invoice.totals.outstanding) }}
-              </p>
-              <!-- La barra repite lo que dice el texto de debajo. -->
-              <div class="mt-3 h-1.5 overflow-hidden bg-surface-3" aria-hidden="true">
-                <div class="h-full bg-ok" [style.width.%]="collected()"></div>
-              </div>
-              <p class="num mt-2 text-small text-text-2">
-                {{
-                  'invoices.view.collectedOf'
-                    | translate
-                      : { paid: money(invoice.totals.paid), total: money(invoice.totals.total) }
-                }}
-              </p>
-              @if (invoice.dueDates.length) {
-                <ul class="num mt-4 flex flex-col gap-1.5">
-                  @for (due of invoice.dueDates; track due.date) {
-                    <li class="flex items-baseline justify-between gap-4">
-                      <span>{{ 'invoices.view.dueOn' | translate: { date: date(due.date) } }}</span>
-                      <span>{{ money(due.amount) }}</span>
-                    </li>
-                  }
-                </ul>
-              }
-            </app-panel>
-
-            <app-panel [heading]="'invoices.view.payments' | translate">
-              @if (invoice.payments.length) {
-                <ul class="flex flex-col divide-y divide-border">
-                  @for (payment of invoice.payments; track payment.id) {
-                    <li class="flex items-center gap-3 py-2 first:pt-0">
-                      <span class="flex min-w-0 flex-1 flex-col">
-                        <span class="num">{{ date(payment.paidOn) }}</span>
-                        @if (payment.note) {
-                          <span class="text-small wrap-anywhere text-text-2">{{
-                            payment.note
-                          }}</span>
-                        }
-                      </span>
-                      <span class="num font-semibold">{{ money(payment.amount) }}</span>
-                      <ng-container *appCan="'invoice:collect'">
-                        <button
-                          appButton
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          iconOnly
-                          class="-mr-2"
-                          [appMenuTrigger]="paymentMenu"
-                          [attr.aria-label]="
-                            'invoices.view.paymentActions'
-                              | translate: { amount: money(payment.amount) }
-                          "
-                        >
-                          <app-icon name="lucideEllipsis" />
-                        </button>
-                        <ng-template #paymentMenu>
-                          <app-menu>
-                            <button appMenuItem type="button" (click)="removePayment(payment)">
-                              <app-icon name="lucideTrash2" />{{
-                                'invoices.view.removePayment' | translate
-                              }}
-                            </button>
-                          </app-menu>
-                        </ng-template>
-                      </ng-container>
-                    </li>
-                  }
-                </ul>
-              } @else {
-                <p class="text-text-2">{{ 'invoices.view.noPayments' | translate }}</p>
-              }
-            </app-panel>
+            <app-settlement
+              direction="receivable"
+              [totals]="invoice.totals"
+              [dues]="invoice.dueDates"
+              [payments]="invoice.payments"
+              [overdue]="invoice.overdue"
+              [removable]="session.can('invoice:collect')"
+              (remove)="removePayment($event)"
+            />
 
             <app-panel [heading]="'invoices.view.events' | translate">
               <ol class="flex flex-col gap-3">
@@ -283,12 +215,6 @@ export class InvoicePage {
   protected readonly notFound = computed(() => toProblem(this.resource.error())?.status === 404);
   protected readonly downloading = signal(false);
 
-  /** Parte cobrada, de 0 a 100, para la barra. Solo se pinta: los importes los calcula el servidor. */
-  protected readonly collected = computed(() => {
-    const totals = this.loaded()?.invoice.totals;
-    const total = Number(totals?.total.amount ?? 0);
-    return total > 0 ? Math.min(100, (Number(totals?.paid.amount) / total) * 100) : 0;
-  });
   /** Del más reciente al más antiguo. */
   protected readonly events = computed(() => [...(this.loaded()?.invoice.events ?? [])].reverse());
 

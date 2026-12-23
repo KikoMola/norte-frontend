@@ -82,12 +82,7 @@
       "issueDate": "Fecha de emisión",
       "paymentMethod": "Forma de pago",
       "dueDates": "Vencimientos",
-      "payments": "Cobros",
       "paid": "Cobrado",
-      "outstanding": "Pendiente",
-      "noPayments": "Todavía no hay cobros.",
-      "paymentActions": "Acciones del cobro de {{amount}}",
-      "removePayment": "Deshacer el cobro",
       "paymentRemoved": "Cobro deshecho",
       "events": "Registro",
       "hash": "Huella:",
@@ -95,10 +90,7 @@
       "notFound": "La factura no existe o se ha borrado.",
       "loadError": "Vuelve a intentarlo en unos minutos.",
       "back": "Volver a facturas",
-      "loading": "Cargando la factura…",
-      "dueOn": "Vence el {{date}}",
-      "collection": "Estado del cobro",
-      "collectedOf": "{{paid}} cobrados de {{total}}"
+      "loading": "Cargando la factura…"
     },
     "events": {
       "created": "Borrador creado",
