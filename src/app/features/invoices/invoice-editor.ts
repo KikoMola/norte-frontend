@@ -14,7 +14,7 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { FormArray, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable, catchError, map, of, switchMap } from 'rxjs';
@@ -25,15 +25,15 @@ import {
   type InvoiceDraftInput,
   InvoicesService,
   PaymentMethodsService,
-  type Product,
-  ProductsService,
-  TaxesService,
 } from '../../api';
 import { Can } from '../../core/auth/can';
+import { totalsRows } from '../../core/documents/document-format';
+import { DocumentLines } from '../../core/documents/document-lines';
+import { DocumentLinesPanel } from '../../core/documents/document-lines-panel';
 import { applyServerErrors, controlErrorMessage } from '../../core/forms/server-errors';
 import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
-import { formatMoney, formatPercent } from '../../core/i18n/format';
+import { formatMoney } from '../../core/i18n/format';
 import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
 import { Checkbox } from '../../ui/checkbox/checkbox';
@@ -41,18 +41,13 @@ import { Combobox, type ComboboxOption } from '../../ui/combobox/combobox';
 import { DatePicker } from '../../ui/date-picker/date-picker';
 import { Field } from '../../ui/field/field';
 import { Icon } from '../../ui/icon/icon';
-import { LineEditor, type LineGroup } from '../../ui/line-editor/line-editor';
 import { PageHeader } from '../../ui/page-header/page-header';
 import { Panel } from '../../ui/panel/panel';
 import { Select, type SelectOption } from '../../ui/select/select';
 import { Textarea } from '../../ui/textarea/textarea';
 import { Toasts } from '../../ui/toast/toast';
 import { Totals } from '../../ui/totals/totals';
-import { toContractNumber, toFieldNumber, totalsRows } from './invoice-format';
 
-const UNITS = ['unit', 'hour', 'day', 'month', 'kg', 'km', 'm', 'm2', 'l'] as const;
-const DECIMAL = /^-?\d{1,15}([.,]\d{1,4})?$/;
-const PERCENT = /^\d{1,3}([.,]\d{1,4})?$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
@@ -71,7 +66,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
     DatePicker,
     Field,
     Icon,
-    LineEditor,
+    DocumentLinesPanel,
     PageHeader,
     Panel,
     ReactiveFormsModule,
@@ -169,7 +164,10 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
             [label]="'invoices.editor.withholding' | translate"
             [error]="errorFor('withholdingTaxTypeId')"
           >
-            <app-select formControlName="withholdingTaxTypeId" [options]="withholdingOptions()" />
+            <app-select
+              formControlName="withholdingTaxTypeId"
+              [options]="documentLines.withholdingOptions()"
+            />
           </app-field>
           <app-checkbox class="col-span-full" formControlName="equivalenceSurcharge">
             {{ 'invoices.editor.equivalenceSurcharge' | translate }}
@@ -177,23 +175,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
         </div>
       </app-panel>
 
-      <app-panel [heading]="'invoices.editor.lines' | translate">
-        <app-line-editor
-          [lines]="lines"
-          [productOptions]="productOptions()"
-          [unitOptions]="unitOptions()"
-          [vatOptions]="vatOptions()"
-          [bases]="bases()"
-          [errorFor]="errorForFn"
-          (productQuery)="productQuery.set($event)"
-          (productPicked)="fillFromProduct($event.index, $event.option.value)"
-          (add)="addLine()"
-          (remove)="removeLine($event)"
-        />
-        @if (errorFor('lines'); as error) {
-          <p class="mt-3 text-small text-err" role="alert">{{ error }}</p>
-        }
-      </app-panel>
+      <app-document-lines [lines]="documentLines" [errorFor]="errorForFn" />
 
       <div
         class="grid grid-cols-[minmax(0,1fr)_minmax(0,380px)] items-start gap-x-14 gap-y-10 max-[900px]:grid-cols-1"
@@ -207,7 +189,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
           @if (saved(); as invoice) {
             <app-totals
               [rows]="totals()"
-              [totalLabel]="'invoices.totals.total' | translate"
+              [totalLabel]="'documents.totals.total' | translate"
               [total]="money(invoice.totals.total)"
             />
           } @else {
@@ -226,7 +208,6 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 export class InvoiceEditor {
   private readonly api = inject(InvoicesService);
   private readonly companies = inject(CompaniesService);
-  private readonly products = inject(ProductsService);
   private readonly router = inject(Router);
   private readonly toasts = inject(Toasts);
   private readonly translate = inject(TranslateService);
@@ -242,6 +223,9 @@ export class InvoiceEditor {
   /** Al emitir un borrador ya guardado: la página que lo muestra pasa a la vista de factura emitida. */
   readonly issued = output<{ invoice: Invoice; etag: string }>();
 
+  protected readonly documentLines: DocumentLines = new DocumentLines({
+    customerId: () => this.form.controls.customerId.value,
+  });
   protected readonly form = this.fb.group({
     customerId: this.fb.control<string | null>(null, Validators.required),
     issueDate: [
@@ -252,7 +236,7 @@ export class InvoiceEditor {
     withholdingTaxTypeId: [''],
     equivalenceSurcharge: [false],
     notes: ['', Validators.maxLength(1000)],
-    lines: new FormArray<LineGroup>([]),
+    lines: this.documentLines.lines,
   });
 
   protected readonly saved = signal<Invoice | null>(null);
@@ -267,11 +251,6 @@ export class InvoiceEditor {
   /** Emite cuando llegan las traducciones de facturas (se cargan con la ruta) y en cada cambio de idioma. */
   private readonly language = toSignal(this.translate.stream('invoices.editor.newTitle'));
   protected readonly customerQuery = signal('');
-  protected readonly productQuery = signal('');
-
-  protected get lines() {
-    return this.form.controls.lines;
-  }
 
   /** Clientes que coinciden con lo escrito (solo los marcados como cliente). */
   private readonly customers = rxResource({
@@ -290,31 +269,6 @@ export class InvoiceEditor {
     })),
   );
 
-  private readonly productResults = rxResource({
-    params: () => this.productQuery(),
-    stream: ({ params }) =>
-      this.products.listProducts({ q: params || undefined, limit: 10 }).pipe(
-        map((page) => page.items),
-        catchError(() => of([] as Product[])),
-      ),
-  });
-  protected readonly productOptions = computed<ComboboxOption[]>(() =>
-    (this.productResults.value() ?? []).map((product) => ({
-      value: product.id,
-      label: product.name,
-      detail: `${product.reference} · ${formatMoney(product.unitPrice, this.i18n.current())}`,
-    })),
-  );
-
-  private readonly taxTypes = toSignal(
-    inject(TaxesService)
-      .listTaxTypes()
-      .pipe(
-        map((list) => list.items),
-        catchError(() => of([])),
-      ),
-    { initialValue: [] },
-  );
   private readonly paymentMethods = toSignal(
     inject(PaymentMethodsService)
       .listPaymentMethods()
@@ -325,30 +279,6 @@ export class InvoiceEditor {
     { initialValue: [] },
   );
 
-  protected readonly vatOptions = computed<SelectOption<string>[]>(() =>
-    this.taxTypes()
-      .filter((type) => type.kind === 'vat')
-      .map((type) => ({
-        value: type.id,
-        label: type.currentRate
-          ? formatPercent(type.currentRate.rate, this.i18n.current())
-          : type.name,
-      })),
-  );
-  protected readonly withholdingOptions = computed<SelectOption<string>[]>(() => {
-    this.language();
-    return [
-      { value: '', label: this.translate.instant('invoices.editor.noWithholding') as string },
-      ...this.taxTypes()
-        .filter((type) => type.kind === 'withholding')
-        .map((type) => ({
-          value: type.id,
-          label: type.currentRate
-            ? `${type.name} (${formatPercent(type.currentRate.rate, this.i18n.current())})`
-            : type.name,
-        })),
-    ];
-  });
   protected readonly paymentMethodOptions = computed<SelectOption<string>[]>(() => {
     this.language();
     return [
@@ -359,22 +289,6 @@ export class InvoiceEditor {
       ...this.paymentMethods().map((method) => ({ value: method.id, label: method.name })),
     ];
   });
-  protected readonly unitOptions = computed<SelectOption<string>[]>(() => {
-    this.language();
-    return UNITS.map((unit) => ({
-      value: unit,
-      label: this.translate.instant(`invoices.units.${unit}`) as string,
-    }));
-  });
-
-  protected readonly bases = computed(() => {
-    this.formEvents();
-    const invoice = this.saved();
-    return this.lines.controls.map((_, i) =>
-      invoice && !this.form.dirty && invoice.lines[i] ? this.money(invoice.lines[i].base) : null,
-    );
-  });
-
   protected readonly totals = computed(() => {
     this.language();
     const invoice = this.saved();
@@ -398,9 +312,8 @@ export class InvoiceEditor {
     });
     // Factura nueva: una línea vacía para empezar, con el IVA por defecto en cuanto se conozca.
     effect(() => {
-      const byDefault = this.taxTypes().find((type) => type.kind === 'vat' && type.isDefault);
-      if (!this.invoice() && this.lines.length === 0 && byDefault) {
-        this.addLine();
+      if (!this.invoice() && this.documentLines.lines.length === 0 && this.documentLines.ready()) {
+        this.documentLines.add();
       }
     });
   }
@@ -413,34 +326,6 @@ export class InvoiceEditor {
     this.formEvents();
     this.language();
     return controlErrorMessage(this.form.get(path), this.translate);
-  }
-
-  protected addLine(): void {
-    const vat = this.taxTypes().find((type) => type.kind === 'vat' && type.isDefault);
-    this.lines.push(this.lineGroup({ taxTypeId: vat?.id ?? '' }));
-    this.lines.markAsDirty();
-  }
-
-  protected removeLine(index: number): void {
-    this.lines.removeAt(index);
-    this.lines.markAsDirty();
-  }
-
-  /** Al elegir un producto, la línea toma su descripción, unidad, precio e IVA. */
-  protected fillFromProduct(index: number, productId: string): void {
-    const product = this.productResults.value()?.find((candidate) => candidate.id === productId);
-    const line = this.lines.at(index);
-    if (!product || !line) {
-      return;
-    }
-    line.patchValue({
-      productId: product.id,
-      description: product.description ? `${product.name}\n${product.description}` : product.name,
-      unit: product.unit,
-      unitPrice: toFieldNumber(product.unitPrice.amount, this.i18n.current()),
-      taxTypeId: product.taxTypeId,
-    });
-    line.markAsDirty();
   }
 
   protected save(): void {
@@ -579,20 +464,7 @@ export class InvoiceEditor {
   }
 
   private load(invoice: Invoice, etag: string): void {
-    this.lines.clear();
-    invoice.lines.forEach((line) =>
-      this.lines.push(
-        this.lineGroup({
-          productId: line.productId ?? null,
-          description: line.description,
-          quantity: toFieldNumber(line.quantity, this.i18n.current()),
-          unit: line.unit,
-          unitPrice: toFieldNumber(line.unitPrice.amount, this.i18n.current()),
-          discount: line.discount ? toFieldNumber(line.discount, this.i18n.current()) : '',
-          taxTypeId: line.taxTypeId,
-        }),
-      ),
-    );
+    this.documentLines.load(invoice.lines);
     this.form.patchValue({
       customerId: invoice.customer.id,
       issueDate: invoice.issueDate,
@@ -611,26 +483,6 @@ export class InvoiceEditor {
     this.form.markAsPristine();
   }
 
-  private lineGroup(line: {
-    productId?: string | null;
-    description?: string;
-    quantity?: string;
-    unit?: string;
-    unitPrice?: string;
-    discount?: string;
-    taxTypeId?: string;
-  }): LineGroup {
-    return this.fb.group({
-      productId: this.fb.control<string | null>(line.productId ?? null),
-      description: [line.description ?? '', [Validators.required, Validators.maxLength(1000)]],
-      quantity: [line.quantity ?? '1', [Validators.required, Validators.pattern(DECIMAL)]],
-      unit: [line.unit ?? 'unit', Validators.required],
-      unitPrice: [line.unitPrice ?? '', [Validators.required, Validators.pattern(DECIMAL)]],
-      discount: [line.discount ?? '', Validators.pattern(PERCENT)],
-      taxTypeId: [line.taxTypeId ?? '', Validators.required],
-    });
-  }
-
   private toInput(): InvoiceDraftInput {
     const value = this.form.getRawValue();
     return {
@@ -640,15 +492,7 @@ export class InvoiceEditor {
       withholdingTaxTypeId: value.withholdingTaxTypeId || null,
       equivalenceSurcharge: value.equivalenceSurcharge,
       notes: value.notes.trim() || null,
-      lines: value.lines.map((line) => ({
-        productId: line.productId,
-        description: line.description.trim(),
-        quantity: toContractNumber(line.quantity),
-        unit: line.unit as (typeof UNITS)[number],
-        unitPrice: { amount: toContractNumber(line.unitPrice), currency: 'EUR' },
-        discount: line.discount ? toContractNumber(line.discount) : null,
-        taxTypeId: line.taxTypeId,
-      })),
+      lines: this.documentLines.toInput(),
     };
   }
 
