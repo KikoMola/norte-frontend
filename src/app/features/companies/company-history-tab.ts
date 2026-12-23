@@ -12,7 +12,7 @@ import { CompanyStore } from './company-store';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (store.company.value(); as company) {
-      <app-panel class="max-w-[880px]" [heading]="'companies.detail.history.title' | translate">
+      <app-panel class="max-w-[760px]" [heading]="'companies.detail.history.title' | translate">
         <app-company-history [companyId]="company.id" [version]="company.updatedAt" />
       </app-panel>
     }

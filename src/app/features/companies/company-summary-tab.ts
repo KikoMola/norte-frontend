@@ -14,7 +14,7 @@ import { CompanyStore } from './company-store';
 const SUMMARY_CONTACTS = 3;
 
 /**
- * Resumen de la ficha (paso 1.10), como en el lienzo: datos fiscales y comerciales, los primeros contactos y los
+ * Resumen de la ficha (paso 1.10), datos fiscales y comerciales, los primeros contactos y los
  * últimos cambios. La cuenta (facturado, pendiente) y las oportunidades llegan con la facturación y el CRM.
  */
 @Component({
@@ -23,103 +23,97 @@ const SUMMARY_CONTACTS = 3;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      'grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start gap-6 max-[1100px]:grid-cols-1',
+      'grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start gap-x-14 gap-y-10 max-[1100px]:grid-cols-1',
   },
   template: `
     @if (store.company.value(); as company) {
       @let empty = 'companies.detail.fiscal.empty' | translate;
-      <div class="flex min-w-0 flex-col gap-6">
+      <div class="flex min-w-0 flex-col gap-10">
         <app-panel [heading]="'companies.detail.fiscal.title' | translate">
-          <div class="grid grid-cols-2 gap-6 max-[700px]:grid-cols-1">
-            <dl appDescriptionList>
-              <div appDescription [term]="'companies.detail.fiscal.legalName' | translate">
-                {{ company.name }}
+          <dl appDescriptionList>
+            <div appDescription [term]="'companies.detail.fiscal.legalName' | translate">
+              {{ company.name }}
+            </div>
+            @if (company.tradeName) {
+              <div appDescription [term]="'companies.detail.fiscal.tradeName' | translate">
+                {{ company.tradeName }}
               </div>
-              @if (company.tradeName) {
-                <div appDescription [term]="'companies.detail.fiscal.tradeName' | translate">
-                  {{ company.tradeName }}
-                </div>
+            }
+            <div appDescription [term]="'companies.detail.fiscal.taxId' | translate" numeric>
+              {{ company.taxId }}
+            </div>
+            <div
+              appDescription
+              [term]="'companies.detail.fiscal.address' | translate"
+              [empty]="addressLines().length === 0"
+              [emptyText]="empty"
+            >
+              @for (line of addressLines(); track $index) {
+                <span class="block">{{ line }}</span>
               }
-              <div appDescription [term]="'companies.detail.fiscal.taxId' | translate" numeric>
-                {{ company.taxId }}
+            </div>
+            <div
+              appDescription
+              [term]="'companies.detail.fiscal.email' | translate"
+              [empty]="!company.email"
+              [emptyText]="empty"
+            >
+              <a [href]="'mailto:' + company.email">{{ company.email }}</a>
+            </div>
+            <div
+              appDescription
+              [term]="'companies.detail.fiscal.phone' | translate"
+              numeric
+              [empty]="!company.phone"
+              [emptyText]="empty"
+            >
+              {{ company.phone }}
+            </div>
+            @if (company.website) {
+              <div appDescription [term]="'companies.detail.fiscal.website' | translate">
+                {{ company.website }}
               </div>
-              <div
-                appDescription
-                [term]="'companies.detail.fiscal.address' | translate"
-                [empty]="addressLines().length === 0"
-                [emptyText]="empty"
-              >
-                @for (line of addressLines(); track $index) {
-                  <span class="block">{{ line }}</span>
-                }
-              </div>
-            </dl>
-            <dl appDescriptionList>
-              <div
-                appDescription
-                [term]="'companies.detail.fiscal.email' | translate"
-                [empty]="!company.email"
-                [emptyText]="empty"
-              >
-                <a [href]="'mailto:' + company.email">{{ company.email }}</a>
-              </div>
-              <div
-                appDescription
-                [term]="'companies.detail.fiscal.phone' | translate"
-                numeric
-                [empty]="!company.phone"
-                [emptyText]="empty"
-              >
-                {{ company.phone }}
-              </div>
-              @if (company.website) {
-                <div appDescription [term]="'companies.detail.fiscal.website' | translate">
-                  {{ company.website }}
-                </div>
-              }
-              <div
-                appDescription
-                [term]="'companies.detail.fiscal.creditLimit' | translate"
-                numeric
-                [empty]="!creditLimit()"
-                [emptyText]="'companies.detail.fiscal.noCreditLimit' | translate"
-              >
-                {{ creditLimit() }}
-              </div>
-            </dl>
-          </div>
+            }
+            <div
+              appDescription
+              [term]="'companies.detail.fiscal.creditLimit' | translate"
+              numeric
+              [empty]="!creditLimit()"
+              [emptyText]="'companies.detail.fiscal.noCreditLimit' | translate"
+            >
+              {{ creditLimit() }}
+            </div>
+          </dl>
         </app-panel>
 
-        <app-panel flush [heading]="'companies.detail.contacts.title' | translate">
+        <app-panel [heading]="'companies.detail.contacts.title' | translate">
           @let contacts = store.contacts.value() ?? [];
+          <a panelActions class="text-small" routerLink="contactos">{{
+            'companies.detail.contacts.seeAll' | translate: { count: contacts.length }
+          }}</a>
           @if (contacts.length === 0) {
-            <p class="px-5 py-4 text-text-2">{{ 'companies.detail.contacts.empty' | translate }}</p>
+            <p class="text-text-2">{{ 'companies.detail.contacts.empty' | translate }}</p>
           } @else {
             <ul class="divide-y divide-border">
               @for (contact of contacts.slice(0, summaryContacts); track contact.id) {
-                <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
+                <li class="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0">
                   <span class="flex min-w-0 flex-col">
-                    <span class="font-medium">{{ contact.firstName }} {{ contact.lastName }}</span>
+                    <span class="font-semibold"
+                      >{{ contact.firstName }} {{ contact.lastName }}</span
+                    >
                     @if (contact.jobTitle) {
                       <span class="text-small text-text-2">{{ contact.jobTitle }}</span>
                     }
                   </span>
                   @if (contact.role) {
-                    <app-badge
-                      [tone]="contact.role === 'billing' ? 'info' : 'neutral'"
-                      [dot]="false"
-                      >{{ 'companies.contacts.roles.' + contact.role | translate }}</app-badge
-                    >
+                    <app-badge [dot]="false">{{
+                      'companies.contacts.roles.' + contact.role | translate
+                    }}</app-badge>
                   }
                 </li>
               }
             </ul>
           }
-          <div panelFooter class="border-t border-border px-5 py-3 text-small">
-            <a routerLink="contactos">{{
-              'companies.detail.contacts.seeAll' | translate: { count: contacts.length }
-            }}</a>
-          </div>
         </app-panel>
       </div>
 

@@ -24,14 +24,13 @@ import {
 } from '../../ui/data-table/data-table';
 import { Icon } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
-import { Panel } from '../../ui/panel/panel';
 import { Search } from '../../ui/search/search';
 
 const PAGE_SIZE = 25;
 const SEARCH_DEBOUNCE_MS = 300;
 
 /**
- * Listado de empresas (paso 0.29), según el lienzo y limitado a lo que da el contrato: nombre, NIF y alta.
+ * Listado de empresas (paso 0.29) limitado a lo que da el contrato: nombre, NIF y alta.
  * Búsqueda (q), ordenación del servidor (sort) y paginación por cursor con «anterior» y «siguiente».
  */
 @Component({
@@ -43,7 +42,6 @@ const SEARCH_DEBOUNCE_MS = 300;
     DataTableCell,
     Icon,
     PageHeader,
-    Panel,
     RouterLink,
     Search,
     TranslatePipe,
@@ -51,63 +49,55 @@ const SEARCH_DEBOUNCE_MS = 300;
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <app-page-header
-      [heading]="'companies.list.title' | translate"
-      [breadcrumb]="'companies.list.breadcrumb' | translate"
-    >
+    <app-page-header [heading]="'companies.list.title' | translate">
       <a *appCan="'company:edit'" appButton variant="primary" routerLink="nueva">
         <app-icon name="lucidePlus" />{{ 'companies.list.new' | translate }}
       </a>
     </app-page-header>
 
-    <app-panel flush>
-      <app-data-table
-        [columns]="columns()"
-        [rows]="rows()"
-        [rowId]="rowId"
-        [status]="status()"
-        [traceId]="traceId()"
-        [caption]="'companies.list.caption' | translate"
-        [(sort)]="sort"
-        [hasPrevious]="cursors().length > 1"
-        [hasNext]="!!nextCursor()"
-        [summary]="'companies.list.pageCount' | translate: { count: rows().length }"
-        [emptyIcon]="query() ? 'lucideSearch' : 'lucideBuilding2'"
-        [emptyTitle]="
-          query()
-            ? ('companies.list.noResultsTitle' | translate: { q: query() })
-            : ('companies.list.emptyTitle' | translate)
-        "
-        [emptyBody]="
-          (query() ? 'companies.list.noResultsBody' : 'companies.list.emptyBody') | translate
-        "
-        (next)="goNext()"
-        (previous)="goPrevious()"
-        (retry)="companies.reload()"
-      >
-        <div
-          tableToolbar
-          class="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3"
-        >
-          <app-search
-            class="max-w-[360px] flex-[1_1_240px]"
-            [(value)]="searchText"
-            [placeholder]="'companies.list.search' | translate"
-            [label]="'companies.list.searchLabel' | translate"
-          />
-        </div>
+    <app-data-table
+      [columns]="columns()"
+      [rows]="rows()"
+      [rowId]="rowId"
+      [status]="status()"
+      [traceId]="traceId()"
+      [caption]="'companies.list.caption' | translate"
+      [(sort)]="sort"
+      [hasPrevious]="cursors().length > 1"
+      [hasNext]="!!nextCursor()"
+      [summary]="'companies.list.pageCount' | translate: { count: rows().length }"
+      [emptyIcon]="query() ? 'lucideSearch' : 'lucideBuilding2'"
+      [emptyTitle]="
+        query()
+          ? ('companies.list.noResultsTitle' | translate: { q: query() })
+          : ('companies.list.emptyTitle' | translate)
+      "
+      [emptyBody]="
+        (query() ? 'companies.list.noResultsBody' : 'companies.list.emptyBody') | translate
+      "
+      (next)="goNext()"
+      (previous)="goPrevious()"
+      (retry)="companies.reload()"
+    >
+      <div tableToolbar class="flex flex-wrap items-center gap-2 pb-4">
+        <app-search
+          class="max-w-[360px] flex-[1_1_240px] max-[700px]:max-w-none max-[700px]:basis-full"
+          [(value)]="searchText"
+          [placeholder]="'companies.list.search' | translate"
+          [label]="'companies.list.searchLabel' | translate"
+        />
+      </div>
 
-        <ng-template appCell="name" let-company>
-          <a class="font-medium text-text" [routerLink]="company.id">{{ company.name }}</a>
-        </ng-template>
+      <ng-template appCell="name" let-company>
+        <a class="entity" [routerLink]="company.id">{{ company.name }}</a>
+      </ng-template>
 
-        @if (!query() && session.can('company:edit')) {
-          <a tableEmpty appButton variant="primary" size="sm" routerLink="nueva">
-            <app-icon name="lucidePlus" />{{ 'companies.list.new' | translate }}
-          </a>
-        }
-      </app-data-table>
-    </app-panel>
+      @if (!query() && session.can('company:edit')) {
+        <a tableEmpty appButton variant="primary" size="sm" routerLink="nueva">
+          <app-icon name="lucidePlus" />{{ 'companies.list.new' | translate }}
+        </a>
+      }
+    </app-data-table>
   `,
 })
 export class CompanyListPage {
@@ -160,9 +150,15 @@ export class CompanyListPage {
         value: (c) => c.taxId,
         numeric: false,
       },
-      { id: 'city', header: 'companies.list.columns.city', value: (c) => c.address.city },
+      {
+        id: 'city',
+        secondary: true,
+        header: 'companies.list.columns.city',
+        value: (c) => c.address.city,
+      },
       {
         id: 'createdAt',
+        secondary: true,
         header: 'companies.list.columns.createdAt',
         value: (c) => date.format(new Date(c.createdAt)),
         numeric: true,
