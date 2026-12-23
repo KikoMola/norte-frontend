@@ -1,12 +1,28 @@
 @import 'tailwindcss';
 @import './styles/tokens.css';
 
+/* Títulos y cifras importantes: Archivo ensanchada, con las letras algo más juntas. */
+@utility wide {
+  font-stretch: 112%;
+  letter-spacing: -0.012em;
+}
+
+/* El nombre de un registro que lleva a su ficha, en tablas y listas: el peso lo distingue y se subraya al pasar. */
+@utility entity {
+  @apply font-semibold text-text no-underline hover:underline;
+}
+
 @layer base {
   html {
-    @apply bg-bg font-sans text-body text-text antialiased;
+    /* El tamaño del texto va en body: aquí cambiaría lo que mide un rem y, con él, todos los espacios y alturas. */
+    @apply bg-bg font-sans text-text antialiased;
+    font-optical-sizing: auto;
+    /* La cabecera de página es fija en escritorio: el foco y los saltos no quedan debajo (WCAG 2.4.11). */
+    scroll-padding-block: 112px 88px;
   }
 
   body {
+    @apply text-body;
     margin: 0;
   }
 
@@ -14,12 +30,22 @@
   h2,
   h3,
   h4 {
-    @apply font-semibold tracking-[-0.005em];
+    @apply font-semibold;
   }
 
+  h1 {
+    @apply wide;
+  }
+
+  /* Los enlaces se reconocen por el subrayado, no por el color. */
   a {
-    @apply text-accent-text underline-offset-2 hover:text-accent-hover;
+    @apply text-accent-text underline underline-offset-3;
+    text-decoration-color: var(--border-strong);
     text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
   }
 
   /* Foco visible y consistente en toda la aplicación (WCAG 2.4.7). */
@@ -30,7 +56,6 @@
   /* Cifras tabulares: importes y fechas alineados en columnas. */
   .num {
     font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
