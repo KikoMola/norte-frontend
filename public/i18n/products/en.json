@@ -62,7 +62,10 @@
       "cancel": "Cancel",
       "saved": "Product “{{name}}” saved.",
       "stale": "Someone else changed this product while you were editing it. Reload to see the current version.",
-      "reload": "Reload"
+      "reload": "Reload",
+      "sections": {
+        "item": "Product or service"
+      }
     }
   }
 }

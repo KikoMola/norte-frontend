@@ -65,8 +65,10 @@ for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('checkbox', { name: /^Archivado/ }).click();
     await page.getByRole('button', { name: 'Guardar producto' }).click();
     await expect(page.getByRole('link', { name: 'Desplazamiento' })).toHaveCount(0);
-    await page.getByRole('combobox', { name: 'Mostrar' }).click();
-    await page.getByRole('option', { name: 'Archivados' }).click();
+    await page
+      .getByRole('group', { name: 'Mostrar' })
+      .getByRole('button', { name: 'Archivados' })
+      .click();
     await expect(page.getByRole('row', { name: /Desplazamiento.*Archivado/ })).toBeVisible();
     await expect(page.getByRole('listbox')).toHaveCount(0);
     await expectNoA11yViolations(page);

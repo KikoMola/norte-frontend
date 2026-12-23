@@ -62,7 +62,10 @@
       "cancel": "Cancelar",
       "saved": "Producto «{{name}}» guardado.",
       "stale": "Otra persona ha cambiado este producto mientras lo editabas. Recarga para ver la versión actual.",
-      "reload": "Recargar"
+      "reload": "Recargar",
+      "sections": {
+        "item": "Producto o servicio"
+      }
     }
   }
 }
