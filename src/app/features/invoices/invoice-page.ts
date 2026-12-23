@@ -37,9 +37,9 @@ import { type InvoiceUpdate, PaymentDialog, SendInvoiceDialog } from './invoice-
 import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
 
 /**
- * Una factura (paso 1.19). Si es un borrador, abre el editor. Si está emitida, enseña lo que ya no cambia (número,
- * cliente, líneas, desglose) y lo que sí: cobros, vencimientos y el registro de eventos; con acciones para descargar
- * el PDF, enviarla por correo y registrar o deshacer cobros.
+ * Una factura (paso 1.19). Si es un borrador, abre el editor. Si está emitida, enseña a la izquierda el documento,
+ * que ya no cambia (cliente, líneas, desglose), y a la derecha lo que sí: cuánto queda por cobrar, los cobros y el
+ * registro de eventos; con acciones para descargar el PDF, enviarla por correo y registrar o deshacer cobros.
  */
 @Component({
   selector: 'app-invoice-page',
@@ -76,9 +76,12 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
         @let state = stateOf(invoice);
         <app-page-header
           [heading]="'invoices.view.title' | translate: { number: invoice.number }"
-          [breadcrumb]="'invoices.list.title' | translate"
+          [back]="'invoices.list.title' | translate"
+          backLink="/facturas"
         >
-          <app-badge [tone]="tones[state]">{{ 'invoices.state.' + state | translate }}</app-badge>
+          <app-badge headerBadge [tone]="tones[state]">{{
+            'invoices.state.' + state | translate
+          }}</app-badge>
           <button appButton type="button" [loading]="downloading()" (click)="download()">
             <app-icon name="lucideDownload" />{{ 'invoices.view.pdf' | translate }}
           </button>
@@ -98,145 +101,163 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
           }
         </app-page-header>
 
-        <div class="flex flex-col gap-6">
-          @if (invoice.overdue) {
-            <app-alert tone="err" [heading]="'invoices.view.overdueTitle' | translate">
-              {{
-                'invoices.view.overdue' | translate: { amount: money(invoice.totals.outstanding) }
-              }}
-            </app-alert>
-          }
+        @if (invoice.overdue) {
+          <app-alert tone="err" [heading]="'invoices.view.overdueTitle' | translate">
+            {{ 'invoices.view.overdue' | translate: { amount: money(invoice.totals.outstanding) } }}
+          </app-alert>
+        }
 
-          <div class="grid grid-cols-2 items-start gap-6 max-[900px]:grid-cols-1">
-            <app-panel [heading]="'invoices.view.customer' | translate">
-              <dl appDescriptionList>
-                <div appDescription [term]="'invoices.view.name' | translate">
-                  {{ invoice.customer.name }}
-                </div>
-                <div appDescription [term]="'invoices.view.taxId' | translate" numeric>
-                  {{ invoice.customer.taxId }}
-                </div>
-                <div
-                  appDescription
-                  [term]="'invoices.view.email' | translate"
-                  [empty]="!invoice.customer.email"
-                >
-                  {{ invoice.customer.email }}
-                </div>
-              </dl>
-            </app-panel>
-            <app-panel [heading]="'invoices.view.data' | translate">
-              <dl appDescriptionList>
-                <div appDescription [term]="'invoices.view.issueDate' | translate" numeric>
-                  {{ date(invoice.issueDate) }}
-                </div>
-                <div
-                  appDescription
-                  [term]="'invoices.view.paymentMethod' | translate"
-                  [empty]="!invoice.paymentMethodName"
-                >
-                  {{ invoice.paymentMethodName }}
-                </div>
-                <div
-                  appDescription
-                  [term]="'invoices.view.dueDates' | translate"
-                  [empty]="!invoice.dueDates.length"
-                >
-                  <ul class="num">
-                    @for (due of invoice.dueDates; track due.date) {
-                      <li>{{ date(due.date) }} · {{ money(due.amount) }}</li>
-                    }
-                  </ul>
-                </div>
-              </dl>
-            </app-panel>
-          </div>
-
-          <app-panel [heading]="'invoices.view.lines' | translate" flush>
-            <!-- En el móvil la tabla se desplaza: la zona se alcanza con el teclado para poder moverla con las flechas. -->
-            <div
-              class="overflow-x-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-              tabindex="0"
-              role="region"
-              [attr.aria-label]="'invoices.view.lines' | translate"
-            >
-              <table class="w-full text-body">
-                <caption class="sr-only">
-                  {{
-                    'invoices.view.lines' | translate
-                  }}
-                </caption>
-                <thead class="text-left text-small text-text-2">
-                  <tr class="border-b border-border">
-                    <th scope="col" class="px-5 py-2.5 font-medium">
-                      {{ 'ui.lines.description' | translate }}
-                    </th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                      {{ 'ui.lines.quantity' | translate }}
-                    </th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                      {{ 'ui.lines.unitPrice' | translate }}
-                    </th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                      {{ 'ui.lines.discount' | translate }}
-                    </th>
-                    <th scope="col" class="px-3 py-2.5 text-right font-medium">
-                      {{ 'ui.lines.vat' | translate }}
-                    </th>
-                    <th scope="col" class="px-5 py-2.5 text-right font-medium">
-                      {{ 'ui.lines.base' | translate }}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (line of invoice.lines; track $index) {
-                    <tr class="border-b border-border last:border-0">
-                      <td class="whitespace-pre-line px-5 py-2.5">{{ line.description }}</td>
-                      <td class="num px-3 py-2.5 text-right">
-                        {{ number(line.quantity) }} {{ 'invoices.units.' + line.unit | translate }}
-                      </td>
-                      <td class="num px-3 py-2.5 text-right">{{ money(line.unitPrice) }}</td>
-                      <td class="num px-3 py-2.5 text-right">
-                        {{ line.discount ? percent(line.discount) : '—' }}
-                      </td>
-                      <td class="num px-3 py-2.5 text-right">{{ percent(line.vatRate) }}</td>
-                      <td class="num px-5 py-2.5 text-right">{{ money(line.base) }}</td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
+        <div
+          class="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-x-12 gap-y-10 max-[1160px]:grid-cols-1"
+        >
+          <!-- El documento, con el mismo orden que el PDF: a quién, cuándo, qué y cuánto. -->
+          <article
+            class="flex min-w-0 flex-col gap-10 rounded-lg border border-border p-10 max-[700px]:gap-8 max-[700px]:p-5"
+          >
+            <div class="flex flex-wrap justify-between gap-x-12 gap-y-6">
+              <section class="flex min-w-0 flex-col">
+                <h2 class="mb-1.5 text-small font-medium text-text-2">
+                  {{ 'invoices.view.customer' | translate }}
+                </h2>
+                <p class="wide text-h2 font-semibold">{{ invoice.customer.name }}</p>
+                <p class="num text-text-2">
+                  {{ 'invoices.view.taxId' | translate }} {{ invoice.customer.taxId }}
+                </p>
+                @if (invoice.customer.email) {
+                  <p class="wrap-anywhere text-text-2">{{ invoice.customer.email }}</p>
+                }
+              </section>
+              <section class="w-[300px] max-w-full">
+                <h2 class="sr-only">{{ 'invoices.view.data' | translate }}</h2>
+                <dl appDescriptionList>
+                  <div appDescription [term]="'invoices.view.issueDate' | translate" numeric>
+                    {{ date(invoice.issueDate) }}
+                  </div>
+                  <div
+                    appDescription
+                    [term]="'invoices.view.paymentMethod' | translate"
+                    [empty]="!invoice.paymentMethodName"
+                  >
+                    {{ invoice.paymentMethodName }}
+                  </div>
+                </dl>
+              </section>
             </div>
-            <div class="border-t border-border px-5 py-4">
+
+            <section>
+              <h2 class="sr-only">{{ 'invoices.view.lines' | translate }}</h2>
+              <!-- En el móvil la tabla se desplaza: la zona se alcanza con el teclado para moverla con las flechas. -->
+              <div
+                class="overflow-x-auto focus-visible:-outline-offset-2"
+                tabindex="0"
+                role="region"
+                [attr.aria-label]="'invoices.view.lines' | translate"
+              >
+                <table class="w-full text-body">
+                  <caption class="sr-only">
+                    {{
+                      'invoices.view.lines' | translate
+                    }}
+                  </caption>
+                  <thead class="text-left text-small text-text-2">
+                    <tr class="border-b border-text">
+                      <th scope="col" class="min-w-44 py-2.5 pr-3 font-medium">
+                        {{ 'ui.lines.description' | translate }}
+                      </th>
+                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
+                        {{ 'ui.lines.quantity' | translate }}
+                      </th>
+                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
+                        {{ 'ui.lines.unitPrice' | translate }}
+                      </th>
+                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
+                        {{ 'ui.lines.discount' | translate }}
+                      </th>
+                      <th scope="col" class="px-3 py-2.5 text-right font-medium">
+                        {{ 'ui.lines.vat' | translate }}
+                      </th>
+                      <th scope="col" class="py-2.5 pl-3 text-right font-medium">
+                        {{ 'ui.lines.base' | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (line of invoice.lines; track $index) {
+                      <tr class="border-b border-border align-baseline">
+                        <td class="py-3 pr-3 whitespace-pre-line">{{ line.description }}</td>
+                        <td class="num px-3 py-3 text-right whitespace-nowrap">
+                          {{ number(line.quantity) }}
+                          {{ 'invoices.units.' + line.unit | translate }}
+                        </td>
+                        <td class="num px-3 py-3 text-right whitespace-nowrap">
+                          {{ money(line.unitPrice) }}
+                        </td>
+                        <td class="num px-3 py-3 text-right whitespace-nowrap">
+                          {{ line.discount ? percent(line.discount) : '—' }}
+                        </td>
+                        <td class="num px-3 py-3 text-right whitespace-nowrap">
+                          {{ percent(line.vatRate) }}
+                        </td>
+                        <td class="num py-3 pl-3 text-right font-semibold whitespace-nowrap">
+                          {{ money(line.base) }}
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
               <app-totals
+                class="mt-6"
                 [rows]="totals()"
                 [totalLabel]="'invoices.totals.total' | translate"
                 [total]="money(invoice.totals.total)"
               />
-            </div>
-          </app-panel>
+            </section>
+          </article>
 
-          <div class="grid grid-cols-2 items-start gap-6 max-[900px]:grid-cols-1">
+          <div class="flex min-w-0 flex-col gap-10">
+            <app-panel [heading]="'invoices.view.collection' | translate">
+              <p class="text-small text-text-2">{{ 'invoices.view.outstanding' | translate }}</p>
+              <p class="num wide text-figure font-semibold" [class.text-err]="invoice.overdue">
+                {{ money(invoice.totals.outstanding) }}
+              </p>
+              <!-- La barra repite lo que dice el texto de debajo. -->
+              <div class="mt-3 h-1.5 overflow-hidden bg-surface-3" aria-hidden="true">
+                <div class="h-full bg-ok" [style.width.%]="collected()"></div>
+              </div>
+              <p class="num mt-2 text-small text-text-2">
+                {{
+                  'invoices.view.collectedOf'
+                    | translate
+                      : { paid: money(invoice.totals.paid), total: money(invoice.totals.total) }
+                }}
+              </p>
+              @if (invoice.dueDates.length) {
+                <ul class="num mt-4 flex flex-col gap-1.5">
+                  @for (due of invoice.dueDates; track due.date) {
+                    <li class="flex items-baseline justify-between gap-4">
+                      <span>{{ 'invoices.view.dueOn' | translate: { date: date(due.date) } }}</span>
+                      <span>{{ money(due.amount) }}</span>
+                    </li>
+                  }
+                </ul>
+              }
+            </app-panel>
+
             <app-panel [heading]="'invoices.view.payments' | translate">
-              <dl appDescriptionList class="mb-4">
-                <div appDescription [term]="'invoices.view.paid' | translate" numeric>
-                  {{ money(invoice.totals.paid) }}
-                </div>
-                <div appDescription [term]="'invoices.view.outstanding' | translate" numeric>
-                  {{ money(invoice.totals.outstanding) }}
-                </div>
-              </dl>
               @if (invoice.payments.length) {
                 <ul class="flex flex-col divide-y divide-border">
                   @for (payment of invoice.payments; track payment.id) {
-                    <li class="flex items-center justify-between gap-3 py-2">
-                      <span class="num"
-                        >{{ date(payment.paidOn) }} · {{ money(payment.amount) }}</span
-                      >
-                      @if (payment.note) {
-                        <span class="flex-1 truncate text-small text-text-2">{{
-                          payment.note
-                        }}</span>
-                      }
+                    <li class="flex items-center gap-3 py-2 first:pt-0">
+                      <span class="flex min-w-0 flex-1 flex-col">
+                        <span class="num">{{ date(payment.paidOn) }}</span>
+                        @if (payment.note) {
+                          <span class="text-small wrap-anywhere text-text-2">{{
+                            payment.note
+                          }}</span>
+                        }
+                      </span>
+                      <span class="num font-semibold">{{ money(payment.amount) }}</span>
                       <ng-container *appCan="'invoice:collect'">
                         <button
                           appButton
@@ -244,6 +265,7 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
                           variant="ghost"
                           size="sm"
                           iconOnly
+                          class="-mr-2"
                           [appMenuTrigger]="paymentMenu"
                           [attr.aria-label]="
                             'invoices.view.paymentActions'
@@ -271,9 +293,9 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
             </app-panel>
 
             <app-panel [heading]="'invoices.view.events' | translate">
-              <ol class="flex flex-col gap-2.5">
+              <ol class="flex flex-col gap-3">
                 @for (event of events(); track $index) {
-                  <li class="flex flex-col">
+                  <li class="flex flex-col wrap-anywhere">
                     <span>
                       {{
                         'invoices.events.' + event.kind
@@ -290,7 +312,7 @@ import { STATE_TONES, invoiceState, totalsRows } from './invoice-format';
                 }
               </ol>
               @if (invoice.hash) {
-                <p class="mt-4 break-all text-small text-text-2">
+                <p class="mt-4 text-small break-all text-text-2">
                   {{ 'invoices.view.hash' | translate }} <span class="num">{{ invoice.hash }}</span>
                 </p>
               }
@@ -354,6 +376,12 @@ export class InvoicePage {
           this.i18n.current(),
         )
       : [];
+  });
+  /** Parte cobrada, de 0 a 100, para la barra. Solo se pinta: los importes los calcula el servidor. */
+  protected readonly collected = computed(() => {
+    const totals = this.loaded()?.invoice.totals;
+    const total = Number(totals?.total.amount ?? 0);
+    return total > 0 ? Math.min(100, (Number(totals?.paid.amount) / total) * 100) : 0;
   });
   /** Del más reciente al más antiguo. */
   protected readonly events = computed(() => [...(this.loaded()?.invoice.events ?? [])].reverse());

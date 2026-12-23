@@ -56,7 +56,7 @@ const PERCENT = /^\d{1,3}([.,]\d{1,4})?$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
- * Editor de una factura en borrador (paso 1.19), como en el lienzo. Los totales los calcula el servidor al guardar
+ * Editor de una factura en borrador (paso 1.19). Los totales los calcula el servidor al guardar
  * (mismo redondeo que al emitir, ADR 0010); mientras hay cambios sin guardar se avisa. Emitir guarda antes lo que haya
  * cambiado y después asigna el número: desde ahí la factura ya no se edita.
  */
@@ -89,7 +89,8 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
           ? ('invoices.editor.editTitle' | translate)
           : ('invoices.editor.newTitle' | translate)
       "
-      [breadcrumb]="'invoices.list.title' | translate"
+      [back]="'invoices.list.title' | translate"
+      backLink="/facturas"
     >
       <!-- Arriba y no al pie: los avisos salen abajo a la derecha y taparían las acciones. -->
       @if (saved()) {
@@ -114,7 +115,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
     <form
       id="invoice-form"
-      class="flex flex-col gap-6"
+      class="flex flex-col gap-10"
       [formGroup]="form"
       (ngSubmit)="save()"
       novalidate
@@ -126,7 +127,9 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
       }
 
       <app-panel [heading]="'invoices.editor.header' | translate">
-        <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
+        <div
+          class="grid grid-cols-[minmax(0,1.8fr)_repeat(3,minmax(0,1fr))] gap-x-5 gap-y-4 max-[1240px]:grid-cols-2 max-[640px]:grid-cols-1"
+        >
           <app-field
             [label]="'invoices.editor.customer' | translate"
             [error]="errorFor('customerId')"
@@ -168,10 +171,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
           >
             <app-select formControlName="withholdingTaxTypeId" [options]="withholdingOptions()" />
           </app-field>
-          <app-checkbox
-            class="col-span-2 max-[900px]:col-span-1"
-            formControlName="equivalenceSurcharge"
-          >
+          <app-checkbox class="col-span-full" formControlName="equivalenceSurcharge">
             {{ 'invoices.editor.equivalenceSurcharge' | translate }}
           </app-checkbox>
         </div>
@@ -196,7 +196,7 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
       </app-panel>
 
       <div
-        class="grid grid-cols-[minmax(0,1fr)_minmax(0,360px)] items-start gap-6 max-[900px]:grid-cols-1"
+        class="grid grid-cols-[minmax(0,1fr)_minmax(0,380px)] items-start gap-x-14 gap-y-10 max-[900px]:grid-cols-1"
       >
         <app-panel [heading]="'invoices.editor.notes' | translate">
           <app-field [label]="'invoices.editor.notesLabel' | translate" [error]="errorFor('notes')">
