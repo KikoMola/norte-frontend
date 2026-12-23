@@ -84,7 +84,8 @@
       "activities": "Activities",
       "activitiesEmpty": "No activities yet.",
       "logActivity": "Log activity",
-      "path": "Progress through the pipeline"
+      "path": "Progress through the pipeline",
+      "quote": "Create quote"
     },
     "win": {
       "title": "Mark “{{title}}” as won",

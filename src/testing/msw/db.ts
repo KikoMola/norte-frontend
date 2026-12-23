@@ -17,6 +17,7 @@ import { getGetMeResponseMock } from '../../app/api/mocks';
 import { seedActivities, seedOpportunities, seedStages, seedUsers } from './opportunities-seed';
 import { seedProducts } from './products-mock';
 import { seedPaymentMethods, seedTaxTypes } from './settings-seed';
+import { resetTrade } from './trade-db';
 
 /**
  * Base de datos en memoria para MSW: modo mock en desarrollo, Vitest, Storybook y E2E.
@@ -77,8 +78,15 @@ const seedCompanies = (): Company[] => [
   },
   company('Globex Levante S.A.', 'A58818501', '2026-11-23T16:05:00Z'),
   company('Talleres Ebro S.L.', 'B50000009', '2026-11-20T11:12:00Z'),
-  company('Construcciones Duero S.A.', 'A47000005', '2026-11-18T08:45:00Z'),
-  company('Distribuciones Turia S.L.', 'B46000006', '2026-11-12T17:20:00Z'),
+  {
+    ...company('Construcciones Duero S.A.', 'A47000005', '2026-11-18T08:45:00Z'),
+    isSupplier: true,
+  },
+  {
+    ...company('Distribuciones Turia S.L.', 'B46000006', '2026-11-12T17:20:00Z'),
+    email: 'pedidos@turia.test',
+    isSupplier: true,
+  },
 ];
 
 const seedContacts = (): Contact[] => [
@@ -188,6 +196,7 @@ export function resetDb(overrides: Partial<MockDb> = {}): void {
   db.opportunities = seedOpportunities();
   db.activities = seedActivities();
   Object.assign(db, overrides);
+  resetTrade();
 }
 
 export function company(name: string, taxId: string, createdAt: string): Company {
