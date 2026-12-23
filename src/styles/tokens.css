@@ -1,16 +1,20 @@
 /*
- * Tokens de diseño de Norte (paso 0.25). ÚNICO sitio donde se definen colores, radios, tipografía y sombras.
- * Valores trasladados del lienzo de diseño (ver design/README.md). Los nombres son los del lienzo:
+ * Tokens de diseño de Norte. ÚNICO sitio donde se definen colores, radios, tipografía y sombras.
+ * La idea y las reglas de uso están en design/README.md. En dos líneas:
  *
- *   bg · surface · surface-2 · surface-3       fondos, de más lejano a más elevado
- *   text · text-2 · text-3                     texto principal, secundario y terciario
- *   border · border-strong                     bordes de paneles y de controles
- *   accent · accent-hover · on-accent          un solo acento (petróleo)
- *   accent-soft · accent-text                  fondo y texto suaves del acento (activo, info)
- *   ok · warn · err · neu (+ -bg)              estados; siempre acompañados de texto
+ *   - Tinta sobre piedra. La interfaz es neutra para que el color solo hable de estados (cobrada, vencida…).
+ *   - Un único color de marca, el amarillo de la flecha del Camino (`mark`), con un único significado: «estás aquí».
  *
- * En plantillas se usan como utilidades de Tailwind: bg-surface, text-text-2, border-border-strong,
- * bg-accent-soft, rounded-r, font-cond, text-small… Nunca colores literales en los componentes.
+ *   bg · surface · surface-2 · surface-3       piedra del marco, hoja de trabajo, relleno suave y relleno medio
+ *   text · text-2 · text-3                     tinta principal, secundaria y terciaria
+ *   border · border-strong                     filetes y bordes de controles
+ *   accent · accent-hover · on-accent          tinta de la acción principal, casillas y foco
+ *   accent-soft · accent-text                  opción resaltada en listas y texto de los enlaces
+ *   mark · mark-soft · on-mark                 la flecha: sección actual, hoy, etapa en curso, mes en curso
+ *   ok · warn · err · info · neu (+ -bg)       estados; siempre acompañados de texto
+ *
+ * En plantillas se usan como utilidades de Tailwind: bg-surface, text-text-2, border-border-strong, bg-mark,
+ * rounded-r, text-small… Nunca colores literales en los componentes.
  * El tema se elige con data-theme="light|dark" en <html> (servicio Theme).
  */
 
@@ -18,58 +22,68 @@
 
 :root,
 [data-theme='light'] {
-  --bg: #f4f6f6;
+  --bg: #eeefec;
   --surface: #ffffff;
-  --surface-2: #eef1f1;
-  --surface-3: #e4e9e9;
-  --text: #142021;
-  --text-2: #4a5759;
-  --text-3: #5f6c6e;
-  --border: #cdd5d6;
-  --border-strong: #7f8c8f;
-  --accent: #0b6378;
-  --accent-hover: #08505f;
+  --surface-2: #f5f6f4;
+  --surface-3: #e6e8e4;
+  --text: #171a1b;
+  --text-2: #4a5153;
+  --text-3: #636b6d;
+  --border: #dcdfda;
+  --border-strong: #828a88;
+  --accent: #171a1b;
+  --accent-hover: #363c3e;
   --on-accent: #ffffff;
-  --accent-soft: #e1eff2;
-  --accent-text: #0b5b6e;
-  --ok: #1c6b3a;
-  --ok-bg: #e3f2e8;
-  --warn: #7a4e00;
-  --warn-bg: #fbf0d9;
-  --err: #a62b22;
-  --err-bg: #fbe7e5;
-  --neu: #4a5759;
-  --neu-bg: #ebefef;
-  --overlay: rgb(20 32 33 / 0.48);
-  --shadow-pop: 0 1px 2px rgb(10 30 35 / 0.08), 0 8px 24px rgb(10 30 35 / 0.14);
+  --accent-soft: #fff1b8;
+  --accent-text: #171a1b;
+  --mark: #ffcc1a;
+  --mark-soft: #fff1b8;
+  --on-mark: #171a1b;
+  --ok: #17683b;
+  --ok-bg: #e1f2e7;
+  --warn: #8a4600;
+  --warn-bg: #fdebd6;
+  --err: #b0271c;
+  --err-bg: #fce8e5;
+  --info: #1f4f9c;
+  --info-bg: #e5edf9;
+  --neu: #4a5153;
+  --neu-bg: #eaece8;
+  --overlay: rgb(23 26 27 / 0.5);
+  --shadow-pop: 0 1px 2px rgb(23 26 27 / 0.08), 0 12px 32px rgb(23 26 27 / 0.16);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0f1719;
-  --surface: #162124;
-  --surface-2: #1d2a2d;
-  --surface-3: #243336;
-  --text: #e3eaea;
-  --text-2: #a2b0b1;
-  --text-3: #8d9c9e;
-  --border: #2a383b;
-  --border-strong: #5e6f72;
-  --accent: #5bb8cc;
-  --accent-hover: #7cc8d9;
-  --on-accent: #0a1d22;
-  --accent-soft: #16343b;
-  --accent-text: #7cc8d9;
-  --ok: #6cc98c;
-  --ok-bg: #15301f;
-  --warn: #e5b456;
-  --warn-bg: #33280f;
-  --err: #f08a80;
-  --err-bg: #3a1a18;
-  --neu: #a2b0b1;
-  --neu-bg: #233033;
-  --overlay: rgb(4 10 11 / 0.64);
-  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.45);
+  --bg: #14181a;
+  --surface: #1b2022;
+  --surface-2: #23292b;
+  --surface-3: #2e3538;
+  --text: #eceeea;
+  --text-2: #b1b8b6;
+  --text-3: #98a09e;
+  --border: #30373a;
+  --border-strong: #717a79;
+  --accent: #eceeea;
+  --accent-hover: #ffffff;
+  --on-accent: #171a1b;
+  --accent-soft: #453a12;
+  --accent-text: #eceeea;
+  --mark: #f7c526;
+  --mark-soft: #453a12;
+  --on-mark: #171a1b;
+  --ok: #74cc93;
+  --ok-bg: #18321f;
+  --warn: #f0ab62;
+  --warn-bg: #3b2812;
+  --err: #f59186;
+  --err-bg: #401d1a;
+  --info: #93b9f2;
+  --info-bg: #1b2d49;
+  --neu: #b1b8b6;
+  --neu-bg: #2e3538;
+  --overlay: rgb(6 8 9 / 0.66);
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
 
@@ -89,12 +103,17 @@
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-text: var(--accent-text);
+  --color-mark: var(--mark);
+  --color-mark-soft: var(--mark-soft);
+  --color-on-mark: var(--on-mark);
   --color-ok: var(--ok);
   --color-ok-bg: var(--ok-bg);
   --color-warn: var(--warn);
   --color-warn-bg: var(--warn-bg);
   --color-err: var(--err);
   --color-err-bg: var(--err-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
   --color-neu: var(--neu);
   --color-neu-bg: var(--neu-bg);
   --color-overlay: var(--overlay);
@@ -161,37 +180,38 @@
     }
   }
 
-  /* Radios: 3 px badges y casillas, 4 px controles, 6 px paneles y diálogos. */
+  /* Radios: 3 px insignias y casillas, 6 px controles, 10 px superficies flotantes y documentos. */
   --radius-*: initial;
   --radius-sm: 3px;
-  --radius-r: 4px;
-  --radius-lg: 6px;
+  --radius-r: 6px;
+  --radius-lg: 10px;
   --radius-full: 9999px;
 
+  /*
+   * Archivo, variable en peso (100–900) y anchura (62–125 %). El texto va a su anchura normal; títulos y cifras
+   * importantes se ensanchan con la utilidad `wide` (styles.css), como la rotulación de una señal.
+   */
   --font-*: initial;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
 
-  /* Escala tipográfica del lienzo (tamaño/interlineado). La condensada 13/16 solo en cabeceras de tabla. */
+  /* Escala tipográfica (tamaño/interlineado). */
   --text-*: initial;
-  --text-display: 32px;
-  --text-display--line-height: 40px;
+  --text-display: 40px;
+  --text-display--line-height: 44px;
   --text-h1: 24px;
-  --text-h1--line-height: 32px;
-  --text-h2: 20px;
-  --text-h2--line-height: 28px;
-  --text-h3: 16px;
-  --text-h3--line-height: 24px;
+  --text-h1--line-height: 30px;
+  --text-h2: 19px;
+  --text-h2--line-height: 26px;
+  --text-h3: 15px;
+  --text-h3--line-height: 22px;
   --text-body: 14px;
   --text-body--line-height: 20px;
   --text-small: 13px;
   --text-small--line-height: 18px;
   --text-micro: 12px;
   --text-micro--line-height: 16px;
-  --text-cond: 13px;
-  --text-cond--line-height: 16px;
-  --text-figure: 26px;
+  --text-figure: 28px;
   --text-figure--line-height: 34px;
-  --text-brand: 17px;
+  --text-brand: 18px;
   --text-brand--line-height: 24px;
 }
