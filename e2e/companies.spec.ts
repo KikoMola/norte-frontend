@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 
-import { navigateTo } from './nav';
+import { navigateTo, showAccount } from './nav';
 
 /** WCAG 2.1 A y AA, como exige la definición de hecho. */
 async function expectNoA11yViolations(page: Page) {
@@ -129,7 +129,10 @@ test('busca empresas y muestra el estado vacío', async ({ page }) => {
 
 test('cambia de idioma', async ({ page }) => {
   await page.goto('/empresas');
-  await page.getByRole('button', { name: 'Cambiar el idioma a English' }).click();
+  await showAccount(page);
+  await page.getByRole('button', { name: 'Cambiar el idioma a English' }).last().click();
+  // En el móvil cierra el cajón, que deja lo de detrás fuera del árbol de accesibilidad.
+  await page.keyboard.press('Escape');
   await expect(page.getByRole('heading', { level: 1, name: 'Companies' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
