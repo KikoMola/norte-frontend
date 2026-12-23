@@ -32,8 +32,8 @@ import { Dialogs } from '../../ui/dialog/dialog';
 import { Icon } from '../../ui/icon/icon';
 import { Kanban, KanbanCard, type KanbanColumn, type KanbanMove } from '../../ui/kanban/kanban';
 import { PageHeader } from '../../ui/page-header/page-header';
-import { Panel } from '../../ui/panel/panel';
 import { Search } from '../../ui/search/search';
+import { Segmented, type SegmentedOption } from '../../ui/segmented/segmented';
 import { Select, type SelectOption } from '../../ui/select/select';
 import { Toasts } from '../../ui/toast/toast';
 import { OpportunityCard } from './opportunity-card';
@@ -52,7 +52,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 const WON = 'won';
 
 /**
- * Oportunidades (paso 2.6): el embudo kanban del lienzo, con una columna por etapa y otra de ganadas este mes, o una
+ * Oportunidades (paso 2.6): el embudo kanban, con una columna por etapa y otra de ganadas este mes, o una
  * tabla con filtro por estado. Arrastrar (o mover con el teclado) cambia la etapa al momento y, si el servidor no lo
  * acepta, la deja donde estaba; soltarla en «Ganadas» pide confirmación. La vista va en la URL (`?vista=tabla`).
  */
@@ -68,9 +68,9 @@ const WON = 'won';
     KanbanCard,
     OpportunityCard,
     PageHeader,
-    Panel,
     RouterLink,
     Search,
+    Segmented,
     Select,
     TranslatePipe,
   ],
@@ -79,35 +79,14 @@ const WON = 'won';
   template: `
     <app-page-header
       [heading]="'opportunities.list.title' | translate"
-      [breadcrumb]="'opportunities.breadcrumb' | translate"
       [description]="summaryText()"
     >
-      <div
-        class="inline-flex"
-        role="group"
-        [attr.aria-label]="'opportunities.list.view' | translate"
-      >
-        <button
-          appButton
-          type="button"
-          class="rounded-r-none"
-          [attr.aria-pressed]="!isTable()"
-          [variant]="isTable() ? 'secondary' : 'primary'"
-          (click)="setView(null)"
-        >
-          <app-icon name="lucideKanban" />{{ 'opportunities.list.funnel' | translate }}
-        </button>
-        <button
-          appButton
-          type="button"
-          class="-ml-px rounded-l-none"
-          [attr.aria-pressed]="isTable()"
-          [variant]="isTable() ? 'primary' : 'secondary'"
-          (click)="setView('tabla')"
-        >
-          <app-icon name="lucideList" />{{ 'opportunities.list.table' | translate }}
-        </button>
-      </div>
+      <app-segmented
+        [label]="'opportunities.list.view' | translate"
+        [options]="viewOptions()"
+        [value]="isTable() ? 'tabla' : 'embudo'"
+        (valueChange)="setView($event)"
+      />
       <a *appCan="'opportunity:edit'" appButton variant="primary" routerLink="nueva">
         <app-icon name="lucidePlus" />{{ 'opportunities.list.new' | translate }}
       </a>
@@ -115,25 +94,23 @@ const WON = 'won';
 
     <div class="flex flex-wrap items-center gap-2">
       <app-search
-        class="max-w-[320px] flex-[1_1_240px]"
+        class="max-w-[320px] flex-[1_1_240px] max-[700px]:max-w-none max-[700px]:basis-full"
         [(value)]="searchText"
         [placeholder]="'opportunities.list.search' | translate"
         [label]="'opportunities.list.searchLabel' | translate"
       />
       <app-select
-        class="w-56"
+        class="w-60 max-[700px]:w-full"
         [attr.aria-label]="'opportunities.list.ownerLabel' | translate"
         [options]="ownerOptions()"
         [value]="ownerId()"
         (valueChange)="ownerId.set($any($event))"
       />
       @if (isTable()) {
-        <app-select
-          class="w-40"
-          [attr.aria-label]="'opportunities.list.statusLabel' | translate"
+        <app-segmented
+          [label]="'opportunities.list.statusLabel' | translate"
           [options]="statusOptions()"
-          [value]="statusFilter()"
-          (valueChange)="statusFilter.set($any($event))"
+          [(value)]="statusFilter"
         />
       } @else {
         <span class="ml-auto text-small text-text-2 max-[900px]:hidden">{{
@@ -143,39 +120,37 @@ const WON = 'won';
     </div>
 
     @if (isTable()) {
-      <app-panel flush>
-        <app-data-table
-          [columns]="columns()"
-          [rows]="rows()"
-          [rowId]="rowId"
-          [status]="tableStatus()"
-          [traceId]="tableTraceId()"
-          [caption]="'opportunities.list.caption' | translate"
-          [hasPrevious]="cursors().length > 1"
-          [hasNext]="!!nextCursor()"
-          [summary]="'opportunities.list.pageCount' | translate: { count: rows().length }"
-          emptyIcon="lucideKanban"
-          [emptyTitle]="
-            query()
-              ? ('opportunities.list.noResultsTitle' | translate: { q: query() })
-              : ('opportunities.list.emptyTitle' | translate)
-          "
-          [emptyBody]="
-            (query() ? 'opportunities.list.noResultsBody' : 'opportunities.list.emptyBody')
-              | translate
-          "
-          (next)="goNext()"
-          (previous)="goPrevious()"
-          (retry)="table.reload()"
-        >
-          <ng-template appCell="title" let-deal>
-            <a class="font-medium text-text" [routerLink]="deal.id">{{ deal.title }}</a>
-          </ng-template>
-        </app-data-table>
-      </app-panel>
+      <app-data-table
+        [columns]="columns()"
+        [rows]="rows()"
+        [rowId]="rowId"
+        [status]="tableStatus()"
+        [traceId]="tableTraceId()"
+        [caption]="'opportunities.list.caption' | translate"
+        [hasPrevious]="cursors().length > 1"
+        [hasNext]="!!nextCursor()"
+        [summary]="'opportunities.list.pageCount' | translate: { count: rows().length }"
+        emptyIcon="lucideKanban"
+        [emptyTitle]="
+          query()
+            ? ('opportunities.list.noResultsTitle' | translate: { q: query() })
+            : ('opportunities.list.emptyTitle' | translate)
+        "
+        [emptyBody]="
+          (query() ? 'opportunities.list.noResultsBody' : 'opportunities.list.emptyBody')
+            | translate
+        "
+        (next)="goNext()"
+        (previous)="goPrevious()"
+        (retry)="table.reload()"
+      >
+        <ng-template appCell="title" let-deal>
+          <a class="entity" [routerLink]="deal.id">{{ deal.title }}</a>
+        </ng-template>
+      </app-data-table>
     } @else if (boardError()) {
       <div
-        class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-err bg-err-bg px-4 py-3"
+        class="flex flex-wrap items-center justify-between gap-3 rounded-r bg-err-bg px-4 py-3"
         role="alert"
       >
         <span>{{ 'opportunities.list.loadError' | translate }}</span>
@@ -313,6 +288,22 @@ export class OpportunitiesPage {
       : columns.map((column) => ({ ...column, droppable: false }));
   });
 
+  protected readonly viewOptions = computed<SegmentedOption[]>(() => {
+    this.language();
+    return [
+      {
+        value: 'embudo',
+        label: this.translate.instant('opportunities.list.funnel') as string,
+        icon: 'lucideKanban',
+      },
+      {
+        value: 'tabla',
+        label: this.translate.instant('opportunities.list.table') as string,
+        icon: 'lucideList',
+      },
+    ];
+  });
+
   protected readonly summaryText = computed(() => {
     this.language();
     const summary = this.summary.value();
@@ -350,7 +341,7 @@ export class OpportunitiesPage {
     ];
   });
 
-  protected readonly statusOptions = computed<SelectOption<ListOpportunitiesStatus>[]>(() => {
+  protected readonly statusOptions = computed<SegmentedOption<ListOpportunitiesStatus>[]>(() => {
     this.language();
     return (['open', 'won', 'lost', 'all'] as const).map((value) => ({
       value,
@@ -395,7 +386,12 @@ export class OpportunitiesPage {
     const language = this.i18n.current();
     return [
       { id: 'title', header: 'opportunities.list.columns.title', value: (d) => d.title },
-      { id: 'company', header: 'opportunities.list.columns.company', value: (d) => d.companyName },
+      {
+        id: 'company',
+        secondary: true,
+        header: 'opportunities.list.columns.company',
+        value: (d) => d.companyName,
+      },
       {
         id: 'stage',
         header: 'opportunities.list.columns.stage',
@@ -412,17 +408,24 @@ export class OpportunitiesPage {
       },
       {
         id: 'probability',
+        secondary: true,
         header: 'opportunities.list.columns.probability',
         value: (d) => `${d.probability} %`,
         numeric: true,
       },
       {
         id: 'expectedCloseDate',
+        secondary: true,
         header: 'opportunities.list.columns.expectedCloseDate',
         value: (d) => formatDate(d.expectedCloseDate, language),
         numeric: true,
       },
-      { id: 'owner', header: 'opportunities.list.columns.owner', value: (d) => d.ownerName },
+      {
+        id: 'owner',
+        secondary: true,
+        header: 'opportunities.list.columns.owner',
+        value: (d) => d.ownerName,
+      },
     ];
   });
 
@@ -441,8 +444,10 @@ export class OpportunitiesPage {
     });
   }
 
-  protected setView(view: string | null): void {
-    void this.router.navigate([], { queryParams: { vista: view, etapa: null } });
+  protected setView(view: string): void {
+    void this.router.navigate([], {
+      queryParams: { vista: view === 'tabla' ? view : null, etapa: null },
+    });
   }
 
   protected showStage(stageId: string): void {

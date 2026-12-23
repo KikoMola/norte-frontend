@@ -83,7 +83,8 @@
       "back": "Volver a oportunidades",
       "activities": "Actividades",
       "activitiesEmpty": "Aún no hay actividades.",
-      "logActivity": "Registrar actividad"
+      "logActivity": "Registrar actividad",
+      "path": "Recorrido por el embudo"
     },
     "win": {
       "title": "Dar por ganada «{{title}}»",
@@ -128,7 +129,11 @@
       "previousMonth": "Mes anterior",
       "nextMonth": "Mes siguiente",
       "save": "Guardar",
-      "saved": "Oportunidad «{{title}}» guardada."
+      "saved": "Oportunidad «{{title}}» guardada.",
+      "sections": {
+        "what": "Qué se vende y a quién",
+        "forecast": "Previsión"
+      }
     },
     "fields": {
       "title": "el título",

@@ -10,9 +10,10 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { catchError, map, of } from 'rxjs';
 
 import { type Opportunity, OpportunitiesService } from '../../api';
 import { Can } from '../../core/auth/can';
@@ -25,8 +26,11 @@ import { Breadcrumbs } from '../../ui/breadcrumbs/breadcrumbs';
 import { Button } from '../../ui/button/button';
 import { Description, DescriptionList } from '../../ui/description-list/description-list';
 import { Dialogs } from '../../ui/dialog/dialog';
+import { type Figure, Figures } from '../../ui/figures/figures';
 import { Icon } from '../../ui/icon/icon';
+import { PageHeader } from '../../ui/page-header/page-header';
 import { Panel } from '../../ui/panel/panel';
+import { Steps } from '../../ui/steps/steps';
 import { Toasts } from '../../ui/toast/toast';
 import {
   LoseOpportunityDialog,
@@ -53,11 +57,14 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
     Can,
     Description,
     DescriptionList,
+    Figures,
     Icon,
     OpportunityActivities,
     OpportunityHistory,
+    PageHeader,
     Panel,
     RouterLink,
+    Steps,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -69,68 +76,67 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
         <a appButton routerLink="/oportunidades">{{ 'opportunities.detail.back' | translate }}</a>
       </div>
     } @else if (opportunity(); as deal) {
-      <div class="flex flex-col gap-4">
+      <app-page-header [heading]="deal.title" [floating]="false">
         <app-breadcrumbs
+          headerTop
           [label]="'ui.breadcrumb' | translate"
           [items]="[
             { label: 'opportunities.list.title' | translate, link: '/oportunidades' },
             { label: deal.title },
           ]"
         />
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div class="flex min-w-0 flex-col gap-1.5">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <h1 class="text-h1">{{ deal.title }}</h1>
-              <app-badge [tone]="tone()">{{
-                'opportunities.status.' + deal.status | translate
-              }}</app-badge>
-            </div>
-            <p class="flex flex-wrap gap-x-4 gap-y-1 text-small text-text-2">
-              <a [routerLink]="['/empresas', deal.companyId]">{{ deal.companyName }}</a>
-              <span>{{ deal.stageName }}</span>
-              <span class="tabular-nums">{{ amount() }}</span>
-            </p>
-          </div>
-          <div *appCan="'opportunity:edit'" class="flex flex-wrap items-center gap-2">
-            @if (deal.status === 'open') {
-              <a appButton [routerLink]="['/oportunidades', deal.id, 'editar']">
-                <app-icon name="lucidePencil" />{{ 'opportunities.detail.edit' | translate }}
-              </a>
-              <button appButton type="button" (click)="lose()">
-                <app-icon name="lucideCircleX" />{{ 'opportunities.detail.lose' | translate }}
-              </button>
-              <button appButton variant="primary" type="button" (click)="win()">
-                <app-icon name="lucideTrophy" />{{ 'opportunities.detail.win' | translate }}
-              </button>
-            } @else {
-              <button appButton type="button" [loading]="reopening()" (click)="reopen()">
-                <app-icon name="lucideRotateCcw" />{{ 'opportunities.detail.reopen' | translate }}
-              </button>
-            }
-          </div>
+        <app-badge headerBadge [tone]="tone()">{{
+          'opportunities.status.' + deal.status | translate
+        }}</app-badge>
+        <p headerMeta class="text-text-2">
+          <a [routerLink]="['/empresas', deal.companyId]">{{ deal.companyName }}</a>
+        </p>
+        <div *appCan="'opportunity:edit'" class="flex flex-wrap items-center gap-2">
+          @if (deal.status === 'open') {
+            <a appButton [routerLink]="['/oportunidades', deal.id, 'editar']">
+              <app-icon name="lucidePencil" />{{ 'opportunities.detail.edit' | translate }}
+            </a>
+            <button appButton type="button" (click)="lose()">
+              <app-icon name="lucideCircleX" />{{ 'opportunities.detail.lose' | translate }}
+            </button>
+            <button appButton variant="primary" type="button" (click)="win()">
+              <app-icon name="lucideTrophy" />{{ 'opportunities.detail.win' | translate }}
+            </button>
+          } @else {
+            <button appButton type="button" [loading]="reopening()" (click)="reopen()">
+              <app-icon name="lucideRotateCcw" />{{ 'opportunities.detail.reopen' | translate }}
+            </button>
+          }
         </div>
-      </div>
+      </app-page-header>
 
       @if (closedText()) {
-        <p
-          class="rounded-lg border px-4 py-3"
-          [class.border-ok]="deal.status === 'won'"
-          [class.bg-ok-bg]="deal.status === 'won'"
-          [class.border-err]="deal.status === 'lost'"
-          [class.bg-err-bg]="deal.status === 'lost'"
+        <div
+          class="rounded-r px-4 py-3"
+          [class]="deal.status === 'won' ? 'bg-ok-bg' : 'bg-err-bg'"
           role="status"
         >
-          {{ closedText() }}
+          <p class="font-semibold" [class]="deal.status === 'won' ? 'text-ok' : 'text-err'">
+            {{ closedText() }}
+          </p>
           @if (deal.closeNote) {
-            <span class="block text-text-2">{{ deal.closeNote }}</span>
+            <p>{{ deal.closeNote }}</p>
           }
-        </p>
+        </div>
+      } @else if (stages().length) {
+        <app-steps
+          [steps]="stages()"
+          [current]="deal.stageId"
+          [label]="'opportunities.detail.path' | translate"
+        />
       }
 
+      <app-figures class="mt-2 mb-4" [figures]="figures()" />
+
       <div
-        class="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start gap-6 max-[1000px]:grid-cols-1"
+        class="grid grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start gap-x-14 gap-y-10 max-[1100px]:grid-cols-1"
       >
-        <div class="flex flex-col gap-6">
+        <div class="flex min-w-0 flex-col gap-10">
           <app-panel [heading]="'opportunities.detail.data' | translate">
             @let none = 'opportunities.detail.none' | translate;
             <dl appDescriptionList>
@@ -145,22 +151,6 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
               >
                 {{ deal.contactName }}
               </div>
-              <div appDescription [term]="'opportunities.detail.amount' | translate" numeric>
-                {{ amount() }}
-              </div>
-              <div appDescription [term]="'opportunities.detail.probability' | translate" numeric>
-                {{ deal.probability }} %
-              </div>
-              <div appDescription [term]="'opportunities.detail.weighted' | translate" numeric>
-                {{ weighted() }}
-              </div>
-              <div
-                appDescription
-                [term]="'opportunities.detail.expectedCloseDate' | translate"
-                numeric
-              >
-                {{ closeDate() }}
-              </div>
               <div appDescription [term]="'opportunities.detail.owner' | translate">
                 {{ deal.ownerName }}
               </div>
@@ -173,7 +163,7 @@ const TONES: Record<Opportunity['status'], BadgeTone> = { open: 'info', won: 'ok
                 [empty]="!deal.description"
                 [emptyText]="none"
               >
-                <span class="whitespace-pre-line">{{ deal.description }}</span>
+                <span class="block max-w-[60ch] whitespace-pre-line">{{ deal.description }}</span>
               </div>
             </dl>
           </app-panel>
@@ -201,22 +191,35 @@ export class OpportunityPage {
   readonly opportunityId = input.required<string>();
 
   protected readonly opportunity = signal<Opportunity | null>(null);
+  /** Emite cuando llegan las traducciones (se cargan con la ruta) y en cada cambio de idioma. */
+  private readonly language = toSignal(this.translate.stream('opportunities.detail.amount'));
   protected readonly notFound = signal(false);
   protected readonly reopening = signal(false);
   private etag = '';
 
   protected readonly tone = computed(() => TONES[this.opportunity()?.status ?? 'open']);
-  protected readonly amount = computed(() => {
+  /** Las etapas del embudo del tenant; si no se pueden leer, la ficha se ve sin el recorrido. */
+  protected readonly stages = toSignal(
+    this.api.listOpportunityStages().pipe(
+      map((list) => list.items.map((stage) => ({ id: stage.id, label: stage.name }))),
+      catchError(() => of([])),
+    ),
+    { initialValue: [] },
+  );
+  protected readonly figures = computed<Figure[]>(() => {
+    this.language();
     const deal = this.opportunity();
-    return deal ? formatMoney(deal.amount, this.i18n.current()) : '';
-  });
-  protected readonly weighted = computed(() => {
-    const deal = this.opportunity();
-    return deal ? formatMoney(deal.weightedAmount, this.i18n.current()) : '';
-  });
-  protected readonly closeDate = computed(() => {
-    const deal = this.opportunity();
-    return deal ? formatDate(deal.expectedCloseDate, this.i18n.current()) : '';
+    if (!deal) {
+      return [];
+    }
+    const language = this.i18n.current();
+    const label = (key: string) => this.translate.instant(`opportunities.detail.${key}`) as string;
+    return [
+      { label: label('amount'), value: formatMoney(deal.amount, language) },
+      { label: label('probability'), value: `${deal.probability} %` },
+      { label: label('weighted'), value: formatMoney(deal.weightedAmount, language) },
+      { label: label('expectedCloseDate'), value: formatDate(deal.expectedCloseDate, language) },
+    ];
   });
   protected readonly closedText = computed(() => {
     const deal = this.opportunity();

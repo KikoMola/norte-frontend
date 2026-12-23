@@ -29,10 +29,12 @@ import { Session } from '../../core/auth/session';
 import { applyServerErrors, controlErrorMessage } from '../../core/forms/server-errors';
 import { handles, toProblem } from '../../core/http/http-context';
 import { I18n } from '../../core/i18n/i18n';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
 import { Combobox, type ComboboxOption } from '../../ui/combobox/combobox';
 import { DatePicker } from '../../ui/date-picker/date-picker';
 import { Field } from '../../ui/field/field';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
 import { PageHeader } from '../../ui/page-header/page-header';
@@ -46,16 +48,18 @@ const AMOUNT = /^\d{1,15}([.,]\d{1,2})?$/;
 const PROBABILITY = /^(100|\d{1,2})$/;
 
 /**
- * Alta y edición de una oportunidad (paso 2.6), con el estilo de los formularios del lienzo. La empresa se busca como
+ * Alta y edición de una oportunidad (paso 2.6). La empresa se busca como
  * el cliente de una factura; el contacto se elige entre los de esa empresa. Sin probabilidad, toma la de la etapa.
  */
 @Component({
   selector: 'app-opportunity-form-page',
   imports: [
+    Alert,
     Button,
     Combobox,
     DatePicker,
     Field,
+    FormActions,
     Icon,
     Input,
     PageHeader,
@@ -75,28 +79,26 @@ const PROBABILITY = /^(100|\d{1,2})$/;
           ? ('opportunities.form.editTitle' | translate: { title: loaded()?.title })
           : ('opportunities.form.newTitle' | translate)
       "
-      [breadcrumb]="'opportunities.list.title' | translate"
+      [back]="'opportunities.list.title' | translate"
+      backLink="/oportunidades"
     />
 
     <form
-      class="flex max-w-[880px] flex-col gap-6"
+      class="flex max-w-[920px] flex-col gap-10"
       [formGroup]="form"
       (ngSubmit)="save()"
       novalidate
     >
       @if (stale()) {
-        <div
-          class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warn bg-warn-bg px-4 py-3"
-          role="alert"
-        >
-          <span>{{ 'opportunities.stale' | translate }}</span>
-          <button appButton size="sm" type="button" (click)="load()">
+        <app-alert tone="warn"
+          >{{ 'opportunities.stale' | translate
+          }}<button alertActions appButton size="sm" type="button" (click)="load()">
             <app-icon name="lucideRefreshCw" />{{ 'opportunities.reload' | translate }}
-          </button>
-        </div>
+          </button></app-alert
+        >
       }
 
-      <app-panel>
+      <app-panel split [heading]="'opportunities.form.sections.what' | translate">
         <div class="grid grid-cols-2 gap-x-5 gap-y-4 max-[700px]:grid-cols-1">
           <app-field
             class="col-span-2 max-[700px]:col-span-1"
@@ -132,7 +134,7 @@ const PROBABILITY = /^(100|\d{1,2})$/;
         </div>
       </app-panel>
 
-      <app-panel>
+      <app-panel split [heading]="'opportunities.form.sections.forecast' | translate">
         <div class="grid grid-cols-3 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
           <app-field
             [label]="'opportunities.form.amount' | translate"
@@ -196,14 +198,13 @@ const PROBABILITY = /^(100|\d{1,2})$/;
         </div>
       </app-panel>
 
-      <div class="flex flex-wrap justify-end gap-2">
-        <a appButton variant="ghost" [routerLink]="cancelLink()">{{
+      <app-form-actions split
+        ><button appButton variant="primary" type="submit" [loading]="saving()">
+          {{ 'opportunities.form.save' | translate }}</button
+        ><a appButton variant="ghost" [routerLink]="cancelLink()">{{
           'opportunities.cancel' | translate
-        }}</a>
-        <button appButton variant="primary" type="submit" [loading]="saving()">
-          {{ 'opportunities.form.save' | translate }}
-        </button>
-      </div>
+        }}</a></app-form-actions
+      >
     </form>
   `,
 })
