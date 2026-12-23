@@ -85,7 +85,11 @@
       "saved": "Activity “{{subject}}” saved.",
       "deleted": "Activity deleted.",
       "stale": "Someone else changed this activity while you were editing it.",
-      "reload": "Load the current version"
+      "reload": "Load the current version",
+      "sections": {
+        "what": "What and when",
+        "related": "Related to"
+      }
     }
   }
 }

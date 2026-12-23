@@ -30,10 +30,12 @@ import {
 import { Session } from '../../core/auth/session';
 import { applyServerErrors, controlErrorMessage } from '../../core/forms/server-errors';
 import { handles, toProblem } from '../../core/http/http-context';
+import { Alert } from '../../ui/alert/alert';
 import { Button } from '../../ui/button/button';
 import { Combobox, type ComboboxOption } from '../../ui/combobox/combobox';
 import { DatePicker } from '../../ui/date-picker/date-picker';
 import { Field } from '../../ui/field/field';
+import { FormActions } from '../../ui/form-actions/form-actions';
 import { Icon } from '../../ui/icon/icon';
 import { Input } from '../../ui/input/input';
 import { PageHeader } from '../../ui/page-header/page-header';
@@ -61,10 +63,12 @@ const KINDS: ActivityKind[] = ['call', 'meeting', 'task', 'email'];
 @Component({
   selector: 'app-activity-form-page',
   imports: [
+    Alert,
     Button,
     Combobox,
     DatePicker,
     Field,
+    FormActions,
     Icon,
     Input,
     PageHeader,
@@ -83,28 +87,26 @@ const KINDS: ActivityKind[] = ['call', 'meeting', 'task', 'email'];
           ? ('activities.form.editTitle' | translate: { subject: loaded()?.subject })
           : ('activities.form.newTitle' | translate)
       "
-      [breadcrumb]="'activities.list.title' | translate"
+      [back]="'activities.list.title' | translate"
+      backLink="/actividades"
     />
 
     <form
-      class="flex max-w-[880px] flex-col gap-6"
+      class="flex max-w-[920px] flex-col gap-10"
       [formGroup]="form"
       (ngSubmit)="save()"
       novalidate
     >
       @if (stale()) {
-        <div
-          class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warn bg-warn-bg px-4 py-3"
-          role="alert"
-        >
-          <span>{{ 'activities.form.stale' | translate }}</span>
-          <button appButton size="sm" type="button" (click)="load()">
+        <app-alert tone="warn"
+          >{{ 'activities.form.stale' | translate
+          }}<button alertActions appButton size="sm" type="button" (click)="load()">
             <app-icon name="lucideRefreshCw" />{{ 'activities.form.reload' | translate }}
-          </button>
-        </div>
+          </button></app-alert
+        >
       }
 
-      <app-panel>
+      <app-panel split [heading]="'activities.form.sections.what' | translate">
         <div class="grid grid-cols-3 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
           <app-field
             [label]="'activities.form.kind' | translate"
@@ -158,7 +160,7 @@ const KINDS: ActivityKind[] = ['call', 'meeting', 'task', 'email'];
         </div>
       </app-panel>
 
-      <app-panel>
+      <app-panel split [heading]="'activities.form.sections.related' | translate">
         <div class="grid grid-cols-3 gap-x-5 gap-y-4 max-[900px]:grid-cols-1">
           <app-field
             [label]="'activities.form.company' | translate"
@@ -197,26 +199,25 @@ const KINDS: ActivityKind[] = ['call', 'meeting', 'task', 'email'];
         </div>
       </app-panel>
 
-      <div class="flex flex-wrap justify-end gap-2">
+      <app-form-actions split
+        ><button appButton variant="primary" type="submit" [loading]="saving()">
+          {{ 'activities.form.save' | translate }}</button
+        ><button appButton variant="ghost" type="button" (click)="back()">
+          {{ 'activities.form.cancel' | translate }}
+        </button>
         @if (editing()) {
           <button
             appButton
             variant="ghost"
             type="button"
-            class="mr-auto"
+            class="ml-auto"
             [loading]="deleting()"
             (click)="remove()"
           >
             <app-icon name="lucideTrash2" />{{ 'activities.form.delete' | translate }}
           </button>
         }
-        <button appButton variant="ghost" type="button" (click)="back()">
-          {{ 'activities.form.cancel' | translate }}
-        </button>
-        <button appButton variant="primary" type="submit" [loading]="saving()">
-          {{ 'activities.form.save' | translate }}
-        </button>
-      </div>
+      </app-form-actions>
     </form>
   `,
 })
