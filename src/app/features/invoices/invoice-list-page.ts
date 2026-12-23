@@ -21,16 +21,15 @@ import { Button } from '../../ui/button/button';
 import { DataTable, DataTableCell, type DataTableColumn } from '../../ui/data-table/data-table';
 import { Icon } from '../../ui/icon/icon';
 import { PageHeader } from '../../ui/page-header/page-header';
-import { Panel } from '../../ui/panel/panel';
 import { Search } from '../../ui/search/search';
-import { Select, type SelectOption } from '../../ui/select/select';
+import { Segmented, type SegmentedOption } from '../../ui/segmented/segmented';
 import { STATE_TONES, invoiceState } from './invoice-format';
 
 const PAGE_SIZE = 25;
 const SEARCH_DEBOUNCE_MS = 300;
 
 /**
- * Listado de facturas (paso 1.19), como en el lienzo: número, fecha, cliente, total, pendiente y estado. Búsqueda por
+ * Listado de facturas (paso 1.19): número, fecha, cliente, total, pendiente y estado. Búsqueda por
  * número o cliente, filtro de borradores o emitidas y paginación por cursor.
  */
 @Component({
@@ -43,84 +42,73 @@ const SEARCH_DEBOUNCE_MS = 300;
     DataTableCell,
     Icon,
     PageHeader,
-    Panel,
     RouterLink,
     Search,
-    Select,
+    Segmented,
     TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'contents' },
   template: `
-    <app-page-header
-      [heading]="'invoices.list.title' | translate"
-      [breadcrumb]="'invoices.list.breadcrumb' | translate"
-    >
+    <app-page-header [heading]="'invoices.list.title' | translate">
       <a *appCan="'invoice:edit'" appButton variant="primary" routerLink="nueva">
         <app-icon name="lucidePlus" />{{ 'invoices.list.new' | translate }}
       </a>
     </app-page-header>
 
-    <app-panel flush>
-      <app-data-table
-        [columns]="columns()"
-        [rows]="rows()"
-        [rowId]="rowId"
-        [status]="status()"
-        [traceId]="traceId()"
-        [caption]="'invoices.list.caption' | translate"
-        [hasPrevious]="cursors().length > 1"
-        [hasNext]="!!nextCursor()"
-        [summary]="'invoices.list.pageCount' | translate: { count: rows().length }"
-        emptyIcon="lucideReceipt"
-        [emptyTitle]="
-          query()
-            ? ('invoices.list.noResultsTitle' | translate: { q: query() })
-            : ('invoices.list.emptyTitle' | translate)
-        "
-        [emptyBody]="
-          (query() ? 'invoices.list.noResultsBody' : 'invoices.list.emptyBody') | translate
-        "
-        (next)="goNext()"
-        (previous)="goPrevious()"
-        (retry)="invoices.reload()"
-      >
-        <div
-          tableToolbar
-          class="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3"
-        >
-          <app-search
-            class="max-w-[360px] flex-[1_1_240px]"
-            [(value)]="searchText"
-            [placeholder]="'invoices.list.search' | translate"
-            [label]="'invoices.list.searchLabel' | translate"
-          />
-          <app-select
-            class="w-44"
-            [attr.aria-label]="'invoices.list.statusLabel' | translate"
-            [options]="statusOptions()"
-            [value]="statusFilter()"
-            (valueChange)="statusFilter.set($any($event))"
-          />
-        </div>
+    <app-data-table
+      [columns]="columns()"
+      [rows]="rows()"
+      [rowId]="rowId"
+      [status]="status()"
+      [traceId]="traceId()"
+      [caption]="'invoices.list.caption' | translate"
+      [hasPrevious]="cursors().length > 1"
+      [hasNext]="!!nextCursor()"
+      [summary]="'invoices.list.pageCount' | translate: { count: rows().length }"
+      emptyIcon="lucideReceipt"
+      [emptyTitle]="
+        query()
+          ? ('invoices.list.noResultsTitle' | translate: { q: query() })
+          : ('invoices.list.emptyTitle' | translate)
+      "
+      [emptyBody]="
+        (query() ? 'invoices.list.noResultsBody' : 'invoices.list.emptyBody') | translate
+      "
+      (next)="goNext()"
+      (previous)="goPrevious()"
+      (retry)="invoices.reload()"
+    >
+      <div tableToolbar class="flex flex-wrap items-center gap-2 pb-4">
+        <app-search
+          class="max-w-[360px] flex-[1_1_240px] max-[700px]:max-w-none max-[700px]:basis-full"
+          [(value)]="searchText"
+          [placeholder]="'invoices.list.search' | translate"
+          [label]="'invoices.list.searchLabel' | translate"
+        />
+        <app-segmented
+          [label]="'invoices.list.statusLabel' | translate"
+          [options]="statusOptions()"
+          [(value)]="statusFilter"
+        />
+      </div>
 
-        <ng-template appCell="number" let-invoice>
-          <a class="num font-medium text-text" [routerLink]="invoice.id">{{
-            invoice.number ?? ('invoices.list.draft' | translate)
-          }}</a>
-        </ng-template>
-        <ng-template appCell="state" let-invoice>
-          @let state = stateOf(invoice);
-          <app-badge [tone]="tones[state]">{{ 'invoices.state.' + state | translate }}</app-badge>
-        </ng-template>
+      <ng-template appCell="number" let-invoice>
+        <a class="num entity whitespace-nowrap" [routerLink]="invoice.id">{{
+          invoice.number ?? ('invoices.list.draft' | translate)
+        }}</a>
+      </ng-template>
+      <ng-template appCell="state" let-invoice>
+        @let state = stateOf(invoice);
+        <app-badge [tone]="tones[state]">{{ 'invoices.state.' + state | translate }}</app-badge>
+      </ng-template>
 
-        @if (!query() && session.can('invoice:edit')) {
-          <a tableEmpty appButton variant="primary" size="sm" routerLink="nueva">
-            <app-icon name="lucidePlus" />{{ 'invoices.list.new' | translate }}
-          </a>
-        }
-      </app-data-table>
-    </app-panel>
+      @if (!query() && session.can('invoice:edit')) {
+        <a tableEmpty appButton variant="primary" size="sm" routerLink="nueva">
+          <app-icon name="lucidePlus" />{{ 'invoices.list.new' | translate }}
+        </a>
+      }
+    </app-data-table>
   `,
 })
 export class InvoiceListPage {
@@ -165,7 +153,7 @@ export class InvoiceListPage {
   protected readonly traceId = computed(() => toProblem(this.invoices.error())?.traceId);
   protected readonly rowId = (invoice: InvoiceSummary) => invoice.id;
 
-  protected readonly statusOptions = computed<SelectOption<ListInvoicesStatus>[]>(() => {
+  protected readonly statusOptions = computed<SegmentedOption<ListInvoicesStatus>[]>(() => {
     this.language();
     return (['all', 'draft', 'issued'] as const).map((value) => ({
       value,
@@ -183,8 +171,14 @@ export class InvoiceListPage {
         header: 'invoices.list.columns.date',
         value: (i) => formatDate(i.issueDate, language),
         numeric: true,
+        secondary: true,
       },
-      { id: 'customer', header: 'invoices.list.columns.customer', value: (i) => i.customer.name },
+      {
+        id: 'customer',
+        secondary: true,
+        header: 'invoices.list.columns.customer',
+        value: (i) => i.customer.name,
+      },
       {
         id: 'total',
         header: 'invoices.list.columns.total',
@@ -196,6 +190,8 @@ export class InvoiceListPage {
         header: 'invoices.list.columns.outstanding',
         value: (i) => (i.status === 'issued' ? formatMoney(i.outstanding, language) : ''),
         numeric: true,
+        secondary: true,
+        labelled: true,
       },
       { id: 'state', header: 'invoices.list.columns.state', value: (i) => invoiceState(i) },
     ];

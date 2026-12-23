@@ -117,7 +117,10 @@
       "notFound": "The invoice does not exist or has been deleted.",
       "loadError": "Try again in a few minutes.",
       "back": "Back to invoices",
-      "loading": "Loading the invoice…"
+      "loading": "Loading the invoice…",
+      "dueOn": "Due on {{date}}",
+      "collection": "Payment status",
+      "collectedOf": "{{paid}} collected of {{total}}"
     },
     "events": {
       "created": "Draft created",
