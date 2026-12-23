@@ -66,17 +66,95 @@ const NAV: ShellNavGroup[] = [
     title: 'shell.nav.groups.sales',
     items: [
       {
+        label: 'shell.nav.quotes',
+        icon: 'lucideFileText',
+        route: '/presupuestos',
+        permission: 'quote:read',
+        module: 'sales',
+      },
+      {
+        label: 'shell.nav.salesOrders',
+        icon: 'lucideClipboardList',
+        route: '/pedidos',
+        permission: 'sales-order:read',
+        module: 'sales',
+      },
+      {
+        label: 'shell.nav.deliveryNotes',
+        icon: 'lucideTruck',
+        route: '/albaranes',
+        permission: 'sales-order:read',
+        module: 'sales',
+      },
+      {
         label: 'shell.nav.invoices',
         icon: 'lucideReceipt',
         route: '/facturas',
         permission: 'invoice:read',
         module: 'invoicing',
       },
+    ],
+  },
+  {
+    title: 'shell.nav.groups.purchasing',
+    items: [
+      {
+        label: 'shell.nav.purchaseOrders',
+        icon: 'lucideShoppingCart',
+        route: '/pedidos-a-proveedor',
+        permission: 'purchase-order:read',
+        module: 'purchasing',
+      },
+      {
+        label: 'shell.nav.goodsReceipts',
+        icon: 'lucidePackageCheck',
+        route: '/recepciones',
+        permission: 'purchase-order:read',
+        module: 'purchasing',
+      },
+      {
+        label: 'shell.nav.supplierInvoices',
+        icon: 'lucideFileInput',
+        route: '/facturas-recibidas',
+        permission: 'supplier-invoice:read',
+        module: 'purchasing',
+      },
+    ],
+  },
+  {
+    title: 'shell.nav.groups.catalog',
+    items: [
       {
         label: 'shell.nav.products',
         icon: 'lucidePackage',
         route: '/productos',
         permission: 'product:read',
+      },
+      {
+        label: 'shell.nav.inventory',
+        icon: 'lucideBoxes',
+        route: '/inventario',
+        permission: 'inventory:read',
+        module: 'inventory',
+      },
+    ],
+  },
+  {
+    title: 'shell.nav.groups.finance',
+    items: [
+      {
+        label: 'shell.nav.treasury',
+        icon: 'lucideLandmark',
+        route: '/tesoreria',
+        permission: 'treasury:read',
+        module: 'treasury',
+      },
+      {
+        label: 'shell.nav.accounting',
+        icon: 'lucideBookOpen',
+        route: '/contabilidad',
+        permission: 'accounting:read',
+        module: 'accounting',
       },
     ],
   },
@@ -92,46 +170,8 @@ const NAV: ShellNavGroup[] = [
   },
 ];
 
-/**
- * Acciones de la paleta de comandos (paso 2.8): crear lo habitual y, después, ir a cada sección del menú. La paleta
- * solo enseña las que el usuario puede usar.
- */
-const PALETTE_ACTIONS: PaletteAction[] = [
-  {
-    label: 'palette.actions.newOpportunity',
-    icon: 'lucidePlus',
-    route: '/oportunidades/nueva',
-    permission: 'opportunity:edit',
-    module: 'crm',
-  },
-  {
-    label: 'palette.actions.newActivity',
-    icon: 'lucidePlus',
-    route: '/actividades/nueva',
-    permission: 'activity:edit',
-    module: 'crm',
-  },
-  {
-    label: 'palette.actions.newInvoice',
-    icon: 'lucidePlus',
-    route: '/facturas/nueva',
-    permission: 'invoice:edit',
-    module: 'invoicing',
-  },
-  {
-    label: 'palette.actions.newCompany',
-    icon: 'lucidePlus',
-    route: '/empresas/nueva',
-    permission: 'company:edit',
-  },
-  ...NAV.flatMap((group) => group.items).map(({ label, icon, route, permission, module }) => ({
-    label,
-    icon,
-    route,
-    permission,
-    module,
-  })),
-];
+/** La paleta de comandos lleva a cada sección del menú; las acciones de crear las pone ella (se carga aparte). */
+const SECTIONS: PaletteAction[] = NAV.flatMap((group) => group.items);
 
 /**
  * Shell de la aplicación (paso 0.28): un marco de piedra con la navegación y, sobre él, la hoja de trabajo. En
@@ -291,7 +331,7 @@ export class Shell {
     ]);
     this.injector
       .get(Dialogs)
-      .open(CommandPaletteDialog, PALETTE_ACTIONS, this.injector)
+      .open(CommandPaletteDialog, SECTIONS, this.injector)
       .subscribe({ complete: () => (this.paletteOpen = false) });
   }
 
