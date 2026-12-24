@@ -1,0 +1,104 @@
+{
+  "inventory": {
+    "sections": {
+      "label": "Inventory sections",
+      "stock": "Stock",
+      "movements": "Movements",
+      "warehouses": "Warehouses"
+    },
+    "stock": {
+      "title": "Stock",
+      "search": "Search by name or reference",
+      "filter": {
+        "all": "All",
+        "short": "Short"
+      },
+      "empty": {
+        "allTitle": "No stocked products",
+        "allBody": "Physical products from the catalogue show up here; services have no stock.",
+        "shortTitle": "Nothing is short",
+        "shortBody": "There is enough for everything you have sold."
+      },
+      "product": "Product",
+      "reference": "Reference",
+      "onHand": "On hand",
+      "reserved": "Reserved",
+      "incoming": "Incoming",
+      "available": "Available",
+      "onHandHelp": "Across all warehouses",
+      "reservedHelp": "Sold, not delivered yet",
+      "incomingHelp": "Ordered from suppliers",
+      "availableHelp": "What you can sell",
+      "short": "Not enough for what is sold",
+      "more": "Only the first {{limit}} are shown. Search by name to see the rest."
+    },
+    "product": {
+      "byWarehouse": "By warehouse",
+      "nowhere": "None left in any warehouse."
+    },
+    "movements": {
+      "title": "Movements",
+      "kind": "Type",
+      "kinds": {
+        "all": "All",
+        "receipt": "Receipt",
+        "delivery": "Delivery",
+        "adjustment": "Stock count",
+        "transfer": "Transfer"
+      },
+      "warehouse": "Warehouse",
+      "allWarehouses": "All",
+      "date": "Date",
+      "document": "Document or note",
+      "quantity": "Quantity",
+      "voided": "Voided",
+      "emptyTitle": "No movements here",
+      "emptyBody": "They appear when goods are received, delivered, counted or transferred."
+    },
+    "form": {
+      "note": "Note (optional)",
+      "products": "Products",
+      "line": "Product {{n}}",
+      "addLine": "Add product",
+      "removeLine": "Remove product {{n}}",
+      "noProducts": "No matching product",
+      "showProducts": "Show products",
+      "now": "{{quantity}} on record"
+    },
+    "adjustment": {
+      "title": "Stock count",
+      "where": "Where",
+      "warehouse": "Warehouse",
+      "help": "Enter what is really there. The difference with the record is posted.",
+      "quantity": "Counted",
+      "save": "Save count",
+      "saved": "Stock count saved",
+      "same": "Everything matched: nothing changed"
+    },
+    "transfer": {
+      "title": "Transfer",
+      "where": "From and to",
+      "warehouse": "From",
+      "toWarehouse": "To",
+      "help": "What moves from one warehouse to the other.",
+      "quantity": "Quantity",
+      "save": "Save transfer",
+      "saved": "Transfer saved"
+    },
+    "warehouses": {
+      "title": "Warehouses",
+      "new": "New warehouse",
+      "editTitle": "Edit “{{name}}”",
+      "editOf": "Edit “{{name}}”",
+      "name": "Name",
+      "address": "Address",
+      "default": "Main",
+      "makeDefault": "Main: goods are received into it and delivered from it",
+      "archived": "Archived",
+      "archive": "Archived: no longer in use",
+      "action": "Action",
+      "save": "Save warehouse",
+      "saved": "Warehouse “{{name}}” saved"
+    }
+  }
+}

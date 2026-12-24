@@ -1,0 +1,104 @@
+{
+  "inventory": {
+    "sections": {
+      "label": "Secciones de inventario",
+      "stock": "Existencias",
+      "movements": "Movimientos",
+      "warehouses": "Almacenes"
+    },
+    "stock": {
+      "title": "Existencias",
+      "search": "Buscar por nombre o referencia",
+      "filter": {
+        "all": "Todos",
+        "short": "Faltan"
+      },
+      "empty": {
+        "allTitle": "No hay productos que se almacenen",
+        "allBody": "Aquí salen los productos físicos del catálogo; los servicios no llevan existencias.",
+        "shortTitle": "No falta nada",
+        "shortBody": "Hay bastante para todo lo que has vendido."
+      },
+      "product": "Producto",
+      "reference": "Referencia",
+      "onHand": "Hay",
+      "reserved": "Comprometido",
+      "incoming": "Por recibir",
+      "available": "Disponible",
+      "onHandHelp": "Entre todos los almacenes",
+      "reservedHelp": "Vendido y sin entregar",
+      "incomingHelp": "Pedido a proveedores",
+      "availableHelp": "Lo que puedes vender",
+      "short": "Falta para lo vendido",
+      "more": "Solo se ven los {{limit}} primeros. Busca por nombre para ver los demás."
+    },
+    "product": {
+      "byWarehouse": "En cada almacén",
+      "nowhere": "No queda en ningún almacén."
+    },
+    "movements": {
+      "title": "Movimientos",
+      "kind": "Tipo",
+      "kinds": {
+        "all": "Todos",
+        "receipt": "Recepción",
+        "delivery": "Entrega",
+        "adjustment": "Recuento",
+        "transfer": "Traspaso"
+      },
+      "warehouse": "Almacén",
+      "allWarehouses": "Todos",
+      "date": "Fecha",
+      "document": "Documento o nota",
+      "quantity": "Cantidad",
+      "voided": "Anulado",
+      "emptyTitle": "No hay movimientos aquí",
+      "emptyBody": "Aparecen al recibir, entregar, recontar o traspasar mercancía."
+    },
+    "form": {
+      "note": "Nota (opcional)",
+      "products": "Productos",
+      "line": "Producto {{n}}",
+      "addLine": "Añadir producto",
+      "removeLine": "Quitar el producto {{n}}",
+      "noProducts": "Ningún producto coincide",
+      "showProducts": "Ver productos",
+      "now": "Constan {{quantity}}"
+    },
+    "adjustment": {
+      "title": "Recuento",
+      "where": "Dónde",
+      "warehouse": "Almacén",
+      "help": "Pon cuánto hay de verdad. Se apunta la diferencia con lo que consta.",
+      "quantity": "Hay",
+      "save": "Guardar recuento",
+      "saved": "Recuento guardado",
+      "same": "Todo cuadraba: no se ha cambiado nada"
+    },
+    "transfer": {
+      "title": "Traspaso",
+      "where": "De dónde a dónde",
+      "warehouse": "Sale de",
+      "toWarehouse": "Va a",
+      "help": "Lo que se lleva de un almacén a otro.",
+      "quantity": "Cantidad",
+      "save": "Guardar traspaso",
+      "saved": "Traspaso guardado"
+    },
+    "warehouses": {
+      "title": "Almacenes",
+      "new": "Nuevo almacén",
+      "editTitle": "Editar «{{name}}»",
+      "editOf": "Editar «{{name}}»",
+      "name": "Nombre",
+      "address": "Dirección",
+      "default": "Principal",
+      "makeDefault": "Principal: ahí llega lo que se recibe y de ahí sale lo que se entrega",
+      "archived": "Archivado",
+      "archive": "Archivado: ya no se usa",
+      "action": "Acción",
+      "save": "Guardar almacén",
+      "saved": "Almacén «{{name}}» guardado"
+    }
+  }
+}

@@ -75,6 +75,12 @@ export const routes: Routes = [
       import('./features/invoices/invoices.routes').then((m) => m.INVOICES_ROUTES),
   },
   {
+    path: 'inventario',
+    canMatch: [requireModule('inventory'), requirePermission('inventory:read')],
+    loadChildren: () =>
+      import('./features/inventory/inventory.routes').then((m) => m.INVENTORY_ROUTES),
+  },
+  {
     path: 'tesoreria',
     canMatch: [requireModule('treasury'), requirePermission('treasury:read')],
     loadChildren: () =>

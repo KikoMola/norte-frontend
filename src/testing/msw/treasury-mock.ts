@@ -325,7 +325,7 @@ function accountError(body: BankAccountInput, id?: string) {
     return invalid({ field: 'iban', code: 'iban.invalid' });
   }
   return treasury().accounts.some((account) => account.id !== id && account.iban === body.iban)
-    ? problem(409, 'bank_account.iban.duplicate', 'Ya hay una cuenta con ese IBAN')
+    ? invalid({ field: 'iban', code: 'bank_account.iban.duplicate' })
     : null;
 }
 const accountFrom = (body: BankAccountInput, base: Pick<Account, 'id' | 'createdAt'>): Account => ({
@@ -504,7 +504,7 @@ export const treasuryHandlers = [
         const chosen = dueItems().filter((item) => body.dueItemIds?.includes(item.id));
         const total = +chosen.reduce((sum, item) => sum + left(item), 0).toFixed(2);
         if (total !== amount && !(chosen.length === 1 && total > amount)) {
-          return invalid({ field: 'dueItemIds', code: 'validation' });
+          return invalid({ field: 'dueItemIds', code: 'reconciliation.amount.mismatch' });
         }
         transaction.matches = chosen.map((item) => ({
           direction,
@@ -545,7 +545,7 @@ export const treasuryHandlers = [
     const body = await request.json();
     const state = treasury();
     if (state.mandates.some((mandate) => mandate.reference === body.reference)) {
-      return problem(409, 'mandate.reference.duplicate', 'Ya hay un mandato con esa referencia');
+      return invalid({ field: 'reference', code: 'mandate.reference.duplicate' });
     }
     state.mandates = state.mandates.map((mandate) =>
       mandate.company.id === body.companyId ? { ...mandate, active: false } : mandate,

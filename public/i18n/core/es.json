@@ -44,7 +44,9 @@
     "fiscalYears": "Ejercicios",
     "stock": "Existencias",
     "stockMovements": "Movimientos de almacén",
-    "warehouses": "Almacenes"
+    "warehouses": "Almacenes",
+    "stockAdjustment": "Recuento",
+    "stockTransfer": "Traspaso"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -449,6 +451,29 @@
     },
     "stock_transfer": {
       "same_warehouse": "Elige dos almacenes distintos."
+    },
+    "amount": {
+      "invalid": "El importe no es válido."
+    },
+    "creditor_id": {
+      "invalid": "El identificador de acreedor no es válido."
+    },
+    "date": {
+      "future": "No puede ser una fecha futura."
+    },
+    "reconciliation": {
+      "amount": {
+        "mismatch": "Lo elegido no suma el importe del movimiento."
+      },
+      "item": {
+        "invalid": "Alguno de los vencimientos ya no está pendiente."
+      },
+      "target": "Elige vencimientos o una remesa."
+    },
+    "opportunity": {
+      "company": {
+        "invalid": "Elige una empresa de la lista."
+      }
     }
   },
   "validation": {
