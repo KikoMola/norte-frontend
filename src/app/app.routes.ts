@@ -81,6 +81,12 @@ export const routes: Routes = [
       import('./features/treasury/treasury.routes').then((m) => m.TREASURY_ROUTES),
   },
   {
+    path: 'contabilidad',
+    canMatch: [requireModule('accounting'), requirePermission('accounting:read')],
+    loadChildren: () =>
+      import('./features/accounting/accounting.routes').then((m) => m.ACCOUNTING_ROUTES),
+  },
+  {
     path: 'ajustes',
     canMatch: [requirePermission('settings:read')],
     loadChildren: () =>

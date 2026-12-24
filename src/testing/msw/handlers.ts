@@ -14,6 +14,7 @@ import type {
   Problem,
 } from '../../app/api';
 import { isValidTaxId, normalizeTaxId } from '../../app/core/validation/tax-id';
+import { accountingHandlers } from './accounting-mock';
 import { db } from './db';
 import { activityHandlers } from './activities-mock';
 import { invoiceHandlers } from './invoices-mock';
@@ -59,6 +60,7 @@ function decodeCursor(cursor: string, sort: string): number | null {
 }
 
 export const handlers = [
+  ...accountingHandlers,
   ...treasuryHandlers,
   ...settingsHandlers,
   ...purchasingHandlers,
