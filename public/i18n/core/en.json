@@ -44,7 +44,9 @@
     "fiscalYears": "Fiscal years",
     "stock": "Stock",
     "stockMovements": "Stock movements",
-    "warehouses": "Warehouses"
+    "warehouses": "Warehouses",
+    "stockAdjustment": "Stock count",
+    "stockTransfer": "Stock transfer"
   },
   "shell": {
     "skipToContent": "Skip to content",
@@ -449,6 +451,29 @@
     },
     "stock_transfer": {
       "same_warehouse": "Choose two different warehouses."
+    },
+    "amount": {
+      "invalid": "The amount is not valid."
+    },
+    "creditor_id": {
+      "invalid": "The creditor identifier is not valid."
+    },
+    "date": {
+      "future": "It cannot be a future date."
+    },
+    "reconciliation": {
+      "amount": {
+        "mismatch": "The selection does not add up to the transaction amount."
+      },
+      "item": {
+        "invalid": "One of the due items is no longer open."
+      },
+      "target": "Choose due items or a batch."
+    },
+    "opportunity": {
+      "company": {
+        "invalid": "Choose a company from the list."
+      }
     }
   },
   "validation": {

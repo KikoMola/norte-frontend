@@ -283,7 +283,7 @@ export const accountingHandlers = [
       return invalid({ field: 'code', code: 'account.code.invalid' });
     }
     if (accounting().accounts.some((account) => account.code === code)) {
-      return problem(409, 'account.code.duplicate', 'Ya hay una cuenta con ese código');
+      return invalid({ field: 'code', code: 'account.code.duplicate' });
     }
     const account: Account = {
       id: crypto.randomUUID(),
