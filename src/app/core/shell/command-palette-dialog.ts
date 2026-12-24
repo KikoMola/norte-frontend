@@ -13,7 +13,7 @@ import { NgpDialog, NgpDialogOverlay } from 'ng-primitives/dialog';
 import { catchError, map, of } from 'rxjs';
 
 import { SearchService } from '../../api/generated/endpoints/search/search.service';
-import type { SearchHit, SearchKind } from '../../api/generated/model';
+import type { DocumentHit, SearchHit } from '../../api/generated/model';
 import {
   type CommandGroup,
   type CommandItem,
@@ -39,7 +39,10 @@ const SEARCH_DEBOUNCE_MS = 200;
 /** Cada opción lleva a dónde navega al elegirla. */
 type RoutedItem = CommandItem & { route: unknown[] };
 
-const KIND_ICONS: Record<SearchKind, IconName> = {
+/** La API da los documentos aparte; en la paleta salen juntos. */
+type Hit = SearchHit | DocumentHit;
+
+const KIND_ICONS: Record<Hit['kind'], IconName> = {
   company: 'lucideBuilding2',
   contact: 'lucideUsers',
   opportunity: 'lucideKanban',
@@ -50,7 +53,7 @@ const KIND_ICONS: Record<SearchKind, IconName> = {
   supplier_invoice: 'lucideFileInput',
 };
 
-const KIND_ORDER: SearchKind[] = [
+const KIND_ORDER: Hit['kind'][] = [
   'company',
   'contact',
   'opportunity',
@@ -174,8 +177,8 @@ export class CommandPaletteDialog {
     params: () => (this.debounced().length >= 2 ? this.debounced() : undefined),
     stream: ({ params }) =>
       this.api.search({ q: params, limit: 5 }).pipe(
-        map((found) => found.items),
-        catchError(() => of([] as SearchHit[])),
+        map((found): Hit[] => [...found.items, ...(found.documents ?? [])]),
+        catchError(() => of([] as Hit[])),
       ),
   });
 
@@ -233,7 +236,7 @@ export class CommandPaletteDialog {
   }
 }
 
-function route(hit: SearchHit): unknown[] {
+function route(hit: Hit): unknown[] {
   switch (hit.kind) {
     case 'company':
       return ['/empresas', hit.id];

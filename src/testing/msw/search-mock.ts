@@ -1,6 +1,6 @@
 import { HttpResponse, http } from 'msw';
 
-import type { SearchHit } from '../../app/api';
+import type { DocumentHit, SearchHit } from '../../app/api';
 import { db } from './db';
 import { trade } from './trade-db';
 
@@ -19,10 +19,10 @@ export const searchHandlers = [
     const has = (...texts: (string | null | undefined)[]) =>
       texts.some((text) => fold(text).includes(q));
     const documents = <T extends { id: string; number: string }>(
-      kind: SearchHit['kind'],
+      kind: DocumentHit['kind'],
       list: T[],
       party: (document: T) => string,
-    ): SearchHit[] =>
+    ): DocumentHit[] =>
       list
         .filter((document) => has(document.number, party(document)))
         .slice(0, limit)
@@ -71,11 +71,13 @@ export const searchHandlers = [
           title: invoice.number!,
           detail: invoice.customer.name,
         })),
+    ];
+    const documentHits: DocumentHit[] = [
       ...documents('quote', quotes, (quote) => quote.customer.name),
       ...documents('sales_order', orders, (order) => order.customer.name),
       ...documents('purchase_order', purchaseOrders, (order) => order.supplier.name),
       ...documents('supplier_invoice', supplierInvoices, (invoice) => invoice.supplier.name),
     ];
-    return HttpResponse.json({ items });
+    return HttpResponse.json({ items, documents: documentHits });
   }),
 ];
