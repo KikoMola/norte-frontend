@@ -1,0 +1,137 @@
+{
+  "accounting": {
+    "sections": {
+      "label": "Accounting sections",
+      "journal": "Journal",
+      "accounts": "Accounts",
+      "trialBalance": "Trial balance",
+      "fiscalYears": "Fiscal years"
+    },
+    "kinds": {
+      "manual": "Manual",
+      "automatic": "Automatic",
+      "reversal": "Reversal",
+      "regularization": "Regularisation",
+      "closing": "Closing",
+      "opening": "Opening"
+    },
+    "natures": {
+      "balance": "Balance sheet",
+      "expense": "Expense",
+      "income": "Income"
+    },
+    "period": {
+      "year": "Fiscal year",
+      "part": "Period",
+      "parts": {
+        "all": "Full year",
+        "0": "First quarter",
+        "1": "Second quarter",
+        "2": "Third quarter",
+        "3": "Fourth quarter"
+      }
+    },
+    "journal": {
+      "title": "Journal",
+      "new": "New entry",
+      "search": "Search by number or description",
+      "filter": {
+        "all": "All",
+        "automatic": "Automatic",
+        "manual": "Manual"
+      },
+      "emptyTitle": "No entries here",
+      "emptyBody": "Invoices and payments create theirs automatically. Everything else is entered by hand.",
+      "number": "Number",
+      "date": "Date",
+      "description": "Description",
+      "kind": "Type",
+      "total": "Amount"
+    },
+    "entry": {
+      "title": "Entry {{number}}",
+      "data": "Details",
+      "lines": "Lines",
+      "line": "Line {{n}}",
+      "account": "Account",
+      "debit": "Debit",
+      "credit": "Credit",
+      "sum": "Total",
+      "difference": "Difference",
+      "accountSearch": "Code or name",
+      "noAccounts": "No matching account",
+      "showAccounts": "Show accounts",
+      "addLine": "Add line",
+      "removeLine": "Remove line {{n}}",
+      "save": "Save entry",
+      "saved": "Entry {{number}} saved",
+      "reversed": "Reversed",
+      "fromInvoice": "Created by an invoice.",
+      "seeInvoice": "See the invoice",
+      "reverses": "Reverses entry",
+      "reversedBy": "Reversed by entry",
+      "reverse": "Reverse entry",
+      "reverseTitle": "Reverse entry {{number}}?",
+      "reverseBody": "Another entry is created with debit and credit swapped. Both stay in the journal.",
+      "reverseDone": "Reversed with entry {{number}}"
+    },
+    "accounts": {
+      "title": "Chart of accounts",
+      "new": "New account",
+      "editTitle": "Edit account {{code}}",
+      "search": "Search by code or name",
+      "code": "Code",
+      "codeHelp": "Digits only. The first one is its group in the Spanish chart of accounts.",
+      "name": "Name",
+      "nature": "Type",
+      "archived": "Archived",
+      "archive": "Archived: not offered in new entries",
+      "save": "Save account",
+      "saved": "Account {{code}} saved"
+    },
+    "ledger": {
+      "title": "Ledger",
+      "entry": "Entry",
+      "opening": "Opening balance",
+      "debit": "Debit",
+      "credit": "Credit",
+      "balance": "Balance",
+      "emptyTitle": "No movements in this period",
+      "emptyBody": "Try another period or fiscal year."
+    },
+    "trialBalance": {
+      "title": "Trial balance",
+      "income": "Income",
+      "expenses": "Expenses",
+      "result": "Result",
+      "debitSum": "Total debit: {{amount}}",
+      "creditSum": "Total credit: {{amount}}",
+      "emptyTitle": "No movements in this period",
+      "emptyBody": "Try another period or fiscal year."
+    },
+    "fiscalYears": {
+      "title": "Fiscal years",
+      "year": "Fiscal year",
+      "period": "Dates",
+      "entries": "Entries",
+      "stateHeading": "Status",
+      "action": "Action",
+      "state": {
+        "open": "Open",
+        "closed": "Closed"
+      },
+      "close": "Close {{year}}",
+      "closeTitle": "Close fiscal year {{year}}?",
+      "closeBody": "The regularisation and closing entries are created, plus the opening entry for the next year. This cannot be undone.",
+      "closed": "Fiscal year {{year}} closed"
+    },
+    "lock": {
+      "title": "Closed months",
+      "help": "No entries are accepted up to that date. Close them once you file your taxes, so nothing changes them.",
+      "until": "Closed until",
+      "none": "None",
+      "save": "Save",
+      "saved": "Closed months saved"
+    }
+  }
+}

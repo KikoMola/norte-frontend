@@ -1,0 +1,137 @@
+{
+  "accounting": {
+    "sections": {
+      "label": "Secciones de contabilidad",
+      "journal": "Diario",
+      "accounts": "Cuentas",
+      "trialBalance": "Sumas y saldos",
+      "fiscalYears": "Ejercicios"
+    },
+    "kinds": {
+      "manual": "Manual",
+      "automatic": "Automático",
+      "reversal": "Anulación",
+      "regularization": "Regularización",
+      "closing": "Cierre",
+      "opening": "Apertura"
+    },
+    "natures": {
+      "balance": "Balance",
+      "expense": "Gasto",
+      "income": "Ingreso"
+    },
+    "period": {
+      "year": "Ejercicio",
+      "part": "Periodo",
+      "parts": {
+        "all": "Todo el ejercicio",
+        "0": "Primer trimestre",
+        "1": "Segundo trimestre",
+        "2": "Tercer trimestre",
+        "3": "Cuarto trimestre"
+      }
+    },
+    "journal": {
+      "title": "Libro diario",
+      "new": "Nuevo asiento",
+      "search": "Buscar por número o concepto",
+      "filter": {
+        "all": "Todos",
+        "automatic": "Automáticos",
+        "manual": "Manuales"
+      },
+      "emptyTitle": "No hay asientos aquí",
+      "emptyBody": "Las facturas, los cobros y los pagos generan el suyo solos. Lo demás se escribe a mano.",
+      "number": "Número",
+      "date": "Fecha",
+      "description": "Concepto",
+      "kind": "Tipo",
+      "total": "Importe"
+    },
+    "entry": {
+      "title": "Asiento {{number}}",
+      "data": "Datos",
+      "lines": "Apuntes",
+      "line": "Apunte {{n}}",
+      "account": "Cuenta",
+      "debit": "Debe",
+      "credit": "Haber",
+      "sum": "Suma",
+      "difference": "Diferencia",
+      "accountSearch": "Código o nombre",
+      "noAccounts": "Ninguna cuenta coincide",
+      "showAccounts": "Ver cuentas",
+      "addLine": "Añadir apunte",
+      "removeLine": "Quitar el apunte {{n}}",
+      "save": "Guardar asiento",
+      "saved": "Asiento {{number}} guardado",
+      "reversed": "Anulado",
+      "fromInvoice": "Lo ha generado una factura.",
+      "seeInvoice": "Ver la factura",
+      "reverses": "Anula el asiento",
+      "reversedBy": "Anulado por el asiento",
+      "reverse": "Anular asiento",
+      "reverseTitle": "¿Anular el asiento {{number}}?",
+      "reverseBody": "Se crea otro con el debe y el haber al revés. Los dos quedan en el diario.",
+      "reverseDone": "Anulado con el asiento {{number}}"
+    },
+    "accounts": {
+      "title": "Plan de cuentas",
+      "new": "Nueva cuenta",
+      "editTitle": "Editar la cuenta {{code}}",
+      "search": "Buscar por código o nombre",
+      "code": "Código",
+      "codeHelp": "Solo cifras. La primera es su grupo del Plan General Contable.",
+      "name": "Nombre",
+      "nature": "Tipo",
+      "archived": "Archivada",
+      "archive": "Archivada: no se ofrece en asientos nuevos",
+      "save": "Guardar cuenta",
+      "saved": "Cuenta {{code}} guardada"
+    },
+    "ledger": {
+      "title": "Libro mayor",
+      "entry": "Asiento",
+      "opening": "Saldo anterior",
+      "debit": "Debe",
+      "credit": "Haber",
+      "balance": "Saldo",
+      "emptyTitle": "Sin movimientos en este periodo",
+      "emptyBody": "Prueba con otro periodo o ejercicio."
+    },
+    "trialBalance": {
+      "title": "Sumas y saldos",
+      "income": "Ingresos",
+      "expenses": "Gastos",
+      "result": "Resultado",
+      "debitSum": "Suma del debe: {{amount}}",
+      "creditSum": "Suma del haber: {{amount}}",
+      "emptyTitle": "Sin movimientos en este periodo",
+      "emptyBody": "Prueba con otro periodo o ejercicio."
+    },
+    "fiscalYears": {
+      "title": "Ejercicios",
+      "year": "Ejercicio",
+      "period": "Fechas",
+      "entries": "Asientos",
+      "stateHeading": "Estado",
+      "action": "Acción",
+      "state": {
+        "open": "Abierto",
+        "closed": "Cerrado"
+      },
+      "close": "Cerrar {{year}}",
+      "closeTitle": "¿Cerrar el ejercicio {{year}}?",
+      "closeBody": "Se crean los asientos de regularización y cierre, y el de apertura del siguiente. No se puede deshacer.",
+      "closed": "Ejercicio {{year}} cerrado"
+    },
+    "lock": {
+      "title": "Meses cerrados",
+      "help": "Hasta esa fecha no se admiten asientos. Ciérralos cuando presentes los impuestos, para que nada los cambie.",
+      "until": "Cerrado hasta",
+      "none": "Ninguno",
+      "save": "Guardar",
+      "saved": "Meses cerrados guardados"
+    }
+  }
+}
