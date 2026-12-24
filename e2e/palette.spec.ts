@@ -38,7 +38,7 @@ for (const theme of ['light', 'dark'] as const) {
     // También desde el botón de la barra superior, y Escape la cierra.
     await page.getByRole('button', { name: /Buscar clientes, facturas/ }).click();
     await page.getByRole('combobox', { name: 'Buscar o ejecutar una acción' }).fill('globex');
-    await page.getByRole('option', { name: /Globex Levante/ }).click();
+    await page.getByRole('option', { name: /Globex Levante.*A58818501/ }).click();
     await expect(
       page.getByRole('heading', { level: 1, name: 'Globex Levante S.A.' }),
     ).toBeVisible();

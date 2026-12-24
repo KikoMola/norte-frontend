@@ -33,6 +33,12 @@ describe('problemInterceptor', () => {
     expect(toast.traceId).toBe('trace-1');
   });
 
+  it('shows the field error when no form is there to do it', async () => {
+    const errors = [{ field: 'content', code: 'bank_statement.invalid' }];
+    server.use(http.get('/api/v1/companies', () => problem(422, 'validation', { errors })));
+    expect((await call())[0].message).toBe('El fichero no es un extracto Norma 43 válido.');
+  });
+
   it('falls back to the HTTP status and then to the server title', async () => {
     server.use(http.get('/api/v1/companies', () => problem(403, 'some.unknown_code')));
     expect((await call())[0].message).toBe('No tienes permiso para hacer esto.');

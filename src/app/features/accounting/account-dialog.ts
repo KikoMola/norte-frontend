@@ -64,6 +64,9 @@ import { Input } from '../../ui/input/input';
           <app-checkbox formControlName="archived">{{
             'accounting.accounts.archive' | translate
           }}</app-checkbox>
+          @if (saver.errorFor('archived'); as error) {
+            <p class="text-small text-err" role="alert">{{ error }}</p>
+          }
         }
         <div dialogActions class="contents">
           <button appButton type="button" variant="ghost" (click)="close()">
@@ -86,7 +89,7 @@ export class AccountDialog {
     name: [this.current?.value.name ?? '', [Validators.required, Validators.maxLength(200)]],
     archived: [this.current?.value.archived ?? false],
   });
-  protected readonly saver = new FormSaver(this.form, { 'account.code.duplicate': 'code' });
+  protected readonly saver = new FormSaver(this.form);
 
   protected save(): void {
     const { code, name, archived } = this.form.getRawValue();

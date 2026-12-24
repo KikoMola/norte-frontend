@@ -31,7 +31,7 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(open).toBeFocused();
 
     await open.click();
-    await drawer.getByRole('link', { name: 'Facturas' }).click();
+    await drawer.getByRole('link', { name: 'Facturas', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1, name: 'Facturas' })).toBeVisible();
   });

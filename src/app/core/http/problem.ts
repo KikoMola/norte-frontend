@@ -20,7 +20,7 @@ const FALLBACK_KEYS: Record<number, string> = {
 
 /**
  * Traduce los errores de la API a avisos (paso 0.28):
- * - El mensaje sale de `errors.<code>` si existe; si no, del estado HTTP; y en último caso, del `title` del servidor.
+ * - El mensaje sale de `errors.<code>` si existe (antes, el del primer campo no válido); si no, del estado HTTP; y en último caso, del `title` del servidor.
  * - Muestra la traza (`traceId`) para poder buscarla en Tempo.
  * - Un 401 en /api marca la sesión como caducada y la aplicación vuelve a la pantalla de inicio de sesión.
  */
@@ -50,9 +50,13 @@ export const problemInterceptor: HttpInterceptorFn = (request, next) => {
 };
 
 function messageFor(translate: TranslateService, status: number, problem: Problem | null): string {
-  const byCode = problem ? `errors.${problem.code}` : null;
-  if (byCode && translate.instant(byCode) !== byCode) {
-    return translate.instant(byCode);
+  // Un error de validación sin formulario donde pintarlo: el del campo dice más que «revisa los datos».
+  for (const code of [problem?.errors?.[0]?.code, problem?.code]) {
+    const key = `errors.${code}`;
+    const text = translate.instant(key) as unknown;
+    if (code && typeof text === 'string' && text !== key) {
+      return text;
+    }
   }
   const byStatus = FALLBACK_KEYS[status];
   if (byStatus) {
