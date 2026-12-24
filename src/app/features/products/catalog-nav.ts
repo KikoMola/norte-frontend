@@ -1,32 +1,18 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { type NavSection, SectionNav } from '../../ui/section-nav/section-nav';
+import { AreaNav, type AreaSection } from '../../core/shell/area-nav';
 
 /** Las secciones del catálogo: productos, tarifas y familias. */
 @Component({
   selector: 'app-catalog-nav',
-  imports: [SectionNav, TranslatePipe],
+  imports: [AreaNav],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <app-section-nav [sections]="sections()" [label]="'products.sections.label' | translate" />
-  `,
+  template: `<app-area-nav keys="products.sections." [sections]="sections" />`,
 })
 export class CatalogNav {
-  private readonly translate = inject(TranslateService);
-  private readonly language = toSignal(this.translate.stream('products.sections.label'));
-
-  protected readonly sections = computed<NavSection[]>(() => {
-    this.language();
-    return [
-      { label: this.text('products'), route: '/productos', exact: true },
-      { label: this.text('priceLists'), route: '/productos/tarifas' },
-      { label: this.text('families'), route: '/productos/familias' },
-    ];
-  });
-
-  private text(section: string): string {
-    return this.translate.instant(`products.sections.${section}`) as string;
-  }
+  protected readonly sections: AreaSection[] = [
+    { key: 'products', route: '/productos', exact: true },
+    { key: 'priceLists', route: '/productos/tarifas' },
+    { key: 'families', route: '/productos/familias' },
+  ];
 }

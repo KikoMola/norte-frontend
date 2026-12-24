@@ -1,0 +1,211 @@
+{
+  "treasury": {
+    "title": "Tesorería",
+    "sections": {
+      "label": "Secciones de tesorería",
+      "forecast": "Previsión",
+      "dueItems": "Vencimientos",
+      "banks": "Bancos",
+      "batches": "Remesas",
+      "mandates": "Mandatos"
+    },
+    "means": {
+      "transfer": "Transferencia",
+      "direct_debit": "Domiciliación",
+      "card": "Tarjeta",
+      "cash": "Efectivo",
+      "other": "Otra"
+    },
+    "forecast": {
+      "balance": "Saldo previsto al final de cada semana",
+      "help": "Lo que hay en el banco más lo que vence, si todo se cobra y se paga a tiempo. Lo ya vencido se cuenta en la primera semana.",
+      "caption": "Previsión de caja por semanas",
+      "today": "En el banco",
+      "todayHelp": "Saldo de tus cuentas",
+      "overdueReceivable": "Vencido sin cobrar",
+      "overdueReceivableHelp": "Te lo deben ya",
+      "overduePayable": "Vencido sin pagar",
+      "overduePayableHelp": "Lo debes ya",
+      "week": "Semana",
+      "receivable": "Cobros",
+      "payable": "Pagos",
+      "balanceAfter": "Saldo"
+    },
+    "dueItems": {
+      "title": "Vencimientos",
+      "search": "Buscar por factura o empresa",
+      "filter": {
+        "open": "Pendientes",
+        "overdue": "Vencidos",
+        "settled": "Liquidados"
+      },
+      "direction": "Cobros o pagos",
+      "directions": {
+        "all": "Todos",
+        "receivable": "Cobros",
+        "payable": "Pagos"
+      },
+      "emptyTitle": "No hay vencimientos aquí",
+      "emptyBody": "Salen de las facturas que emites y de las recibidas que registras.",
+      "dueDate": "Vence",
+      "invoice": "Factura",
+      "party": "Empresa",
+      "means": "Forma",
+      "outstanding": "Pendiente",
+      "stateHeading": "Estado",
+      "action": "Acción",
+      "state": {
+        "pending": "Pendiente",
+        "overdue": "Vencido",
+        "settled": "Liquidado",
+        "batch": "En remesa"
+      },
+      "settle": {
+        "receivable": "Cobrar",
+        "payable": "Pagar"
+      },
+      "settleOf": {
+        "receivable": "Cobrar {{number}}",
+        "payable": "Pagar {{number}}"
+      },
+      "settled": {
+        "receivable": "Cobro de {{number}} registrado",
+        "payable": "Pago de {{number}} registrado"
+      }
+    },
+    "banks": {
+      "title": "Bancos",
+      "new": "Nueva cuenta",
+      "editTitle": "Editar «{{name}}»",
+      "emptyTitle": "Todavía no hay cuentas",
+      "emptyBody": "Añade la cuenta de tu empresa para importar sus movimientos y conciliarlos con las facturas.",
+      "account": "Cuenta",
+      "name": "Nombre",
+      "nameHelp": "Para distinguirla: «Cuenta principal».",
+      "iban": "IBAN",
+      "bic": "BIC (opcional)",
+      "creditorId": "Identificador de acreedor (opcional)",
+      "creditorIdHelp": "Te lo da el banco. Hace falta para girar remesas de recibos.",
+      "opening": "Saldo inicial",
+      "openingHelp": "El que había al empezar el primer día que vas a importar.",
+      "openingBalance": "Saldo (€)",
+      "openingDate": "En la fecha",
+      "archive": "Archivada: ya no se usa",
+      "archived": "Archivada",
+      "save": "Guardar cuenta",
+      "saved": "Cuenta «{{name}}» guardada",
+      "pending": "Movimientos por conciliar",
+      "balance": "Saldo",
+      "import": "Importar extracto",
+      "imported": "{{imported}} movimientos importados",
+      "importedSkipping": "{{imported}} movimientos importados; {{skipped}} ya estaban"
+    },
+    "transactions": {
+      "title": "Movimientos",
+      "filter": {
+        "pending": "Por conciliar",
+        "reconciled": "Conciliados",
+        "dismissed": "Apartados",
+        "all": "Todos"
+      },
+      "nothingPending": "Todo conciliado",
+      "emptyTitle": "No hay movimientos aquí",
+      "emptyBody": "Descarga de tu banco el extracto en formato Norma 43 e impórtalo.",
+      "date": "Fecha",
+      "concept": "Concepto",
+      "amount": "Importe",
+      "stateHeading": "Estado",
+      "state": {
+        "pending": "Por conciliar",
+        "reconciled": "Conciliado",
+        "dismissed": "Apartado"
+      },
+      "choose": "¿Qué se ha cobrado o pagado?",
+      "due": "Vence el {{date}}",
+      "batch": "Remesa de {{count}} recibos, {{date}}",
+      "withBatch": "Conciliar con la remesa {{number}}",
+      "noSuggestions": "Ningún vencimiento encaja con el importe. Búscalo tú o aparta el movimiento.",
+      "other": "Añadir otro vencimiento",
+      "otherEmpty": "Ningún vencimiento pendiente",
+      "otherToggle": "Ver vencimientos",
+      "chosen": "Elegido",
+      "reconcile": "Conciliar",
+      "done": "Movimiento conciliado",
+      "dismissStart": "No es de una factura",
+      "dismiss": "Apartar movimiento",
+      "dismissedDone": "Movimiento apartado",
+      "note": "Qué es (opcional)",
+      "noteHelp": "Una comisión, un traspaso, la nómina…",
+      "undo": "Deshacer",
+      "undone": "El movimiento vuelve a estar por conciliar"
+    },
+    "batches": {
+      "title": "Remesas",
+      "new": "Nueva remesa",
+      "heading": "Remesa {{number}}",
+      "emptyTitle": "Todavía no hay remesas",
+      "emptyBody": "Junta los recibos de tus clientes con mandato en un fichero SEPA para el banco.",
+      "number": "Número",
+      "chargeDate": "Fecha de cargo",
+      "items": "Recibos",
+      "itemsHelp": "Cobros pendientes de clientes con mandato en vigor.",
+      "returned": "Devueltos",
+      "returnedOne": "Devuelto",
+      "total": "Total",
+      "stateHeading": "Estado",
+      "state": {
+        "open": "Sin cobrar",
+        "settled": "Cobrada"
+      },
+      "charge": "Cargo",
+      "account": "Cuenta de abono",
+      "noAccountTitle": "Falta el identificador de acreedor",
+      "noAccount": "Ninguna de tus cuentas lo tiene. Pídeselo al banco y añádelo a la cuenta.",
+      "noItems": "No hay cobros que se puedan girar: hacen falta facturas pendientes de clientes con mandato.",
+      "chosen": "{{count}} elegidos",
+      "create": "Crear remesa",
+      "created": "Remesa {{number}} creada: descarga el fichero y súbelo al banco",
+      "invoice": "Factura",
+      "customer": "Cliente",
+      "amount": "Importe",
+      "file": "Fichero SEPA",
+      "settle": "Marcar como cobrada",
+      "settleTitle": "¿Ha abonado el banco la remesa {{number}}?",
+      "settleBody": "Se registra el cobro de todos sus recibos con fecha {{date}}.",
+      "settled": "Remesa {{number}} cobrada",
+      "return": "Devolver",
+      "returnOf": "Devolver el recibo de {{number}}",
+      "returnTitle": "¿El banco ha devuelto el recibo de {{number}}?",
+      "returnBody": "Se quita su cobro y la factura vuelve a estar pendiente.",
+      "returnDone": "Recibo devuelto",
+      "delete": "Borrar remesa",
+      "deleteTitle": "¿Borrar la remesa {{number}}?",
+      "deleteBody": "Sus recibos quedan libres para otra remesa. Si ya la has subido al banco, anúlala también allí.",
+      "deleted": "Remesa {{number}} borrada"
+    },
+    "mandates": {
+      "title": "Mandatos",
+      "new": "Nuevo mandato",
+      "newHelp": "La autorización firmada por el cliente. Si ya tenía una, esta la sustituye.",
+      "emptyTitle": "Todavía no hay mandatos",
+      "emptyBody": "Para girarle recibos a un cliente hace falta su autorización firmada.",
+      "customer": "Cliente",
+      "reference": "Referencia",
+      "iban": "IBAN",
+      "signedOn": "Firmado",
+      "stateHeading": "Estado",
+      "action": "Acción",
+      "state": {
+        "active": "En vigor",
+        "revoked": "Revocado"
+      },
+      "save": "Guardar mandato",
+      "saved": "Mandato de {{name}} guardado",
+      "revoke": "Revocar",
+      "revokeOf": "Revocar el mandato de {{name}}",
+      "revokeTitle": "¿Revocar el mandato de {{name}}?",
+      "revokeBody": "Dejará de poder incluirse en remesas nuevas.",
+      "revoked": "Mandato de {{name}} revocado"
+    }
+  }
+}

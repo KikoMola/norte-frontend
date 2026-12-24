@@ -1,0 +1,211 @@
+{
+  "treasury": {
+    "title": "Treasury",
+    "sections": {
+      "label": "Treasury sections",
+      "forecast": "Forecast",
+      "dueItems": "Due items",
+      "banks": "Banks",
+      "batches": "Direct debits",
+      "mandates": "Mandates"
+    },
+    "means": {
+      "transfer": "Transfer",
+      "direct_debit": "Direct debit",
+      "card": "Card",
+      "cash": "Cash",
+      "other": "Other"
+    },
+    "forecast": {
+      "balance": "Expected balance at the end of each week",
+      "help": "What is in the bank plus what falls due, if everything is paid on time. Anything overdue counts in the first week.",
+      "caption": "Weekly cash forecast",
+      "today": "In the bank",
+      "todayHelp": "Balance of your accounts",
+      "overdueReceivable": "Overdue to collect",
+      "overdueReceivableHelp": "Already owed to you",
+      "overduePayable": "Overdue to pay",
+      "overduePayableHelp": "You already owe it",
+      "week": "Week",
+      "receivable": "Money in",
+      "payable": "Money out",
+      "balanceAfter": "Balance"
+    },
+    "dueItems": {
+      "title": "Due items",
+      "search": "Search by invoice or company",
+      "filter": {
+        "open": "Open",
+        "overdue": "Overdue",
+        "settled": "Settled"
+      },
+      "direction": "Money in or out",
+      "directions": {
+        "all": "All",
+        "receivable": "Money in",
+        "payable": "Money out"
+      },
+      "emptyTitle": "No due items here",
+      "emptyBody": "They come from the invoices you issue and the supplier invoices you register.",
+      "dueDate": "Due",
+      "invoice": "Invoice",
+      "party": "Company",
+      "means": "Method",
+      "outstanding": "Outstanding",
+      "stateHeading": "Status",
+      "action": "Action",
+      "state": {
+        "pending": "Open",
+        "overdue": "Overdue",
+        "settled": "Settled",
+        "batch": "In a batch"
+      },
+      "settle": {
+        "receivable": "Collect",
+        "payable": "Pay"
+      },
+      "settleOf": {
+        "receivable": "Collect {{number}}",
+        "payable": "Pay {{number}}"
+      },
+      "settled": {
+        "receivable": "Payment for {{number}} recorded",
+        "payable": "Payment of {{number}} recorded"
+      }
+    },
+    "banks": {
+      "title": "Banks",
+      "new": "New account",
+      "editTitle": "Edit “{{name}}”",
+      "emptyTitle": "No accounts yet",
+      "emptyBody": "Add your company account to import its transactions and match them with invoices.",
+      "account": "Account",
+      "name": "Name",
+      "nameHelp": "To tell it apart: “Main account”.",
+      "iban": "IBAN",
+      "bic": "BIC (optional)",
+      "creditorId": "Creditor identifier (optional)",
+      "creditorIdHelp": "Your bank gives it to you. You need it for direct debits.",
+      "opening": "Opening balance",
+      "openingHelp": "The balance at the start of the first day you will import.",
+      "openingBalance": "Balance (€)",
+      "openingDate": "On",
+      "archive": "Archived: no longer in use",
+      "archived": "Archived",
+      "save": "Save account",
+      "saved": "Account “{{name}}” saved",
+      "pending": "Transactions to match",
+      "balance": "Balance",
+      "import": "Import statement",
+      "imported": "{{imported}} transactions imported",
+      "importedSkipping": "{{imported}} transactions imported; {{skipped}} were already there"
+    },
+    "transactions": {
+      "title": "Transactions",
+      "filter": {
+        "pending": "To match",
+        "reconciled": "Matched",
+        "dismissed": "Set aside",
+        "all": "All"
+      },
+      "nothingPending": "Everything is matched",
+      "emptyTitle": "No transactions here",
+      "emptyBody": "Download the statement from your bank in Norma 43 format and import it.",
+      "date": "Date",
+      "concept": "Description",
+      "amount": "Amount",
+      "stateHeading": "Status",
+      "state": {
+        "pending": "To match",
+        "reconciled": "Matched",
+        "dismissed": "Set aside"
+      },
+      "choose": "What was paid?",
+      "due": "Due on {{date}}",
+      "batch": "Batch of {{count}} debits, {{date}}",
+      "withBatch": "Match with batch {{number}}",
+      "noSuggestions": "No due item fits the amount. Search for it or set the transaction aside.",
+      "other": "Add another due item",
+      "otherEmpty": "No open due item",
+      "otherToggle": "Show due items",
+      "chosen": "Selected",
+      "reconcile": "Match",
+      "done": "Transaction matched",
+      "dismissStart": "Not an invoice",
+      "dismiss": "Set aside",
+      "dismissedDone": "Transaction set aside",
+      "note": "What it is (optional)",
+      "noteHelp": "A fee, a transfer, payroll…",
+      "undo": "Undo",
+      "undone": "The transaction is back to be matched"
+    },
+    "batches": {
+      "title": "Direct debits",
+      "new": "New batch",
+      "heading": "Batch {{number}}",
+      "emptyTitle": "No batches yet",
+      "emptyBody": "Group debits for customers with a mandate into a SEPA file for the bank.",
+      "number": "Number",
+      "chargeDate": "Charge date",
+      "items": "Debits",
+      "itemsHelp": "Open receivables from customers with an active mandate.",
+      "returned": "Returned",
+      "returnedOne": "Returned",
+      "total": "Total",
+      "stateHeading": "Status",
+      "state": {
+        "open": "Not collected",
+        "settled": "Collected"
+      },
+      "charge": "Charge",
+      "account": "Receiving account",
+      "noAccountTitle": "Creditor identifier missing",
+      "noAccount": "None of your accounts has it. Ask your bank for it and add it to the account.",
+      "noItems": "Nothing can be charged: you need open invoices from customers with a mandate.",
+      "chosen": "{{count}} selected",
+      "create": "Create batch",
+      "created": "Batch {{number}} created: download the file and upload it to your bank",
+      "invoice": "Invoice",
+      "customer": "Customer",
+      "amount": "Amount",
+      "file": "SEPA file",
+      "settle": "Mark as collected",
+      "settleTitle": "Has the bank paid batch {{number}}?",
+      "settleBody": "All its debits are recorded as collected on {{date}}.",
+      "settled": "Batch {{number}} collected",
+      "return": "Return",
+      "returnOf": "Return the debit for {{number}}",
+      "returnTitle": "Did the bank return the debit for {{number}}?",
+      "returnBody": "Its payment is removed and the invoice is open again.",
+      "returnDone": "Debit returned",
+      "delete": "Delete batch",
+      "deleteTitle": "Delete batch {{number}}?",
+      "deleteBody": "Its debits are free for another batch. If you already uploaded it to the bank, cancel it there too.",
+      "deleted": "Batch {{number}} deleted"
+    },
+    "mandates": {
+      "title": "Mandates",
+      "new": "New mandate",
+      "newHelp": "The authorisation signed by the customer. If they already had one, this replaces it.",
+      "emptyTitle": "No mandates yet",
+      "emptyBody": "To charge a customer by direct debit you need their signed authorisation.",
+      "customer": "Customer",
+      "reference": "Reference",
+      "iban": "IBAN",
+      "signedOn": "Signed",
+      "stateHeading": "Status",
+      "action": "Action",
+      "state": {
+        "active": "Active",
+        "revoked": "Revoked"
+      },
+      "save": "Save mandate",
+      "saved": "Mandate for {{name}} saved",
+      "revoke": "Revoke",
+      "revokeOf": "Revoke the mandate for {{name}}",
+      "revokeTitle": "Revoke the mandate for {{name}}?",
+      "revokeBody": "It can no longer be included in new batches.",
+      "revoked": "Mandate for {{name}} revoked"
+    }
+  }
+}
