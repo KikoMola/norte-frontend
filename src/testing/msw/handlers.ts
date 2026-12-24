@@ -23,6 +23,7 @@ import { searchHandlers } from './search-mock';
 import { purchasingHandlers } from './purchasing-mock';
 import { salesHandlers } from './sales-mock';
 import { settingsHandlers } from './settings-handlers';
+import { treasuryHandlers } from './treasury-mock';
 
 const API = '/api/v1';
 const TRACE_ID = '00000000000000000000000000000000';
@@ -58,6 +59,7 @@ function decodeCursor(cursor: string, sort: string): number | null {
 }
 
 export const handlers = [
+  ...treasuryHandlers,
   ...settingsHandlers,
   ...purchasingHandlers,
   ...salesHandlers,
