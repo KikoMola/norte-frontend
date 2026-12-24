@@ -88,9 +88,7 @@ export class MandateDialog {
     reference: ['', [Validators.required, Validators.maxLength(35)]],
     signedOn: [todayIso(), [Validators.required, Validators.pattern(ISO_DATE)]],
   });
-  protected readonly saver = new FormSaver(this.form, {
-    'mandate.reference.duplicate': 'reference',
-  });
+  protected readonly saver = new FormSaver(this.form);
 
   protected save(): void {
     const { companyId, iban, reference, signedOn } = this.form.getRawValue();

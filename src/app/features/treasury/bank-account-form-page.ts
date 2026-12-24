@@ -174,7 +174,7 @@ export class BankAccountFormPage {
     openingDate: [todayIso(), [Validators.required, Validators.pattern(ISO_DATE)]],
     archived: [false],
   });
-  protected readonly saver = new FormSaver(this.form, { 'bank_account.iban.duplicate': 'iban' });
+  protected readonly saver = new FormSaver(this.form);
 
   constructor() {
     effect(() => {

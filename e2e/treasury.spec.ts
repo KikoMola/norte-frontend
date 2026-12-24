@@ -23,7 +23,14 @@ for (const theme of THEMES) {
     await page.getByRole('link', { name: 'Cuenta principal' }).click();
     await expect(page.getByText('ES91 2100 0418 4502 0005 1332')).toBeVisible();
     await expectAccessible(page);
-    await page.locator('input[type=file]').setInputFiles({
+    const file = page.locator('input[type=file]');
+    await file.setInputFiles({
+      name: 'foto.txt',
+      mimeType: 'text/plain',
+      buffer: Buffer.from('esto no es un extracto'),
+    });
+    await expect(page.getByText('no es un extracto Norma 43 válido')).toBeVisible();
+    await file.setInputFiles({
       name: 'extracto.n43',
       mimeType: 'text/plain',
       buffer: Buffer.from(STATEMENT, 'latin1'),
